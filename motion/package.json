@@ -7,5 +7,6 @@
     "esbuild": "0.25.12",
     "playwright": "1.65.1",
     "three": "0.187.0"
-  }
+  },
+  "license": "MIT"
 }

@@ -14,4 +14,5 @@ const html=(await read('gallery/index.html'))
   .replace('/* EDITION_DATA */',()=>data)
   .replace('/* GALLERY_SCRIPT */',()=>gallery);
 await mkdir(new URL('dist/',root),{recursive:true});
-await writeFile(new URL('dist/index.html',root),html);
+const notices='\n<!--\n'+await read('LICENSE')+'\n'+await read('ASSETS.md')+'\n-->\n';
+await writeFile(new URL('dist/index.html',root),html+notices);
