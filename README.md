@@ -2,6 +2,8 @@
 
 **让设计有风格，让作品动起来。**
 
+[打开在线案例库](https://bcy-git.github.io/uiyard/)
+
 UIyard 社区版包含《套色》版画商店、三支《潮汐帖》动效成片，以及可用自己的图片制作 MP4 的揭纸模板。
 
 ![《套色》版画商店](examples/press/cover.jpg)
@@ -9,6 +11,8 @@ UIyard 社区版包含《套色》版画商店、三支《潮汐帖》动效成�
 ## 打开案例库
 
 安装 Node.js 后，在仓库根目录运行 `npm run build`，用浏览器打开 `dist/index.html`。首页包含全部视频，可离线体验。点「网站设计」可选购版画、切换纸张、查看购物袋，并下载完整案例 HTML。也可以直接打开 [《套色》源码](examples/press/index.html)。
+
+发布在线案例库时，将社区构建的 `dist/index.html` 放到本仓库的 `gh-pages` 分支根目录。
 
 ## 用自己的图做视频
 
