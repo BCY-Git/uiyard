@@ -11,46 +11,35 @@ function atlasTitle(){
   const meta=route==='studio'&&atlasData.catalog.find(m=>m.id===id);
   return meta?(yardLocale.language==='en'?meta.name:meta.zh):atlasText(['Dashboard studies','后台设计图集']);
 }
-function atlasMarkup(){
-  const t=atlasText, items=atlasData.catalog;
-  const groups=Object.entries(atlasGroups).map(([key,pair])=>{
-    const count=key==='all'?items.length:items.filter(m=>m.group===key).length;
-    return '<button type="button" data-atlas-group="'+key+'" aria-pressed="'+(atlasGroup===key)+'">'+t(pair)+' <small>'+count+'</small></button>';
-  }).join('');
-  const cards=items.filter(m=>atlasGroup==='all'||m.group===atlasGroup).map(m=>{
+function studioTile(m){
+  const t=atlasText;
     const name=yardLocale.language==='en'?m.name:m.zh;
     return `<a href="#studio/${m.id}" class="atlas-study"><img width="900" height="550" src="${atlasData.posters[m.id]}" alt="${name} · ${t(m.purpose)}">
       <div class="atlas-byline"><h3>${name}</h3><span class="atlas-palette" aria-hidden="true">${m.colors.map(c=>'<i style="background:'+c+'"></i>').join('')}</span></div>
       <p>${t(m.material)}</p><div class="atlas-meta"><span>${t(m.purpose)}</span><span>${atlasData.models[m.id]?t(['Try demo','操作演示']):t(['View study','查看预览'])} ↗</span></div></a>`;
-  }).join('');
-  return `<header class="atlas-heading"><div><p>UIyard / ${t(['Web Design','网站设计'])}</p><h2>${t(['Dashboard studies','后台设计图集'])}</h2></div><a href="${atlasData.pro?'#works':'#press'}">${atlasData.pro?t(['Browse website projects','浏览网站作品']):t(['Visit Offset Press','体验《套色》'])} ↗</a></header>
-    <div class="atlas-filters" role="group" aria-label="${t(['Filter by style','按风格筛选'])}">${groups}</div><div class="atlas-studies">${cards}</div>`;
+ }
+function studioText(m){
+  const family=Object.values(caseDesks).find(d=>d.studios.includes(m.id));
+  return [m.name,m.zh,m.block,...m.material,...m.purpose,...atlasGroups[m.group],family?.tags,'后台管理 dashboard admin workspace'].join(' ');
 }
-function atlasSection(){
-  return '<section class="studio-atlas container" data-studio-atlas aria-label="'+atlasText(['Dashboard studies','后台设计图集'])+'">'+atlasMarkup()+'</section>';
+function groupControls(){
+  return Object.entries(atlasGroups).map(([key,names])=>'<button type="button" data-atlas-group="'+key+'" aria-pressed="'+(atlasGroup===key)+'">'+atlasText(names)+'</button>').join('');
 }
-function refreshAtlas(){
-  for(const el of document.querySelectorAll('[data-studio-atlas]'))el.innerHTML=atlasMarkup();
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-atlas-group]');if(!b)return;
-  atlasGroup=b.dataset.atlasGroup;refreshAtlas();
-  document.querySelector('[data-atlas-group="'+atlasGroup+'"]')?.focus({preventScroll:true});
-});
+function deskSearch(id){const d=caseDesks[id];return [...d.name,...d.component,...d.brand,...d.task,d.tags].join(' ')}
 function openStudio(host,id){
   const meta=atlasData.catalog.find(m=>m.id===id);
-  if(!meta){host.innerHTML=atlasSection();return}
+  if(!meta){location.replace('#dashboards');return}
   const t=atlasText, live=!!atlasData.models[id], name=yardLocale.language==='en'?meta.name:meta.zh;
   host.innerHTML=`<section class="atlas-detail"><div class="container atlas-detailbar"><a href="#dashboards">← ${t(['All dashboard studies','全部后台案例'])}</a>
-    <strong>${name}</strong><span>${meta.block}</span></div>
+    ${Object.entries(caseDesks).filter(([,d])=>d.studios.includes(id)).map(([key,d])=>'<a class="related-desk-link" href="#desk/'+key+'">'+t(d.name)+' ↗</a>').join('')}<strong>${name}</strong><span>${meta.block}</span></div>
     ${live?'<iframe sandbox="allow-scripts allow-forms" title="'+name+'"></iframe>':'<figure class="container atlas-proof"><img src="'+atlasData.posters[id]+'" alt="'+name+'"><figcaption>'+t(meta.material)+' · '+t(meta.purpose)+'<br>'+t(['The interactive workspace is included in UIyard Pro.','完整交互工作区收录于 UIyard Pro。'])+'</figcaption></figure>'}</section>`;
   const frame=host.querySelector('iframe');
   activeStudio={host,id,frame};
   if(frame)frame.srcdoc=demoDocument(atlasData,meta,yardLocale.language);
 }
 document.addEventListener('yardlanguagechange',()=>{
-  refreshAtlas();
-  if(['dashboards','studio'].includes(location.hash.slice(1).split('/')[0]))document.title='UIyard · '+atlasTitle();
+
+  if(['studio'].includes(location.hash.slice(1).split('/')[0]))document.title='UIyard · '+atlasTitle();
   if(!activeStudio?.host.isConnected||!activeStudio.host.querySelector('.atlas-detail'))return;
   const {host,id,frame}=activeStudio;
   if(!frame){openStudio(host,id);return}

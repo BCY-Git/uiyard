@@ -42,7 +42,7 @@ const prints=[
 const editions=[{id:'regular',label:'标准版',markup:0},{id:'signed',label:'签名版',markup:45}];
 const sizes=[{id:'A4',label:'A4',dimensions:'210 × 297 mm',markup:0},{id:'A3',label:'A3',dimensions:'297 × 420 mm',markup:65}];
 const state={product:'tide',edition:'regular',size:'A4',qty:1};
-let basket=[],receipt=null,orderNumber=0;
+let basket=[],receipt=null;
 const byId=(id)=>document.getElementById(id);
 const money=(n)=>'¥'+n.toLocaleString('zh-CN');
 function seeded(seed){return function(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
@@ -123,7 +123,10 @@ function bagContents(){
  if(!basket.length){root.innerHTML='<p class="bag-empty">购物袋还是空的。先挑一幅喜欢的作品。</p><button class="text-action" id="continue" type="button">返回选购</button>';byId('continue').onclick=()=>byId('bag').close();return}
  const total=basket.reduce((sum,row)=>sum+values(row).unit*row.qty,0);root.innerHTML='<p class="bag-status">同款作品、版次与尺寸将合并计数。</p>'+basket.map(row=>lineMarkup(row,true)).join('')+'<div class="quote"><span>合计</span><b>'+money(total)+'</b></div><div class="bag-actions"><button id="place" type="button" class="buy">完成模拟下单 <span>↗</span></button><button id="continue" type="button" class="text-action">继续选购</button></div>';
  root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{basket=basket.filter(row=>key(row)!==b.dataset.remove);refresh();bagContents();(root.querySelector('[data-remove]')||byId('continue')).focus()});
- byId('continue').onclick=()=>byId('bag').close();byId('place').onclick=()=>{orderNumber++;receipt={id:'OP-'+String(orderNumber).padStart(3,'0'),rows:basket.slice(),total};basket=[];byId('status').textContent='';refresh();bagContents();byId('new-order').focus()};
+ byId('continue').onclick=()=>byId('bag').close();byId('place').onclick=()=>{const token=crypto.getRandomValues(new Uint32Array(2));
+ receipt={id:'OP-'+Array.from(token,n=>n.toString(36).toUpperCase()).join('-'),rows:basket.slice(),total};
+ if(parent!==window)parent.postMessage({type:'uiyard:case',action:'order',code:receipt.id,print:basket[0].product,lines:basket.length,qty:basket.reduce((n,r)=>n+r.qty,0),total},'*');
+ basket=[];byId('status').textContent='';refresh();bagContents();byId('new-order').focus()};
 }
 optionButtons('products',prints,'product','作品');optionButtons('editions',editions,'edition','版次');optionButtons('sizes',sizes,'size','尺寸');
 byId('more').onclick=()=>{byId('quantity').setCustomValidity('');changeQuantity(1)};byId('less').onclick=()=>{byId('quantity').setCustomValidity('');changeQuantity(-1)};byId('quantity').addEventListener('input',chooseQuantity);byId('configure').addEventListener('submit',addToBag);
