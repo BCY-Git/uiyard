@@ -6,6 +6,11 @@ function demoDocument(data,meta,lang){
   const config=JSON.stringify({model,meta,image:data.images[model.photo],print:meta.id==='proofroom'?data.images.tidal:null,lang}).replace(/</g,'\\u003c');
   return '<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+meta.name+'</title><style>'+data.css+'</style><body><div id="app"></div><script>window.atlasDemo='+config+';<\/script><script>'+data.runtime.replace(/<\/script/gi,'<\\/script')+'<\/script><!-- shadcn/ui\n'+data.license+' --></body></html>';
 }
+function atlasTitle(){
+  const [route,id]=location.hash.slice(1).split('/');
+  const meta=route==='studio'&&atlasData.catalog.find(m=>m.id===id);
+  return meta?(yardLocale.language==='en'?meta.name:meta.zh):atlasText(['Dashboard studies','后台设计图集']);
+}
 function atlasMarkup(){
   const t=atlasText, items=atlasData.catalog;
   const groups=Object.entries(atlasGroups).map(([key,pair])=>{
@@ -45,6 +50,7 @@ function openStudio(host,id){
 }
 document.addEventListener('yardlanguagechange',()=>{
   refreshAtlas();
+  if(['dashboards','studio'].includes(location.hash.slice(1).split('/')[0]))document.title='UIyard · '+atlasTitle();
   if(!activeStudio?.host.isConnected||!activeStudio.host.querySelector('.atlas-detail'))return;
   const {host,id,frame}=activeStudio;
   if(!frame){openStudio(host,id);return}

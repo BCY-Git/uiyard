@@ -1,5 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
 const here=new URL('./',import.meta.url);
 const read=(path,encoding='utf8')=>readFile(new URL(path,here),encoding);
 export async function buildAtlas({build,nodeModules,proRoot=null,covers=true}){
@@ -18,6 +19,7 @@ export async function buildAtlas({build,nodeModules,proRoot=null,covers=true}){
     minify:true,legalComments:'eof',nodePaths:[nodeModules],platform:'browser',define:{'process.env.NODE_ENV':'"production"'}});
   const posters={};
   if(covers)for(const {id} of catalog)posters[id]='data:image/jpeg;base64,'+await read('covers/'+id+'.jpg','base64');
-  const license=await read('SHADCN-LICENSE');
+  const notices=await Promise.all(['react','react-dom','scheduler'].map(async name=>name+'\n'+await readFile(join(nodeModules,name,'LICENSE'),'utf8')));
+  const license=[await read('SHADCN-LICENSE'),...notices].join('\n\n');
   return {pro:!!proRoot,catalog,models,images,posters,css,runtime:result.outputFiles[0].text,license};
 }

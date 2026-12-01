@@ -20,3 +20,4 @@
  .proofroom .hero-copy{background:#f6f0dfed;color:#382c25;padding:13px 16px 17px;box-shadow:2px 4px 5px #32251135;transform:rotate(-2deg)}
  .proofroom .hero-art::after{width:75%;height:51%;left:12%;top:6%}
 }
+@media(min-width:820px){.archive .sheet>.hero{position:sticky;top:0;align-self:start;align-items:flex-end;min-height:0;height:clamp(425px,calc(100svh - 45px),870px);padding-bottom:clamp(26px,4vw,68px)}}

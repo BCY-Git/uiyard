@@ -47,7 +47,7 @@ function navigate(){
   if(showCase&&!frame.hasAttribute('srcdoc'))frame.srcdoc=pressPage;
   if(location.hash==='#motion')document.getElementById('motion').scrollIntoView();
   else window.scrollTo(0,0);
-  document.title=showAtlas?'UIyard · Dashboard studies':showPro?'UIyard Pro':showCase?'套色 · UIyard':'UIyard · 网页设计与动效案例库';
+  document.title=showAtlas?'UIyard · '+atlasTitle():showPro?'UIyard Pro':showCase?'套色 · UIyard':'UIyard · 网页设计与动效案例库';
 }
 document.getElementById('save-case').onclick=()=>{
   const url=URL.createObjectURL(new Blob([pressPage],{type:'text/html;charset=utf-8'}));
