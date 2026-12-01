@@ -10,7 +10,7 @@ UIyard 社区版包含《套色》版画商店、三支《潮汐帖》动效成�
 
 ## 打开案例库
 
-安装 Node.js 后，在仓库根目录运行 `npm run build`，用浏览器打开 `dist/index.html`。首页包含全部视频，可离线体验。点「网站设计」可选购版画、切换纸张、查看购物袋，并下载完整案例 HTML。也可以直接打开 [《套色》源码](examples/press/index.html)。
+安装 Node.js 后，在仓库根目录运行 `npm ci`，再运行 `npm run build`，用浏览器打开 `dist/index.html`。首页包含全部视频，可离线体验。点「网站设计」可选购版画、切换纸张、查看购物袋，并下载完整案例 HTML。也可以直接打开 [《套色》源码](examples/press/index.html)。
 
 发布在线案例库时，将社区构建的 `dist/index.html` 放到本仓库的 `gh-pages` 分支根目录。
 
@@ -29,3 +29,9 @@ python3 motion/peel.py --art 我的原画.png --out 我的揭纸.mp4
 ## 许可
 
 社区原创代码采用 [MIT 许可](LICENSE)。示例图片与成片按[素材使用说明](ASSETS.md)授权。项目依赖保留各自的许可证。
+
+## 后台设计图集
+
+[打开图集](https://bcy-git.github.io/uiyard/#dashboards)。六个案例的封面来自实际运行的后台。社区版可操作 Imprint 和 Proofroom，其他案例可放大预览，完整交互在 Pro 版中提供。演示记录只在本次预览内更新。
+
+指标、趋势和表格的组合取自 [shadcn/ui dashboard-01](https://ui.shadcn.com/view/new-york-v4/dashboard-01)，工作区、侧栏折叠与分组导航取自 [sidebar-07](https://ui.shadcn.com/view/new-york-v4/sidebar-07)。项目从官方 registry 选用 Sidebar、Card、Table 组件并适配离线页面；第三方代码保留 [shadcn 的 MIT 声明](atlas/SHADCN-LICENSE)。排版、主题、业务数据和图库由 UIyard 制作。

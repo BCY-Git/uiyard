@@ -1,0 +1,220 @@
+{
+  "imprint": {
+    "title": [
+      "Press room",
+      "印务台"
+    ],
+    "metric": [
+      "Edition output",
+      "印制件数"
+    ],
+    "records": [
+      "Print orders",
+      "印制工单"
+    ],
+    "team": [
+      "Print run",
+      "版画印次"
+    ],
+    "photo": "tidal",
+    "rows": [
+      {
+        "id": "IM-101",
+        "title": [
+          "Tidal Index",
+          "潮汐帖"
+        ],
+        "state": "ready",
+        "owner": "M. Chen",
+        "day": 1,
+        "units": 4
+      },
+      {
+        "id": "IM-102",
+        "title": [
+          "Under the Viaduct",
+          "桥下"
+        ],
+        "state": "review",
+        "owner": "A. Lin",
+        "day": 5,
+        "units": 11
+      },
+      {
+        "id": "IM-103",
+        "title": [
+          "Lunar Passage",
+          "月径"
+        ],
+        "state": "draft",
+        "owner": "J. Zhou",
+        "day": 9,
+        "units": 18
+      },
+      {
+        "id": "IM-104",
+        "title": [
+          "Ochre margin",
+          "赭色页边"
+        ],
+        "state": "review",
+        "owner": "R. Xu",
+        "day": 13,
+        "units": 25
+      },
+      {
+        "id": "IM-105",
+        "title": [
+          "Sea wall",
+          "海堤"
+        ],
+        "state": "ready",
+        "owner": "M. Chen",
+        "day": 17,
+        "units": 9
+      },
+      {
+        "id": "IM-106",
+        "title": [
+          "Evening plate",
+          "黄昏印版"
+        ],
+        "state": "draft",
+        "owner": "A. Lin",
+        "day": 21,
+        "units": 16
+      },
+      {
+        "id": "IM-107",
+        "title": [
+          "Green register",
+          "绿色套版"
+        ],
+        "state": "review",
+        "owner": "J. Zhou",
+        "day": 25,
+        "units": 23
+      },
+      {
+        "id": "IM-108",
+        "title": [
+          "Second tide",
+          "二次潮汐"
+        ],
+        "state": "ready",
+        "owner": "R. Xu",
+        "day": 29,
+        "units": 7
+      }
+    ]
+  },
+  "proofroom": {
+    "title": [
+      "Proof archive",
+      "校样档案"
+    ],
+    "metric": [
+      "Sheets reviewed",
+      "审校张数"
+    ],
+    "records": [
+      "Proof sheets",
+      "审校样张"
+    ],
+    "team": [
+      "Flat file",
+      "平面档案"
+    ],
+    "photo": "bench",
+    "rows": [
+      {
+        "id": "PR-101",
+        "title": [
+          "Vermilion overprint",
+          "朱砂叠印"
+        ],
+        "state": "review",
+        "owner": "R. Xu",
+        "day": 1,
+        "units": 13
+      },
+      {
+        "id": "PR-102",
+        "title": [
+          "Green ink pull",
+          "墨绿试印"
+        ],
+        "state": "ready",
+        "owner": "M. Chen",
+        "day": 5,
+        "units": 20
+      },
+      {
+        "id": "PR-103",
+        "title": [
+          "Warm white A4",
+          "暖白纸 A4"
+        ],
+        "state": "draft",
+        "owner": "A. Lin",
+        "day": 9,
+        "units": 4
+      },
+      {
+        "id": "PR-104",
+        "title": [
+          "Registration marks",
+          "套准标记"
+        ],
+        "state": "review",
+        "owner": "J. Zhou",
+        "day": 13,
+        "units": 11
+      },
+      {
+        "id": "PR-105",
+        "title": [
+          "Second impression",
+          "二次印样"
+        ],
+        "state": "ready",
+        "owner": "R. Xu",
+        "day": 17,
+        "units": 18
+      },
+      {
+        "id": "PR-106",
+        "title": [
+          "Blind emboss",
+          "素色压印"
+        ],
+        "state": "ready",
+        "owner": "M. Chen",
+        "day": 21,
+        "units": 25
+      },
+      {
+        "id": "PR-107",
+        "title": [
+          "Paper grain",
+          "纸张纹理"
+        ],
+        "state": "review",
+        "owner": "A. Lin",
+        "day": 25,
+        "units": 9
+      },
+      {
+        "id": "PR-108",
+        "title": [
+          "Ink density",
+          "墨色密度"
+        ],
+        "state": "draft",
+        "owner": "J. Zhou",
+        "day": 29,
+        "units": 16
+      }
+    ]
+  }
+}

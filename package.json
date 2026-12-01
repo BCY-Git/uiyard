@@ -4,5 +4,12 @@
   "scripts": {
     "build": "node scripts/build.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
 }

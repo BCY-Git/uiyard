@@ -1,0 +1,8 @@
+[
+ {"id":"imprint","name":"Imprint","zh":"套色印务","group":"paper","block":"dashboard-01","material":["Vermilion ink on uncoated stock","朱砂套印与暖白纸张"],"purpose":["Print production & fulfillment","版画生产与交付"],"colors":["#eee8ce","#ca583a","#154f46"]},
+ {"id":"altitude","name":"Altitude","zh":"山线编辑部","group":"land","block":"sidebar-07","material":["Alpine photography & field typography","高山摄影与野外刊物排版"],"purpose":["An editorial route library","路线稿件与出版档案"],"colors":["#d9e7e7","#41656c","#203b41"]},
+ {"id":"nocturne","name":"Nocturne","zh":"夜访温室","group":"light","block":"dashboard-01","material":["Night foliage & amber light","暗房绿叶与琥珀灯光"],"purpose":["Greenhouse session planning","温室活动场次管理"],"colors":["#142923","#829f75","#eed39b"]},
+ {"id":"proofroom","name":"Proofroom","zh":"校样档案","group":"paper","block":"sidebar-07","material":["Maple workbench & proof sheets","枫木工作台与校样单"],"purpose":["An archive of print proofs","印刷样张审校档案"],"colors":["#ede3d1","#937155","#332e29"]},
+ {"id":"soundings","name":"Soundings","zh":"潮位站","group":"light","block":"dashboard-01","material":["Marine cyan & depth curves","海水青与等深线"],"purpose":["Coastal observation log","海岸观测记录"],"colors":["#07394a","#52c8c3","#d4ede2"]},
+ {"id":"folio","name":"Folio","zh":"海岸手记","group":"land","block":"sidebar-07","material":["Coastal light & journal margins","海岸日光与杂志边注"],"purpose":["A dispatch editor’s desk","旅行手记编排台"],"colors":["#f6f1e7","#4776a2","#de9c68"]}
+]
