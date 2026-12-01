@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>套色 OFFSET PRESS · 版画订购</title>
+<style>
+:root{color-scheme:light;--paper:#f5f3e8;--ink:#252b23;--line:#c9c9ba;--muted:#64695f;--signal:#9b3c28;--display:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;--font:Inter,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--font)}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:transparent}button:disabled{cursor:default;opacity:.4}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #be4a23;outline-offset:3px}h1,h2,h3,p,figure,fieldset,legend{margin:0}fieldset{border:0;padding:0;min-width:0}button,input,a{touch-action:manipulation}a{color:inherit;text-decoration:none}body [hidden]{display:none!important}
+header{border-bottom:1px solid var(--line);padding:0 clamp(18px,4vw,75px);min-height:64px;display:flex;gap:18px;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand strong{font:750 clamp(22px,2.6vw,32px)/1.1 var(--display);letter-spacing:.04em}.brand small{font:700 10px/1.1 Arial;letter-spacing:.16em;max-width:51px;color:var(--muted)}.regmark{width:24px;height:24px;background:linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;position:relative;display:block}.regmark:before,.regmark:after{content:"";position:absolute;border:2px solid #126f67;border-radius:50%;inset:4px 6px 6px 4px}.regmark:after{border-color:#b64d2d;inset:6px 4px 4px 6px;mix-blend-mode:multiply}.head-copy{margin-left:auto;font-size:12px;color:var(--muted)}.bag-button{display:flex;align-items:center;gap:9px;border:1px solid var(--ink);border-radius:2px;padding:6px 11px;font-weight:650;min-height:36px}.bag-button span{font:650 13px/1 Arial;color:var(--paper);background:var(--ink);border-radius:50%;min-width:20px;padding:4px 5px}
+main{max-width:1450px;margin:auto}.bench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(338px,.85fr);gap:clamp(26px,4vw,70px);padding:clamp(19px,2.6vw,42px) clamp(18px,4vw,75px) 25px;align-items:start}.exhibit{min-width:0}.wall{position:relative;isolation:isolate;display:grid;place-items:center;height:clamp(320px,48vw,540px);overflow:hidden;background-color:#dde1d5;background-image:radial-gradient(ellipse at 40% 26%,#f5f3e7aa,transparent 66%),linear-gradient(110deg,#c6cfc133,#fbf5e033 64%,#afbaac55)}.wall:after{content:"";position:absolute;bottom:9%;left:0;right:0;height:1px;background:#66716120;box-shadow:0 1px 0 #ffffff5c;z-index:-1}.print-sheet{display:block;position:relative;height:84%;max-width:88%;aspect-ratio:640/808;transform:rotate(-2deg);box-shadow:0 1px 2px #31352845,8px 9px 10px -7px #2a30288a,15px 15px 31px -9px #29362c55;transition:transform .26s}.print-sheet img{width:100%;height:100%;object-fit:contain;display:block}.wall:hover .print-sheet{transform:rotate(-1deg)}.wall .mount-name{position:absolute;bottom:3.3%;left:4%;font:600 10px/1.1 Arial;letter-spacing:.13em;color:#545d50}.wall .mount-name:before{content:"";display:inline-block;width:20px;height:1px;vertical-align:middle;background:currentColor;margin-right:7px}.print-calibration{display:none}.placard{display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-top:11px;font-size:12px;color:var(--muted)}.sheet-detail{min-width:0}.eyeline{font:700 10px/1.4 Arial;letter-spacing:.17em;color:var(--muted);display:flex;gap:10px;align-items:center;margin:1px 0 9px}.eyeline:before{content:"";width:21px;height:1px;background:currentColor}.sheet-detail h1{font:650 clamp(39px,5.4vw,76px)/1.08 var(--display);letter-spacing:-.065em}.english-title{font:italic 400 clamp(18px,2.3vw,32px)/1.15 Georgia;color:var(--muted);margin:5px 0 9px}.desc{font-size:14px;color:var(--muted);max-width:34em}.options{margin-top:clamp(15px,2vw,26px)}.options fieldset{border-top:1px solid var(--line);padding:10px 0 11px}.options legend{float:left;width:76px;font-weight:650;line-height:35px;font-size:13px}.options .fields{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.options fieldset:after{content:"";display:block;clear:both}
+.choice{min-height:34px;padding:5px 10px;border:1px solid var(--line);border-radius:2px;font-size:13px}.choice[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}.product-choice{display:inline-flex;gap:6px;align-items:center}.product-choice i{display:block;width:11px;height:11px;background:var(--sw);border-radius:50%}.choice:hover:not([aria-pressed=true]),.bag-button:hover,.step button:hover,.text-action:hover{background:#e6e5d8}.step{display:inline-flex;border:1px solid var(--line);align-items:center}.step button{padding:0;width:34px;height:32px;font-size:18px}.step input{border:0;border-inline:1px solid var(--line);border-radius:0;background:transparent;width:38px;height:32px;text-align:center;font-size:14px;appearance:textfield;-moz-appearance:textfield}.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{-webkit-appearance:none}.quote{border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0}.quote span{font-size:13px;color:var(--muted)}.quote b{font:600 23px/1.2 Arial}.buy{width:100%;border:1px solid var(--ink);background:var(--ink);color:var(--paper);min-height:45px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;border-radius:2px;font-weight:650}.buy:hover:not(:disabled){filter:brightness(1.25)}.micro{margin:9px 0 0;font-size:11px;color:var(--muted)}.feedback{color:var(--signal);font-size:12px;min-height:18px;margin:4px 0 0}.proof-text{display:none}.bottomline{border-top:1px solid var(--line);padding:13px clamp(18px,4vw,75px);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;letter-spacing:.04em}
+dialog{padding:0;border:1px solid var(--ink);background:var(--paper);color:var(--ink);width:min(470px,calc(100% - 24px));max-height:85dvh;max-width:100%;overflow:auto}dialog::backdrop{background:#141a16a6}.bag-panel{padding:clamp(18px,4vw,30px)}.bag-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.bag-head h2{font:650 27px/1.1 var(--display)}.bag-close{font-size:24px;width:38px;height:38px}.bag-status{font-size:12px;color:var(--muted);margin:11px 0}.bag-line{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.bag-line:first-child{border-top:0}.bag-line img{width:39px;height:49px;object-fit:contain}.bag-line>div{flex:1;min-width:0}.bag-line b,.bag-line small{display:block}.bag-line small{font-size:11px;color:var(--muted)}.bag-line .money{font-weight:700;margin-left:auto;white-space:nowrap}.bag-line .drop{font-size:12px;text-decoration:underline;padding:7px 3px}.bag-actions{display:grid;gap:7px}.bag-empty{padding:25px 0;color:var(--muted)}.text-action{min-height:38px;padding:7px;border:1px solid var(--line)}.receipt-note{padding:18px 0 12px}.receipt-note b{display:block;font:600 23px/1.2 var(--display);margin:0 0 6px}.receipt-note p{font-size:13px;color:var(--muted)}
+@media(min-width:1250px){.bench{max-width:1360px;margin:auto}.wall{height:540px}}
+@media(max-width:760px){header{min-height:52px;gap:10px;padding-inline:16px}.head-copy{display:none}.brand{gap:8px}.brand strong{font-size:23px}.brand small{font-size:8px}.regmark{width:20px;height:20px}.bench{display:flex;flex-direction:column;gap:14px;padding:16px}.exhibit,.sheet-detail{width:100%}.wall{height:clamp(190px,51vw,335px)}.print-sheet{height:88%}.placard{margin-top:6px}.sheet-detail h1{font-size:36px}.english-title{font-size:18px;margin:3px 0 5px}.eyeline{font-size:9px;margin-bottom:4px}.desc{font-size:13px}.options{margin-top:12px}.options fieldset{padding:7px 0}.choice,.step button,.step input{min-height:36px}.quote{padding:10px 0}.head-copy{display:none}.bottomline{flex-wrap:wrap}.bag-button{min-height:38px}.bag-line{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body data-direction="a">
+<header><div class="brand"><i class="regmark" aria-hidden="true"></i><strong>套色</strong><small>OFFSET PRESS</small></div><span class="head-copy">独立印务商店 · 双色版画</span><button class="bag-button" type="button" id="open-bag" aria-haspopup="dialog">购物袋 <span id="bag-count">0</span></button></header>
+<main><article class="bench">
+<figure class="exhibit"><div class="wall"><div class="print-calibration" aria-hidden="true"></div><div class="print-sheet"><img id="main-art" width="640" height="808" alt=""></div><span class="mount-name" id="wall-label"></span></div><figcaption class="placard"><span id="ink-note"></span><span id="format-note"></span></figcaption></figure>
+<section class="sheet-detail" aria-label="版画配置"><div class="proof-text"><span>OFFSET / 印务订单</span><span id="proof-code"></span></div><div class="eyeline">ORIGINAL SCREENPRINT</div><h1 id="product-title"></h1><p id="english-title" class="english-title"></p><p id="product-desc" class="desc"></p>
+<form id="configure" class="options">
+<fieldset><legend>作品</legend><div class="fields" id="products"></div></fieldset>
+<fieldset><legend>版次</legend><div class="fields" id="editions"></div></fieldset>
+<fieldset><legend>纸张尺寸</legend><div class="fields" id="sizes"></div></fieldset>
+<fieldset><legend>数量</legend><div class="fields"><div class="step"><button type="button" aria-label="减少数量" id="less">−</button><input type="number" min="1" max="99" step="1" value="1" id="quantity" inputmode="numeric" aria-label="订购数量"><button type="button" aria-label="增加数量" id="more">+</button></div></div></fieldset>
+<div class="quote"><span>本项小计</span><b id="price"></b></div>
+<button class="buy" id="add" type="submit">加入购物袋 <span aria-hidden="true">↗</span></button>
+<p class="micro">演示商店 · 商品、价格与订单均为模拟。</p><p class="feedback" id="status" role="status"></p></form></section>
+</article></main>
+<footer class="bottomline"><span>套色 / OFFSET PRESS</span><span>双色丝网印刷 · 自然白美术纸</span></footer>
+<dialog id="bag" aria-labelledby="bag-heading"><div class="bag-panel"><div class="bag-head"><h2 id="bag-heading">购物袋</h2><button type="button" class="bag-close" id="close-bag" aria-label="关闭购物袋">×</button></div><div id="bag-body"></div></div></dialog>
+<script>
+'use strict';
+const prints=[
+ {id:'tide',title:'潮汐帖',name:'Tidal Index',tag:'TIDAL INDEX',ink:'朱砂 × 墨绿',sw:'#176b5f',base:120,code:'OP–T01',desc:'朱砂色的落日缓缓沉入墨绿潮线，每一道浪都沿着不同的弧度回卷。'},
+ {id:'bridge',title:'桥下',name:'Under the Viaduct',tag:'VIADUCT',ink:'砖红 × 蓝黑',sw:'#bd463b',base:140,code:'OP–V02',desc:'从桥下向上看，重叠的拱门将天空分成一片片砖红与蓝黑。'},
+ {id:'phase',title:'月径',name:'Lunar Passage',tag:'LUNAR PASSAGE',ink:'靛紫 × 暖黄',sw:'#7a64b7',base:130,code:'OP–L03',desc:'将盈亏的月相沿细轨展开，暖黄圆面与靛紫色光罩交错叠印。'}
+];
+const editions=[{id:'regular',label:'标准版',markup:0},{id:'signed',label:'签名版',markup:45}];
+const sizes=[{id:'A4',label:'A4',dimensions:'210 × 297 mm',markup:0},{id:'A3',label:'A3',dimensions:'297 × 420 mm',markup:65}];
+const state={product:'tide',edition:'regular',size:'A4',qty:1};
+let basket=[],receipt=null,orderNumber=0;
+const byId=(id)=>document.getElementById(id);
+const money=(n)=>'¥'+n.toLocaleString('zh-CN');
+function seeded(seed){return function(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}}
+function createPrint(index){
+ const data=prints[index],canvas=document.createElement('canvas'),w=640,h=808;canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext('2d'),random=seeded(808+index*132);
+ const ink=['#23352f','#202c39','#2b2938'][index],accent=['#d86643','#c84b3c','#7b68ae'][index];
+ const bg=['#e9e5cf','#ede2d0','#e5decc'][index];ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ function text(value,x,y,size,color,weight=600,serif=false){ctx.save();ctx.fillStyle=color;ctx.font=String(weight)+' '+size+'px '+(serif?'Georgia,serif':'Arial,sans-serif');ctx.fillText(value,x,y);ctx.restore()}
+ function line(x,y,x2,y2,color,width=1){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.stroke()}
+ function circle(x,y,r,color){ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+ function dots(x,y,r,color,space=8){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.clip();ctx.fillStyle=color;for(let py=y-r;py<y+r;py+=space){for(let px=x-r;px<x+r;px+=space){ctx.fillRect(px+(Math.round((py-y+r)/space)%2)*space/2,py,space*.36,space*.36)}}ctx.restore()}
+ function mast(){text('O F F S E T    P R E S S',29,43,15,ink,750);text(data.code.replace('–',' / '),506,43,15,ink,700);line(28,58,612,58,ink,2)}
+ mast();ctx.save();ctx.beginPath();ctx.rect(25,69,590,625);ctx.clip();
+ if(index===0){
+  ctx.fillStyle='#c9d4b7';ctx.fillRect(25,69,590,625);
+  circle(411,279,154,'#c65a3c');dots(417,275,155,'#e79b70',8);
+  ctx.globalCompositeOperation='multiply';
+  for(let band=0;band<16;band++){
+   const offset=band*24;ctx.beginPath();ctx.moveTo(-50,470+offset);ctx.bezierCurveTo(72,250+offset,228,305+offset,306,419+offset);ctx.bezierCurveTo(397,560+offset,458,335+offset,686,316+offset);
+   ctx.strokeStyle=band%4===0?'#314f48':'#477e70';ctx.lineWidth=band%4===0?17:13;ctx.stroke();
+  }
+  ctx.globalCompositeOperation='source-over';text('TIDE',34,208,139,ink,800);
+  text('FIELD RECORDINGS',39,241,18,ink,700);text('COASTAL SERIES',39,264,18,ink,700);
+ }else if(index===1){
+  ctx.fillStyle='#d77860';ctx.fillRect(25,69,590,625);
+  ctx.save();ctx.translate(57,160);ctx.rotate(-.15);ctx.strokeStyle='#23343f';ctx.lineWidth=30;
+  for(let i=0;i<8;i++){const x=i*68;ctx.beginPath();ctx.moveTo(x-85,580);ctx.lineTo(x-85,220);ctx.bezierCurveTo(x-85,48,x+94,48,x+94,220);ctx.lineTo(x+94,625);ctx.stroke()}
+  ctx.restore();ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle='#c75b47';ctx.beginPath();ctx.moveTo(25,538);ctx.lineTo(615,307);ctx.lineTo(615,438);ctx.lineTo(25,671);ctx.closePath();ctx.fill();ctx.restore();
+  text('UNDER',35,158,103,'#eee4c9',850);text('PASSAGE / 02',41,189,18,ink,750);
+ }else{
+  ctx.fillStyle='#b9aac0';ctx.fillRect(25,69,590,625);
+  ctx.save();ctx.translate(317,379);ctx.rotate(-.58);
+  for(let j=0;j<6;j++){ctx.strokeStyle=j%2?'#e3cf91':'#51495e';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,148+j*20,240+j*12,0,0,Math.PI*2);ctx.stroke()}ctx.restore();
+  circle(343,357,177,'#ead88c');dots(338,357,175,'#ab965c',8);
+  ctx.save();ctx.beginPath();ctx.arc(343,357,177,0,Math.PI*2);ctx.clip();circle(259,325,154,'#5b5175');dots(253,328,153,'#453e5c',7);ctx.restore();
+  circle(141,531,45,'#514762');circle(515,202,23,'#e9d68d');text('PHASE',37,663,110,ink,760);
+ }
+ ctx.restore();
+ line(28,710,612,710,ink,2);text(data.tag,28,757,index===2?36:43,ink,800);text('SILKSCREEN  /  TWO COLOURS',29,782,13,ink,700);
+ for(let i=0;i<3;i++){ctx.fillStyle=[ink,accent,bg][i];ctx.fillRect(555+i*16,745,14,14);ctx.strokeStyle=ink;ctx.lineWidth=1;ctx.strokeRect(555+i*16,745,14,14)}
+ const grain=ctx.getImageData(0,0,w,h),arr=grain.data;
+ for(let k=0;k<arr.length;k+=4){const d=(random()-.5)*12+(random()>.987?20:0);arr[k]+=d;arr[k+1]+=d;arr[k+2]+=d}
+ ctx.putImageData(grain,0,0);return canvas.toDataURL('image/png');
+}
+const getArt={};
+function art(id){if(!getArt[id])getArt[id]=createPrint(prints.findIndex(p=>p.id===id));return getArt[id]}
+function values(s){const p=prints.find(x=>x.id===s.product),e=editions.find(x=>x.id===s.edition),z=sizes.find(x=>x.id===s.size);return {p,e,z,unit:p.base+e.markup+z.markup}}
+function key(s){return [s.product,s.edition,s.size].join('/')}
+function optionButtons(target,data,field,label){
+ const root=byId(target);for(const item of data){
+  const b=document.createElement('button');b.type='button';b.className='choice'+(field==='product'?' product-choice':'');b.dataset.field=field;b.dataset.value=item.id;b.setAttribute('aria-label',label+'：'+(item.label||item.title));
+  if(item.sw){const sw=document.createElement('i');sw.setAttribute('aria-hidden','true');sw.style.setProperty('--sw',item.sw);b.append(sw)}
+  b.append(document.createTextNode(item.label||item.title));b.onclick=()=>{state[field]=item.id;byId('status').textContent='';refresh()};root.append(b);
+ }}
+function refresh(){
+ const {p,e,z,unit}=values(state);byId('main-art').src=art(p.id);byId('main-art').alt=p.title+'，'+p.ink+'双色版画';byId('product-title').textContent=p.title;byId('english-title').textContent=p.name;
+ byId('product-desc').textContent=p.desc;byId('wall-label').textContent=p.tag;byId('proof-code').textContent=p.code;byId('ink-note').textContent=p.ink+' · 双色油墨';byId('format-note').textContent=z.dimensions;
+ document.querySelectorAll('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(state[b.dataset.field]===b.dataset.value)));
+ const count=byId('quantity').valueAsNumber,valid=Number.isInteger(count)&&count>=1&&count<=99;
+ byId('price').textContent=valid?money(unit*count):'—';byId('less').disabled=valid&&count<=1;byId('more').disabled=valid&&count>=99;byId('add').disabled=!valid;
+ byId('bag-count').textContent=basket.reduce((sum,row)=>sum+row.qty,0);
+}
+function changeQuantity(delta){const el=byId('quantity'),start=Number.isFinite(el.valueAsNumber)?Math.round(el.valueAsNumber):1;el.value=Math.max(1,Math.min(99,start+delta));byId('status').textContent='';refresh()}
+function chooseQuantity(){const qty=byId('quantity');qty.setCustomValidity('');const n=qty.valueAsNumber;if(!Number.isInteger(n)||n<1||n>99){qty.setCustomValidity('请输入 1 至 99 之间的整数。');byId('status').textContent='数量可选 1 至 99 件。'}else{byId('status').textContent=''}refresh()}
+function resetQuantity(n=1){byId('quantity').value=n;byId('quantity').setCustomValidity('')}
+function addToBag(event){event.preventDefault();const qty=byId('quantity').valueAsNumber;if(!Number.isInteger(qty)||qty<1||qty>99)return;
+ const existing=basket.find(row=>key(row)===key(state));if(existing&&existing.qty+qty>99){byId('status').textContent='同一配置最多 99 件，请调整数量。';return}
+ receipt=null;if(existing)existing.qty+=qty;else basket.push({product:state.product,edition:state.edition,size:state.size,qty});
+ refresh();byId('status').textContent='已加入购物袋 · '+values(state).p.title+' × '+qty;
+}
+function lineMarkup(row,removable){
+ const {p,e,z,unit}=values(row);return '<div class="bag-line"><img src="'+art(p.id)+'" alt=""><div><b>'+p.title+'</b><small>'+e.label+' / '+z.label+' / '+row.qty+' 件</small></div><span class="money">'+money(unit*row.qty)+'</span>'+(removable?'<button class="drop" type="button" data-remove="'+key(row)+'" aria-label="移除'+p.title+e.label+z.label+'">移除</button>':'')+'</div>';
+}
+function bagContents(){
+ const root=byId('bag-body');byId('bag-heading').textContent=receipt?'订单回执':'购物袋';
+ if(receipt){root.innerHTML='<div class="receipt-note"><b>已完成模拟订单</b><p>订单 '+receipt.id+' · 本次演示未发生扣款。</p></div>'+receipt.rows.map(r=>lineMarkup(r,false)).join('')+'<div class="quote"><span>订单合计</span><b>'+money(receipt.total)+'</b></div><button type="button" id="new-order" class="buy">开始新订单 <span>↗</span></button>';byId('new-order').onclick=()=>{receipt=null;resetQuantity();refresh();byId('status').textContent='新订单已开始。';byId('bag').close()};return}
+ if(!basket.length){root.innerHTML='<p class="bag-empty">购物袋还是空的。先挑一幅喜欢的作品。</p><button class="text-action" id="continue" type="button">返回选购</button>';byId('continue').onclick=()=>byId('bag').close();return}
+ const total=basket.reduce((sum,row)=>sum+values(row).unit*row.qty,0);root.innerHTML='<p class="bag-status">同款作品、版次与尺寸将合并计数。</p>'+basket.map(row=>lineMarkup(row,true)).join('')+'<div class="quote"><span>合计</span><b>'+money(total)+'</b></div><div class="bag-actions"><button id="place" type="button" class="buy">完成模拟下单 <span>↗</span></button><button id="continue" type="button" class="text-action">继续选购</button></div>';
+ root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{basket=basket.filter(row=>key(row)!==b.dataset.remove);refresh();bagContents();(root.querySelector('[data-remove]')||byId('continue')).focus()});
+ byId('continue').onclick=()=>byId('bag').close();byId('place').onclick=()=>{orderNumber++;receipt={id:'OP-'+String(orderNumber).padStart(3,'0'),rows:basket.slice(),total};basket=[];byId('status').textContent='';refresh();bagContents();byId('new-order').focus()};
+}
+optionButtons('products',prints,'product','作品');optionButtons('editions',editions,'edition','版次');optionButtons('sizes',sizes,'size','尺寸');
+byId('more').onclick=()=>{byId('quantity').setCustomValidity('');changeQuantity(1)};byId('less').onclick=()=>{byId('quantity').setCustomValidity('');changeQuantity(-1)};byId('quantity').addEventListener('input',chooseQuantity);byId('configure').addEventListener('submit',addToBag);
+byId('open-bag').onclick=()=>{bagContents();byId('bag').showModal()};byId('close-bag').onclick=()=>byId('bag').close();byId('bag').addEventListener('close',()=>byId('open-bag').focus());refresh();
+</script></body></html>

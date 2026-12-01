@@ -1,0 +1,11 @@
+{
+  "name": "uiyard-product-motion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.65.1",
+    "three": "0.187.0"
+  }
+}
