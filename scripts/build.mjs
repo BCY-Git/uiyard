@@ -1,3 +1,4 @@
+import {navigation} from '../gallery/navigation.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
 const read=(name,encoding='utf8')=>readFile(new URL(name,root),encoding);
@@ -9,8 +10,12 @@ const literal=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const data='const workAssets='+literal({motion:Object.fromEntries(media)})+';\nconst pressPage='+literal(await read('examples/press/index.html'))+';';
 const styles=(await read('gallery/home.css'))+'\n'+await read('gallery/motion.css');
 const gallery=await read('gallery/motion.js');
+const locale='const yardEnglish='+literal(JSON.parse(await read('gallery/english.json')))+';\n'+await read('gallery/locale.js');
+const navCSS=await read('gallery/navigation.css');
 const html=(await read('gallery/index.html'))
-  .replace('/* EDITION_STYLES */',()=>styles)
+  .replace('/* EDITION_STYLES */',()=>styles+'\n'+navCSS)
+  .replace('<!-- YARD_NAV -->',()=>navigation({work:'#press'}))
+  .replace('/* YARD_LOCALE */',()=>locale)
   .replace('/* EDITION_DATA */',()=>data)
   .replace('/* GALLERY_SCRIPT */',()=>gallery);
 await mkdir(new URL('dist/',root),{recursive:true});

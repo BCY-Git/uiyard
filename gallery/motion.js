@@ -83,7 +83,9 @@ function mountMotion() {
   for (const button of section.querySelectorAll('[data-brief]')) {
     button.onclick = async () => {
       const effect = tidalEffects.find(item => item.id === button.dataset.brief);
-      const brief = '我想给自己的产品做一支「'+effect.name+'」短片，参考 UIyard《潮汐帖》。'
+      const englishBrief = 'I would like a “'+yardLocale.english(effect.name)+'” film for my product, inspired by Tidal Index. '
+        +yardLocale.english(effect.description)+' I will provide the artwork. Please keep its design and colors and deliver a six-second landscape film for silent looping playback.';
+      const brief = yardLocale.language==='en' ? englishBrief : '我想给自己的产品做一支「'+effect.name+'」短片，参考 UIyard《潮汐帖》。'
         +'参考动作：'+effect.description+' 我会提供产品原图，希望保留原有图案和配色，交付可在网页静音循环播放的 6 秒横版视频。';
       try {
         await navigator.clipboard.writeText(brief);

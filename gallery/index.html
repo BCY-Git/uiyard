@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb">
 <title>UIyard · 网页设计与动效案例库</title>
 <style>/* EDITION_STYLES */</style>
 </head><body>
-<header class="mast"><nav class="container"><a class="brand" href="#home">UIyard</a><a href="#press">网站设计</a><a href="#motion">动效案例</a><a href="https://github.com/BCY-Git/uiyard">GitHub ↗</a></nav></header>
+<!-- YARD_NAV -->
 <main>
 <div id="home">
   <section class="intro container">
@@ -16,9 +16,16 @@
   <div id="motion"></div>
 </div>
 <section id="case" hidden><div class="container case-tools"><a href="#home">← 返回案例库</a><button type="button" id="save-case">下载案例 HTML ↓</button></div><iframe title="套色 · 独立版画商店" sandbox="allow-scripts allow-forms"></iframe></section>
+<section id="pro-info" class="intro container" hidden aria-labelledby="pro-title">
+  <a href="#home" class="text-link">← 返回案例库</a><p class="kicker">UIyard Pro</p>
+  <h1 id="pro-title">从案例到交付</h1>
+  <p>比较同一个网站的两种设计，导出参考代码和改稿包。使用完整动效工具，将商品原画制作成桌面和手机可拖动的短片。</p>
+  <a class="action" href="#press">试用社区版案例</a>
+</section>
 </main>
 <footer class="container">UIyard 社区版 · <a href="https://github.com/BCY-Git/uiyard/blob/main/LICENSE">MIT 代码许可</a> · <a href="https://github.com/BCY-Git/uiyard/blob/main/ASSETS.md">示例素材来自 UIyard</a></footer>
 <script>/* EDITION_DATA */</script>
+<script>/* YARD_LOCALE */</script>
 <script>/* GALLERY_SCRIPT */</script>
 <script>
 const home=document.getElementById('home'),caseView=document.getElementById('case'),frame=caseView.querySelector('iframe');
@@ -26,11 +33,14 @@ document.getElementById('motion').innerHTML=motionShowcase(false,'#press');
 mountMotion();
 function navigate(){
   const showCase=location.hash==='#press';
-  home.hidden=showCase;caseView.hidden=!showCase;
+  const showPro=location.hash==='#pro';
+  document.getElementById('pro-info').hidden=!showPro;
+  home.hidden=showCase||showPro;caseView.hidden=!showCase;
+  yardLocale.mark(showCase?'cases':showPro?'pro':location.hash==='#motion'?'motion':'');
   if(showCase&&!frame.hasAttribute('srcdoc'))frame.srcdoc=pressPage;
   if(location.hash==='#motion')document.getElementById('motion').scrollIntoView();
   else window.scrollTo(0,0);
-  document.title=showCase?'套色 · UIyard':'UIyard · 网页设计与动效案例库';
+  document.title=showPro?'UIyard Pro':showCase?'套色 · UIyard':'UIyard · 网页设计与动效案例库';
 }
 document.getElementById('save-case').onclick=()=>{
   const url=URL.createObjectURL(new Blob([pressPage],{type:'text/html;charset=utf-8'}));
