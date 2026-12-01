@@ -10,6 +10,12 @@ const yardLocale = (() => {
     if (!value || !/[\u3400-\u9fff]/.test(value)) return value;
     const word=value.trim();
     if (Object.hasOwn(yardEnglish,word)) return value.replace(word,()=>yardEnglish[word]);
+    const count=word.match(/^当前展示 (\d+) 个案例$/);
+    if(count) return count[1]+(count[1]==='1'?' case':' cases');
+    const arrow=word.match(/^(← )?(.+?)( [→↗↓])?$/);
+    if(arrow && (arrow[1] || arrow[3]) && Object.hasOwn(yardEnglish,arrow[2])){
+      return (arrow[1]||'')+yardEnglish[arrow[2]]+(arrow[3]||'');
+    }
     // Compound captions are assembled from the same labels as the case cards.
     const parts=word.split(/(\s+·\s+|　→　)/);
     if(parts.length>1) return value.replace(word,()=>parts.map(p=>Object.hasOwn(yardEnglish,p)?yardEnglish[p]:p).join(''));
