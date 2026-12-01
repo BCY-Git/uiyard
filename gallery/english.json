@@ -8,7 +8,6 @@
   "网页设计与动效案例库": "Web Design & Motion Library",
   "让设计有风格，": "Design with character.",
   "让作品动起来。": "Work in motion.",
-  "体验《套色》版画商店，或用揭纸模板把你自己的原画做成短片。": "Explore the Offset Press print shop, or turn your own artwork into a short film with the paper peel template.",
   "体验《套色》": "Visit Offset Press",
   "获取揭纸模板 ↗": "Get the paper peel template ↗",
   "← 返回案例库": "← Back to the library",
@@ -49,5 +48,14 @@
   "已复制「卡片悬浮」的制作需求，可发给制作方。": "Card Float brief copied.",
   "请复制下方「卡片悬浮」的制作需求。": "Copy the Card Float brief below.",
   "潮汐帖 · 卡片悬浮。 版画轻轻离开桌面，投影随高度散开。": "Tidal Index · Card Float. The print lifts off the table as its shadow softens.",
-  "浏览网站设计": "Browse web designs"
+  "浏览网站设计": "Browse web designs",
+  "体验网站设计，也能用文本模型为原画编排动效。换张图就能在本地导出 MP4，省下按秒生成视频的费用。": "Explore working websites, then choreograph your artwork with a text model. Swap in a new image and export an MP4 on your computer with no per-second video API fee.",
+  "浏览动效案例": "Browse motion studies",
+  "6 秒商品动效 · 模型费估算": "6-second product film · Estimated model fees",
+  "约为 MiniMax H3 生成同长度视频的 2.1%": "About 2.1% of the model fee for a MiniMax H3 clip of the same length",
+  "这笔费用怎么算？": "How is this estimated?",
+  "假设已有原画和揭纸模板，用 MiniMax M3 调整动作，共输入 10,000、输出 5,000 tokens。按每百万输入 ¥2.10、输出 ¥8.40 估算，模型费为 ¥0.063。成片在本地导出为 720P MP4。": "Start with existing artwork and a paper-peel template. Suppose editing the motion with MiniMax M3 uses 10,000 input and 5,000 output tokens. At CNY 2.10 per million input tokens and CNY 8.40 per million output tokens, that costs CNY 0.063. The 720p MP4 renders locally.",
+  "用同一张原画调用 MiniMax H3，768P 输出每秒 ¥0.50，6 秒为 ¥3.00。两种做法的模型费之比为 0.063 ÷ 3.00 = 2.1%。": "With the same image, MiniMax H3 charges CNY 0.50 per second of 768p output, or CNY 3.00 for six seconds. The model fee ratio is 0.063 ÷ 3.00 = 2.1%.",
+  "按 2026 年 12 月 1 日中国大陆 API 公开价测算，仅比较模型调用费。素材、人工和本地渲染用电另计。": "Estimate based on mainland China API list prices on 1 December 2026. Figures cover model usage only. Artwork, labor and local rendering electricity are separate.",
+  "MiniMax 官方定价 ↗": "MiniMax pricing ↗"
 }

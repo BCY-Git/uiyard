@@ -34,3 +34,22 @@
   .mast .navlink, .mast .navpro { white-space: nowrap; font-size: 12px; }
   .mast .navpro { gap: 4px; padding-inline: 7px; }
 }
+.motion-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 70px);
+}
+.motion-cost { padding-left: clamp(16px, 2vw, 30px); border-left: 1px solid var(--line); }
+.motion-cost-label { font: 600 12px/1.5 var(--sans); color: var(--soft); }
+.motion-cost-figure { margin: 3px 0 5px; font: 500 14px/1.5 var(--sans); }
+.motion-cost-figure strong { display: inline-block; margin-right: 5px; font: 550 clamp(24px, 2.15vw, 36px)/1.2 var(--serif); color: #284936; letter-spacing: -.035em; }
+.motion-cost details { max-width: 48ch; font: 400 13px/1.65 var(--sans); color: var(--soft); }
+.motion-cost summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.motion-cost summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.motion-cost details p { margin-top: 8px; }
+.motion-cost details a { display: inline-block; margin-top: 6px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media(max-width:700px) {
+  .motion-head { grid-template-columns: 1fr; gap: 16px; }
+  .motion-cost { border-left: 0; border-top: 1px solid var(--line); padding: 12px 0 0; }
+}

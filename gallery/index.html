@@ -10,8 +10,12 @@
   <section class="intro container">
     <p class="kicker">网页设计与动效案例库</p>
     <h1><span>让设计有风格，</span><span>让作品动起来。</span></h1>
-    <p>体验《套色》版画商店，或用揭纸模板把你自己的原画做成短片。</p>
-    <a class="action" href="#library">浏览网站设计</a><a class="text-link" href="https://github.com/BCY-Git/uiyard/tree/main/motion">获取揭纸模板 ↗</a>
+    <p>体验网站设计，也能用文本模型为原画编排动效。换张图就能在本地导出 MP4，省下按秒生成视频的费用。</p>
+    <div class="intro-actions">
+      <a class="action" href="#library">浏览网站设计</a>
+      <a class="action motion-action" href="#motion">浏览动效案例 <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="https://github.com/BCY-Git/uiyard/tree/main/motion">获取揭纸模板 ↗</a>
+    </div>
   </section>
   <div id="motion"></div>
 </div>
@@ -53,7 +57,7 @@ function navigate(){
   document.getElementById('case-desk').textContent=atlasText(caseDesks.press.name)+' ↗';
   if(route==='motion')document.getElementById('motion').scrollIntoView();
   else window.scrollTo(0,0);
-  if(!showDeskPage)document.title='UIyard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):atlasText(['Web design library','网站设计案例库']));
+  if(!showDeskPage)document.title='UIyard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):route==='motion'?atlasText(['Motion Studies','动效案例库']):atlasText(['Web design library','网站设计案例库']));
 
 }
 document.getElementById('save-case').onclick=()=>{

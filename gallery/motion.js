@@ -19,9 +19,19 @@ function motionShowcase(standalone, caseHref = '#work/press/a') {
     </figure>`).join('');
   return `<section class="motion-edition" aria-labelledby="motion-title"><div class="container">
     <header class="motion-head">
-      <p class="motion-kicker">动效案例库</p>
-      <${heading} id="motion-title">潮汐帖</${heading}>
-      <p class="motion-credit">同一张版画，三种动效。由我们的 <span lang="en">UIyard Product Motion Skill</span> 制作。</p>
+      <div>
+        <p class="motion-kicker">动效案例库</p>
+        <${heading} id="motion-title">潮汐帖</${heading}>
+        <p class="motion-credit">同一张版画，三种动效。由我们的 <span lang="en">UIyard Product Motion Skill</span> 制作。</p>
+      </div>
+      <aside class="motion-cost">
+        <p class="motion-cost-label">6 秒商品动效 · 模型费估算</p>
+        <p class="motion-cost-figure"><strong>¥0.063</strong> <span>约为 MiniMax H3 生成同长度视频的 2.1%</span></p>
+        <details><summary>这笔费用怎么算？</summary>
+          <p>假设已有原画和揭纸模板，用 MiniMax M3 调整动作，共输入 10,000、输出 5,000 tokens。按每百万输入 ¥2.10、输出 ¥8.40 估算，模型费为 ¥0.063。成片在本地导出为 720P MP4。</p><p>用同一张原画调用 MiniMax H3，768P 输出每秒 ¥0.50，6 秒为 ¥3.00。两种做法的模型费之比为 0.063 ÷ 3.00 = 2.1%。</p><p>按 2026 年 12 月 1 日中国大陆 API 公开价测算，仅比较模型调用费。素材、人工和本地渲染用电另计。</p>
+          <a href="https://platform.minimax.cn/docs/pricing/overview" target="_blank" rel="noopener noreferrer">MiniMax 官方定价 ↗</a>
+        </details>
+      </aside>
     </header>
     <div class="motion-strip" role="region" aria-label="三种版画动效，可横向浏览" tabindex="0">${tiles}</div>
     <div class="motion-foot"><a href="${caseHref}">查看原作网站《套色》 <span aria-hidden="true">↗</span></a><span class="motion-swipe">左右滑动浏览</span></div>
