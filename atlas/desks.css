@@ -42,3 +42,12 @@
 .community-project h3{font:600 26px/1.3 var(--serif);margin:12px 0 5px}
 @media(max-width:640px){.desk-swatch{display:none}.desk-widget li{gap:7px}.desk-page .desk-stage{min-width:0}.desk-page .desk-code{min-width:0}.desk-breadcrumb a,.case-entry-links a{padding-block:9px}.community-controls input{width:100%}.desk-widget button{min-height:36px}.desk-page .desk-widget li{flex-wrap:wrap}}
 @media(max-width:370px){.desk-page .desk-stage{display:none}.desk-code{font-size:10px}.desk-widget{padding-inline:10px}}
+.fusion-library .flex-library-heading h1{font:650 clamp(27px,2.6vw,43px)/1.15 var(--serif);letter-spacing:-.035em}
+.atlas-detailbar .related-desk-link{margin-right:0;text-decoration:underline;text-underline-offset:3px}
+.desk-widget .desk-folio-thumb{width:42px;height:33px;object-fit:cover}.desk-page .desk-folio-thumb{width:85px;height:50px}
+.desk-progress{display:inline-flex;gap:2px}.desk-progress i{width:7px;height:12px;border:1px solid var(--desk-rule)}.desk-progress .filled{background:var(--desk-accent);border-color:var(--desk-accent)}
+.desk-widget.theme-garden>ol>li{border-bottom-style:dashed}
+.desk-dates{display:flex;gap:3px;flex-wrap:wrap;margin-top:12px}.desk-dates button[aria-pressed=true]{background:var(--desk-fill);border-color:var(--desk-accent)}
+.desk-widget.theme-press>ol>li{flex-wrap:wrap}.desk-item .desk-inspect{border:0;border-bottom:1px dotted var(--desk-accent);font:inherit;font-weight:650;padding:2px 0;white-space:normal;text-align:left}
+.desk-widget .desk-lines{flex-basis:100%;padding:4px 12px;background:var(--desk-fill);list-style:none}.desk-widget .desk-lines li{font-size:12px;min-height:32px;justify-content:space-between}
+@media(max-width:540px){.atlas-detailbar{flex-wrap:wrap}.desk-page .desk-folio-thumb{width:50px;height:40px}.desk-page .desk-progress{display:none}}

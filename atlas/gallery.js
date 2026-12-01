@@ -13,11 +13,11 @@ function atlasTitle(){
 }
 function studioTile(m){
   const t=atlasText;
-    const name=yardLocale.language==='en'?m.name:m.zh;
-    return `<a href="#studio/${m.id}" class="atlas-study"><img width="900" height="550" src="${atlasData.posters[m.id]}" alt="${name} · ${t(m.purpose)}">
+  const name=yardLocale.language==='en'?m.name:m.zh;
+  return `<a href="#studio/${m.id}" class="atlas-study"><img width="900" height="550" src="${atlasData.posters[m.id]}" alt="${name} · ${t(m.purpose)}">
       <div class="atlas-byline"><h3>${name}</h3><span class="atlas-palette" aria-hidden="true">${m.colors.map(c=>'<i style="background:'+c+'"></i>').join('')}</span></div>
       <p>${t(m.material)}</p><div class="atlas-meta"><span>${t(m.purpose)}</span><span>${atlasData.models[m.id]?t(['Try demo','操作演示']):t(['View study','查看预览'])} ↗</span></div></a>`;
- }
+}
 function studioText(m){
   const family=Object.values(caseDesks).find(d=>d.studios.includes(m.id));
   return [m.name,m.zh,m.block,...m.material,...m.purpose,...atlasGroups[m.group],family?.tags,'后台管理 dashboard admin workspace'].join(' ');
@@ -39,12 +39,14 @@ function openStudio(host,id){
 }
 document.addEventListener('yardlanguagechange',()=>{
 
-  if(['studio'].includes(location.hash.slice(1).split('/')[0]))document.title='UIyard · '+atlasTitle();
+  if(location.hash.startsWith('#studio/'))document.title='UIyard · '+atlasTitle();
   if(!activeStudio?.host.isConnected||!activeStudio.host.querySelector('.atlas-detail'))return;
   const {host,id,frame}=activeStudio;
   if(!frame){openStudio(host,id);return}
   const meta=atlasData.catalog.find(m=>m.id===id), name=yardLocale.language==='en'?meta.name:meta.zh;
   host.querySelector('.atlas-detailbar a').textContent='← '+atlasText(['All dashboard studies','全部后台案例']);
+  const linked=host.querySelector('.related-desk-link');
+  if(linked)linked.textContent=atlasText(caseDesks[linked.hash.split('/')[1]].name)+' ↗';
   host.querySelector('.atlas-detailbar strong').textContent=name;frame.title=name;
   frame.contentWindow.postMessage({type:'uiyard:language',language:yardLocale.language},'*');
 });

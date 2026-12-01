@@ -16,6 +16,8 @@ const caseDesks = {
 };
 const deskFilters=new Map();
 const deskRows=new Map();
+const deskDates=new Map();
+const deskOpenOrders=new Set();
 function rowsFor(id){
   if(!deskRows.has(id)){
     const seeds=caseDesks[id].seed;
@@ -47,14 +49,27 @@ function deskAction(id,row,index){
 function deskWidget(id,compact=false){
   const d=caseDesks[id], tr=atlasText,rows=rowsFor(id);
   const stage=compact?-1:(deskFilters.get(id)??-1);
-  const list=rows.map((r,index)=>({r,index})).filter(({r})=>stage===-1||r.step===stage);
+  const date=compact?'all':(deskDates.get(id)??'all');
+  const dates=id==='garden'&&!compact?'<div class="desk-dates" role="group" aria-label="'+tr(['Visit date','到访日期'])+'">'+['all','06.18','06.19','06.20'].map(key=>'<button data-desk-date="'+key+'" type="button" aria-pressed="'+(key===date)+'">'+(key==='all'?tr(['All dates','全部日期']):key)+'</button>').join('')+'</div>':'';
+  const list=rows.map((r,index)=>({r,index})).filter(({r})=>(stage===-1||r.step===stage)&&(date==='all'||r.note[0].startsWith(date)));
   const filters=!compact&&id!=='fieldnotes'?'<div class="desk-filters">'+[[['All','全部'],-1],...d.stages.map((name,i)=>[name,i])].map(([name,i])=>'<button type="button" data-desk-filter="'+i+'" aria-pressed="'+(i===stage)+'">'+tr(name)+' <small>'+(i===-1?rows.length:rows.filter(r=>r.step===i).length)+'</small></button>').join('')+'</div>':'';
-  const entries=(compact?list.slice(0,2):list).map(({r,index})=>'<li><span class="desk-code">'+safeDesk(id==='fieldnotes'?String(index+1).padStart(2,'0'):r.id)+'</span><div class="desk-item"><strong>'+safeDesk(tr(r.title))+'</strong><small>'+safeDesk(tr(r.note))+'</small></div>'+(!compact&&id!=='fieldnotes'?'<span class="desk-stage">'+tr(d.stages[r.step])+'</span>':'')+deskAction(id,r,index)+'</li>').join('');
-  return '<div class="desk-widget theme-'+id+'" data-desk-widget="'+id+'" data-compact="'+compact+'"><div class="desk-mast"><b>'+tr(d.component)+'</b><span>'+tr(['Demo','演示'])+' / '+String(rows.length).padStart(2,'0')+'</span></div>'+filters+'<ol>'+entries+'</ol>'+(!entries?'<p class="desk-empty">'+tr(['No records at this stage.','当前状态没有记录。'])+'</p>':'')+'</div>';
+  const entries=(compact?list.slice(0,2):list).map(({r,index})=>{
+    const title=safeDesk(tr(r.title)), note=safeDesk(tr(r.note));
+    const folio=id==='fieldnotes'&&['coast','alpine'].includes(r.id)?'<img class="desk-folio-thumb" alt="" src="'+workAssets.images[r.id]+'">':'';
+    const progress=id==='press'?'<span class="desk-progress" aria-label="'+tr(d.stages[r.step])+'">'+d.stages.map((_,i)=>'<i class="'+(i<=r.step?'filled':'')+'"></i>').join('')+'</span>':'';
+    const canExpand=id==='press'&&!compact&&Array.isArray(r.items)&&r.items.length;
+    const opened=canExpand&&deskOpenOrders.has(r.id);
+    const heading=canExpand?'<button class="desk-inspect" type="button" data-order-detail="'+safeDesk(r.id)+'" aria-expanded="'+!!opened+'">'+title+(opened?' −':' +')+'</button>':'<strong>'+title+'</strong>';
+    const details=opened?'<ul class="desk-lines">'+r.items.map(item=>'<li>'+safeDesk(tr(printNames[item.product]||['Print','版画']))+' · '+safeDesk(item.size)+' · '+tr(item.edition==='signed'?['Signed','签名版']:['Standard','标准版'])+' × '+Number(item.qty)+'<b>¥'+Number(item.qty)*Number(item.unit)+'</b></li>').join('')+'</ul>':'';
+    return '<li><span class="desk-code">'+safeDesk(id==='fieldnotes'?String(index+1).padStart(2,'0'):r.id)+'</span>'+folio+
+      '<div class="desk-item">'+heading+'<small>'+note+'</small></div>'+progress+
+      (!compact&&id!=='fieldnotes'?'<span class="desk-stage">'+tr(d.stages[r.step])+'</span>':'')+deskAction(id,r,index)+details+'</li>';
+  }).join('');
+  return '<div class="desk-widget theme-'+id+'" data-desk-widget="'+id+'" data-compact="'+compact+'"><div class="desk-mast"><b>'+tr(d.component)+'</b><span>'+tr(['Demo','演示'])+' / '+String(rows.length).padStart(2,'0')+'</span></div>'+dates+filters+'<ol>'+entries+'</ol>'+(!entries?'<p class="desk-empty">'+tr(['No records at this stage.','当前状态没有记录。'])+'</p>':'')+'</div>';
 }
 function refreshDesks(id){
   const focused=document.activeElement, widget=focused?.closest('[data-desk-widget]');
-  const rowId=focused?.dataset.deskAction, filter=focused?.dataset.deskFilter;
+  const rowId=focused?.dataset.deskAction, filter=focused?.dataset.deskFilter, date=focused?.dataset.deskDate, order=focused?.dataset.orderDetail;
   for(const el of document.querySelectorAll('[data-desk-widget]')){
     const key=el.dataset.deskWidget;
     if(id&&key!==id)continue;
@@ -62,17 +77,19 @@ function refreshDesks(id){
     const next=temp.content.firstElementChild;el.replaceWith(next);
     if(el===widget){
       const controls=[...next.querySelectorAll('button')];
-      const match=controls.find(b=>rowId!==undefined?b.dataset.deskAction===rowId:b.dataset.deskFilter===filter);
+      const match=controls.find(b=>rowId!==undefined?b.dataset.deskAction===rowId:date!==undefined?b.dataset.deskDate===date:order!==undefined?b.dataset.orderDetail===order:b.dataset.deskFilter===filter);
       const target=match||next.querySelector('[data-desk-action]')||next; if(target===next)next.tabIndex=-1;
       target.focus({preventScroll:true});
     }
   }
 }
 document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-desk-action],[data-desk-filter]');
+  const button=event.target.closest('[data-desk-action],[data-desk-filter],[data-desk-date],[data-order-detail]');
   if(!button)return;
   const id=button.closest('[data-desk-widget]').dataset.deskWidget;
   if(button.hasAttribute('data-desk-filter')){deskFilters.set(id,Number(button.dataset.deskFilter));refreshDesks(id);return}
+  if(button.hasAttribute('data-desk-date')){deskDates.set(id,button.dataset.deskDate);refreshDesks(id);return}
+  if(button.hasAttribute('data-order-detail')){const key=button.dataset.orderDetail;if(deskOpenOrders.has(key))deskOpenOrders.delete(key);else deskOpenOrders.add(key);refreshDesks(id);return}
   const rows=rowsFor(id), row=rows.find(r=>r.id===button.dataset.deskAction);
   if(!row)return;
   if(id==='fieldnotes'){saveRows(id,[row,...rows.filter(r=>r!==row)]);return}
@@ -100,7 +117,8 @@ window.addEventListener('message',event=>{
   const id=frame.dataset.siteCase;
   if(id==='press'&&data.action==='order'&&/^OP-[A-Z0-9-]{5,40}$/.test(data.code)&&Object.hasOwn(printNames,data.print)&&Number.isSafeInteger(data.total)&&data.total>0&&Number.isSafeInteger(data.qty)&&data.qty>0){
     const rows=rowsFor(id);if(rows.some(r=>r.id===data.code))return;
+    if(!Array.isArray(data.items)||!data.items.length||!data.items.every(item=>item&&Object.hasOwn(printNames,item.product)&&['standard','regular','signed'].includes(item.edition)&&['A3','A4'].includes(item.size)&&Number.isSafeInteger(item.qty)&&item.qty>0&&Number.isSafeInteger(item.unit)&&item.unit>0))return;
     const title=printNames[data.print].map((s,i)=>s+(data.lines>1?(i?' 等':' +'):''));
-    saveRows(id,[{id:data.code,title,note:[data.qty+' prints · ¥'+data.total,data.qty+' 张 · ¥'+data.total],step:0},...rows]);
+    saveRows(id,[{id:data.code,title,note:[data.qty+' prints · ¥'+data.total,data.qty+' 张 · ¥'+data.total],items:data.items.map(({product,edition,size,qty,unit})=>({product,edition,size,qty,unit})),step:0},...rows]);
   }else if(caseDesks[id]?.receive)caseDesks[id].receive(data,frame);
 });

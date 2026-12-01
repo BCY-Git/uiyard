@@ -30,8 +30,10 @@ python3 motion/peel.py --art 我的原画.png --out 我的揭纸.mp4
 
 社区原创代码采用 [MIT 许可](LICENSE)。示例图片与成片按[素材使用说明](ASSETS.md)授权。项目依赖保留各自的许可证。
 
-## 后台设计图集
+## 网站与后台案例
 
-[打开图集](https://bcy-git.github.io/uiyard/#dashboards)。六个案例的封面来自实际运行的后台。社区版可操作 Imprint 和 Proofroom，其他案例可放大预览，完整交互在 Pro 版中提供。演示记录只在本次预览内更新。
+在[网站设计案例库](https://bcy-git.github.io/uiyard/#library)可直接操作《套色》的订单队列。前台模拟下单后，进入印务台查看同一订单的规格、数量和金额，随后装袋、发货。订单进度和案例卡共用当前标签页的演示数据。
+
+在「后台管理」中也可以按风格查看已有工作区。六个案例的封面来自实际运行的后台。社区版可操作 Imprint 和 Proofroom，其他案例可放大预览，完整交互在 Pro 版中提供。演示记录只在本次预览内更新。
 
 指标、趋势和表格的组合取自 [shadcn/ui dashboard-01](https://ui.shadcn.com/view/new-york-v4/dashboard-01)，工作区、侧栏折叠与分组导航取自 [sidebar-07](https://ui.shadcn.com/view/new-york-v4/sidebar-07)。项目从官方 registry 选用 Sidebar、Card、Table 组件并适配离线页面；第三方代码保留 [shadcn 的 MIT 声明](atlas/SHADCN-LICENSE)。排版、主题、业务数据和图库由 UIyard 制作。

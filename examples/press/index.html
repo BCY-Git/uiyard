@@ -125,7 +125,7 @@ function bagContents(){
  root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{basket=basket.filter(row=>key(row)!==b.dataset.remove);refresh();bagContents();(root.querySelector('[data-remove]')||byId('continue')).focus()});
  byId('continue').onclick=()=>byId('bag').close();byId('place').onclick=()=>{const token=crypto.getRandomValues(new Uint32Array(2));
  receipt={id:'OP-'+Array.from(token,n=>n.toString(36).toUpperCase()).join('-'),rows:basket.slice(),total};
- if(parent!==window)parent.postMessage({type:'uiyard:case',action:'order',code:receipt.id,print:basket[0].product,lines:basket.length,qty:basket.reduce((n,r)=>n+r.qty,0),total},'*');
+ if(parent!==window)parent.postMessage({type:'uiyard:case',action:'order',code:receipt.id,print:basket[0].product,items:basket.map(r=>({product:r.product,edition:r.edition,size:r.size,qty:r.qty,unit:values(r).unit})),lines:basket.length,qty:basket.reduce((n,r)=>n+r.qty,0),total},'*');
  basket=[];byId('status').textContent='';refresh();bagContents();byId('new-order').focus()};
 }
 optionButtons('products',prints,'product','作品');optionButtons('editions',editions,'edition','版次');optionButtons('sizes',sizes,'size','尺寸');
