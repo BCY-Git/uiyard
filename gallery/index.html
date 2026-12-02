@@ -54,13 +54,13 @@ function navigate(){
     home.replaceChildren();
   }
   if(showMotion){
-    motion.innerHTML=motionShowcase(true,'#press',id);
+    motion.innerHTML=motionShowcase(id,'#press');
     mountMotion();
   }else{
     motion.replaceChildren();
   }
   window.scrollTo(0,0);
-  if(!showDeskPage)document.title='UIyard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):showMotion||landing?atlasText(['Motion Studies','动效案例库']):atlasText(['Web design library','网站设计案例库']));
+  if(!showDeskPage)document.title='UIyard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):showMotion?motionPageTitle(id):landing?atlasText(['Motion Studies','动效案例库']):atlasText(['Web design library','网站设计案例库']));
 
 }
 document.getElementById('save-case').onclick=()=>{
@@ -70,14 +70,15 @@ document.getElementById('save-case').onclick=()=>{
 };
 document.addEventListener('yardlanguagechange',()=>{
   const [route,id]=location.hash.slice(1).split('/');
-  if(['','home','motion'].includes(route))document.title='UIyard · '+atlasText(['Motion Studies','动效案例库']);
+  if(route==='motion')document.title='UIyard · '+motionPageTitle(id);
+  if(['','home'].includes(route))document.title='UIyard · '+atlasText(['Motion Studies','动效案例库']);
   if(!document.getElementById('public-library').hidden)publicLibrary();
   if(['desk','component'].includes(route)&&Object.hasOwn(caseDesks,id))showDesk(document.getElementById('atlas-page'),id,route==='component');
   document.getElementById('case-desk').textContent=atlasText(caseDesks.press.name)+' ↗';
 });
 addEventListener('hashchange',()=>{
-  const fromIndex=document.activeElement?.closest('.motion-index');
+  const fromIndex=document.activeElement?.closest('.motion-collection, .motion-browse');
   navigate();
-  if(fromIndex)document.querySelector('.motion-choice[aria-current]')?.focus({preventScroll:true});
+  if(fromIndex)document.querySelector('#motion-title')?.focus({preventScroll:true});
 });navigate();
 </script></body></html>

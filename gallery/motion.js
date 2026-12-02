@@ -4,16 +4,39 @@ function findMotionStudy(id) {
   return workAssets.motionStudies.find(study => study.id === id) || workAssets.motionStudies[0];
 }
 
-function motionShowcase(standalone, caseHref = '#work/press/a', id) {
-  const heading = standalone ? 'h1' : 'h2';
-  const study = findMotionStudy(id);
-  const index = workAssets.motionStudies.map(item => {
-    const poster = workAssets.motion[item.effects[0].id].poster;
-    return `<a class="motion-choice" href="#motion/${item.id}" ${item===study?'aria-current="true"':''}>
-      <img src="${poster}" alt="" width="72" height="48">
-      <span><small>${item.medium[1]}</small><strong>${item.name[1]}</strong></span>
+function motionPageTitle(id) {
+  const title = atlasText(['Motion Studies','动效案例库']);
+  const study = workAssets.motionStudies.find(item => item.id === id);
+  return study ? title + ' · ' + atlasText(study.name) : title;
+}
+
+function motionCount(studies) {
+  const count = studies.reduce((sum, study) => sum + study.effects.length, 0);
+  return `<span>${studies.length}</span> <span>组作品</span> · <span>${count}</span> <span>支短片</span>`;
+}
+
+function motionOverview() {
+  const studies = workAssets.motionStudies;
+  const cards = studies.map(study => {
+    const poster = workAssets.motion[study.effects[0].id].poster;
+    return `<a class="motion-card" href="#motion/${study.id}">
+      <img src="${poster}" loading="lazy" width="1280" height="720" alt="">
+      <div><span class="motion-card-medium">${study.medium[1]}</span>
+      <h2>${study.name[1]}</h2><span class="motion-card-arrow" aria-hidden="true">↗</span></div>
     </a>`;
   }).join('');
+  return `<section class="motion-edition motion-overview" aria-labelledby="motion-title"><div class="container">
+    <header class="motion-intro"><h1 id="motion-title" tabindex="-1">动效案例库</h1><p>${motionCount(studies)}</p></header>
+    <nav class="motion-collection" aria-label="按作品浏览动效">${cards}</nav>
+  </div></section>`;
+}
+
+function motionShowcase(id, caseHref = '#work/press/a') {
+  const studies = workAssets.motionStudies;
+  const position = studies.findIndex(item => item.id === id);
+  if (position < 0) return motionOverview();
+  const study = studies[position];
+  const next = studies[(position + 1) % studies.length];
   const tiles = study.effects.map(effect => {
     const {id, name:[,name], description:[,description]} = effect;
     return `<figure class="motion-print">
@@ -26,13 +49,10 @@ function motionShowcase(standalone, caseHref = '#work/press/a', id) {
     </figure>`;
   }).join('');
   return `<section class="motion-edition" aria-labelledby="motion-title" data-study="${study.id}"><div class="container">
-    <header class="motion-intro">
-      <${heading} id="motion-title">动效案例库</${heading}>
-      <p><span>制作工具</span> <span lang="en">UIyard Product Motion Skill</span></p>
-    </header>
-    <nav class="motion-index" aria-label="按作品浏览动效">${index}</nav>
+    <nav class="motion-browse" aria-label="按作品浏览动效"><a href="#motion">← 全部动效</a>
+      <a href="#motion/${next.id}"><span>下一组</span> · <b>${next.name[1]}</b> →</a></nav>
     <div class="motion-head">
-      <div><h2 class="motion-work-title">${study.name[1]}</h2><p class="motion-credit">${study.description[1]}</p></div>
+      <div><p class="motion-card-medium">${study.medium[1]}</p><h1 class="motion-work-title" id="motion-title" tabindex="-1">${study.name[1]}</h1><p class="motion-credit">${study.description[1]}</p></div>
       ${study.id==='tidal' ? `<aside class="motion-cost">
         <p class="motion-cost-label">6 秒商品动效 · 模型费估算</p>
         <p class="motion-cost-figure"><strong>¥0.063</strong> <span>约为 MiniMax H3 生成同长度视频的 2.1%</span></p>
@@ -57,6 +77,7 @@ let unmountMotion = () => {};
 function mountMotion() {
   unmountMotion();
   const section = document.querySelector('.motion-edition');
+  if (!section?.dataset.study) return;
   const study = findMotionStudy(section.dataset.study);
   const videos = [...section.querySelectorAll('video')];
   const feedback = section.querySelector('.motion-feedback');
@@ -137,12 +158,11 @@ function motionLanding() {
   const studies=workAssets.motionStudies;
   const first=studies.find(item=>item.id==='after-hours')||studies[0];
   const ordered=[first,...studies.filter(item=>item!==first)];
-  const films=studies.reduce((count,item)=>count+item.effects.length,0);
   const choices=ordered.map(study=>{
     const poster=workAssets.motion[study.effects[0].id].poster;
     return `<button type="button" class="reel-choice" data-reel="${study.id}" aria-pressed="${study===first}" aria-controls="reel-player">
       <img src="${poster}" width="84" height="48" alt=""><span><strong>${study.name[1]}</strong><small>${study.medium[1]}</small></span></button>`;
-  }).join('');
+  });
   return `<section class="reel-cover" data-first="${first.id}" aria-labelledby="reel-title"><div class="reel-inside">
     <div class="reel-feature"><header class="reel-copy">
       <p class="reel-byline" lang="en">UIyard Product Motion</p>
@@ -154,8 +174,10 @@ function motionLanding() {
       <figcaption><a id="reel-caption" href="#motion/${first.id}"><b>${first.name[1]}</b><span aria-hidden="true"> / </span><span data-effect-name>${first.effects[0].name[1]}</span> <span aria-hidden="true">↗</span></a>
       <button type="button" class="reel-play" aria-controls="reel-player"><i aria-hidden="true"></i><span>播放</span></button></figcaption>
     </figure></div>
-    <div class="reel-program"><div class="reel-program-head"><h2>切换作品</h2><p><span>${studies.length}</span> <span>组作品</span> · <span>${films}</span> <span>支短片</span></p></div>
-      <div class="reel-choices" role="group" aria-label="切换作品">${choices}</div></div>
+    <div class="reel-program"><div class="reel-program-head"><h2>切换作品</h2><p>${motionCount(studies)}</p></div>
+      <div class="reel-choices" role="group" aria-label="切换作品">${choices.slice(0,4).join('')}</div>
+      ${choices.length>4?`<details class="reel-more"><summary><span>更多预览</span> <span>(${choices.length-4})</span></summary>
+        <div class="reel-choices" role="group" aria-label="更多预览">${choices.slice(4).join('')}</div></details>`:''}</div>
   </div></section>
   <section class="reel-web"><div><h2><a href="#library">网站设计案例库</a></h2><p>体验网站前台、配套后台和业务组件。</p></div>
     <div class="reel-web-links"><a href="#library">浏览网站设计 <span aria-hidden="true">↗</span></a><a href="#dashboards">后台管理 <span aria-hidden="true">↗</span></a></div></section>`;

@@ -1,5 +1,505 @@
 [
   {
+    "id": "umbra",
+    "name": [
+      "Umbra",
+      "朔望剧场"
+    ],
+    "medium": [
+      "Celestial atlas",
+      "天文星图"
+    ],
+    "description": [
+      "An observatory plate explores an eclipse, the lunar terminator and orbital resonance.",
+      "用同一张天文观测图，看掩食、晨昏线和轨道共振如何形成不同的节奏。"
+    ],
+    "effects": [
+      {
+        "id": "lunar-occultation",
+        "name": [
+          "First Contact",
+          "月影过境"
+        ],
+        "description": [
+          "A dark disc crosses an amber moon, briefly hiding its craters.",
+          "暗色圆盘掠过琥珀色月面，环形山依次被遮住。"
+        ]
+      },
+      {
+        "id": "lunar-terminator",
+        "name": [
+          "Terminator",
+          "晨昏分界"
+        ],
+        "description": [
+          "The curved boundary between light and shadow moves across a fixed crater field.",
+          "弧形明暗交界线扫过月面，陨石坑留在原位。"
+        ]
+      },
+      {
+        "id": "lunar-orbits",
+        "name": [
+          "Orbital Resonance",
+          "轨道共振"
+        ],
+        "description": [
+          "Three points keep different periods on tilted elliptical tracks.",
+          "三个星点沿倾角各异的椭圆轨道，分别运行一圈、两圈与三圈。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "airmail",
+    "name": [
+      "Air Mail Nº 17",
+      "十七号航邮"
+    ],
+    "medium": [
+      "Postal ephemera",
+      "邮政纸品"
+    ],
+    "description": [
+      "Follow a letter from its cancellation mark to its flight path and perforated stamp.",
+      "沿着一封航空信上的红蓝镶边，从邮戳读到航线，再看邮票如何离开信封。"
+    ],
+    "effects": [
+      {
+        "id": "postal-cancel",
+        "name": [
+          "Postmark",
+          "邮戳落印"
+        ],
+        "description": [
+          "A wooden cancellation stamp descends and leaves a red circular impression.",
+          "木柄戳章斜着落下，与信封接触时显出一圈红印。"
+        ]
+      },
+      {
+        "id": "postal-route",
+        "name": [
+          "Air Route",
+          "航线转寄"
+        ],
+        "description": [
+          "A miniature plane traces the curved connection between two postal stops.",
+          "纸飞机沿虚线弧飞行，身后留下朱红色的邮路。"
+        ]
+      },
+      {
+        "id": "postal-perf",
+        "name": [
+          "Perforation",
+          "揭起邮票"
+        ],
+        "description": [
+          "The blue stamp lifts and turns, separating its notched edge from the envelope.",
+          "蓝色邮票斜着移开，信封上露出一排齿孔印。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "loom",
+    "name": [
+      "Warp & Weft",
+      "经纬之间"
+    ],
+    "medium": [
+      "Woven textile",
+      "提花织物"
+    ],
+    "description": [
+      "A four-colour textile sample shows how thread becomes a diamond repeat.",
+      "观察四色纱线从穿梭到成纹的过程，再从织边看布面如何一列列拆开。"
+    ],
+    "effects": [
+      {
+        "id": "loom-shuttle",
+        "name": [
+          "Flying Shuttle",
+          "梭子穿纬"
+        ],
+        "description": [
+          "A wooden shuttle crosses the taut warp as woven rows accumulate behind it.",
+          "木梭在绷紧的经线上往返，经过的行逐渐织成布面。"
+        ]
+      },
+      {
+        "id": "loom-lift",
+        "name": [
+          "Lift Plan",
+          "提综成纹"
+        ],
+        "description": [
+          "Successive lifts shift the red diamonds through the fixed warp.",
+          "提综次序逐行变化，朱红菱形在固定经线上移动。"
+        ]
+      },
+      {
+        "id": "loom-edge",
+        "name": [
+          "Open Selvedge",
+          "织边拆线"
+        ],
+        "description": [
+          "The woven edge recedes to expose bare threads and loose ends.",
+          "布边逐列退回，露出细密的经线和悬在边缘的纱头。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prism",
+    "name": [
+      "Spectral Bench",
+      "三棱色谱"
+    ],
+    "medium": [
+      "Optical diagram",
+      "光学图解"
+    ],
+    "description": [
+      "A glass prism turns one line of light into a fan, a moving spectrum and a combined beam.",
+      "一束白光进入玻璃棱镜，分别观察色散、偏转和复合。"
+    ],
+    "effects": [
+      {
+        "id": "prism-split",
+        "name": [
+          "Dispersion",
+          "白光分色"
+        ],
+        "description": [
+          "A narrow incident beam opens into six coloured rays.",
+          "细白光进入棱镜后，从另一侧逐渐展开成六道色光。"
+        ]
+      },
+      {
+        "id": "prism-turn",
+        "name": [
+          "Deflection",
+          "棱镜转向"
+        ],
+        "description": [
+          "The prism rocks and the spectrum tilts across the optical bench.",
+          "三角棱镜往复转动，彩色光带随之上下偏转。"
+        ]
+      },
+      {
+        "id": "prism-rejoin",
+        "name": [
+          "Recombination",
+          "色束合流"
+        ],
+        "description": [
+          "A second prism brings the coloured rays back to one white beam.",
+          "第二块棱镜让分开的色束交汇，重新汇成一道白光。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tea",
+    "name": [
+      "Thé de trois heures",
+      "午后三点"
+    ],
+    "medium": [
+      "Tea service",
+      "茶器静物"
+    ],
+    "description": [
+      "Look straight into the cup for a pour, unfurling leaves and concentric ripples.",
+      "从杯口往下看，茶汤的液面、舒开的叶片和落水形成的涟漪各有节奏。"
+    ],
+    "effects": [
+      {
+        "id": "tea-pour",
+        "name": [
+          "First Pour",
+          "注水成汤"
+        ],
+        "description": [
+          "An amber stream lands off-centre as the pool expands inside the cup.",
+          "琥珀色水流斜斜落进瓷杯，茶汤从杯底向杯壁摊开。"
+        ]
+      },
+      {
+        "id": "tea-unfurl",
+        "name": [
+          "Leaf Unfurl",
+          "叶底舒展"
+        ],
+        "description": [
+          "Five olive-green leaves open from a tight rosette beneath the tea.",
+          "五片青叶从杯心向外舒展，露出叶片的脉络。"
+        ]
+      },
+      {
+        "id": "tea-ripple",
+        "name": [
+          "Surface Study",
+          "杯口涟漪"
+        ],
+        "description": [
+          "A falling drop sends rings outwards across the tea.",
+          "一滴水从杯面上方落下，几圈细纹依次向杯壁散开。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "night-line",
+    "name": [
+      "Night Line",
+      "末班电车"
+    ],
+    "medium": [
+      "Transit graphics",
+      "交通导视"
+    ],
+    "description": [
+      "A night service told through a station elevation, a junction diagram and a split-flap board.",
+      "用站台侧影、换乘线路和机械翻牌，讲一班夜车的三个瞬间。"
+    ],
+    "effects": [
+      {
+        "id": "night-arrival",
+        "name": [
+          "Eastbound",
+          "列车进站"
+        ],
+        "description": [
+          "An ivory and vermilion tram glides past the station lamps.",
+          "米白朱红色车厢从站灯后滑入，车窗与站台立柱依次交错。"
+        ]
+      },
+      {
+        "id": "night-junction",
+        "name": [
+          "Interchange",
+          "线路换乘"
+        ],
+        "description": [
+          "A single marker follows the orange route and switches to the green line at the junction.",
+          "白色车标沿橙线前进，在交汇处切入绿色路线。"
+        ]
+      },
+      {
+        "id": "night-flap",
+        "name": [
+          "Split Flap",
+          "站牌翻页"
+        ],
+        "description": [
+          "Five mechanical tiles flip in sequence between the northbound and southbound destinations.",
+          "五块站牌由左至右错拍翻下，在南行与北行之间切换。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aperture",
+    "name": [
+      "Octant Nº 8",
+      "八叶光圈"
+    ],
+    "medium": [
+      "Camera mechanics",
+      "相机机构"
+    ],
+    "description": [
+      "A cutaway viewfinder lets you watch the iris, a split-image rangefinder and a zoom lens.",
+      "透过一只剖开的镜头，观察光圈叶片、裂像对焦屏和变焦取景。"
+    ],
+    "effects": [
+      {
+        "id": "lens-iris",
+        "name": [
+          "Iris Diaphragm",
+          "叶片收光"
+        ],
+        "description": [
+          "Eight overlapping blades change the opening around a small mountain landscape.",
+          "八枚叶片轮流遮叠，露出大小变化的八边形山景。"
+        ]
+      },
+      {
+        "id": "lens-focus",
+        "name": [
+          "Split Focus",
+          "裂像合焦"
+        ],
+        "description": [
+          "The two halves of a landscape slide into alignment along the centre line.",
+          "取景器上下两半的山脊错开，再沿中线重新对齐。"
+        ]
+      },
+      {
+        "id": "lens-zoom",
+        "name": [
+          "Zoom Finder",
+          "焦距推拉"
+        ],
+        "description": [
+          "The angle of view narrows around the mountain while the lens barrel stays fixed.",
+          "镜筒固定，取景范围渐窄，山脊和落日随焦距改变而放大。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beacon",
+    "name": [
+      "Harbour Light",
+      "汐港灯塔"
+    ],
+    "medium": [
+      "Maritime illustration",
+      "航海插画"
+    ],
+    "description": [
+      "A coastal signal station keeps time with its lantern, tide gauge and marker buoy.",
+      "站在同一处海岸，看灯塔巡海、刻度尺读潮和航标随浪闪动。"
+    ],
+    "effects": [
+      {
+        "id": "beacon-sweep",
+        "name": [
+          "Lantern Sweep",
+          "转灯巡海"
+        ],
+        "description": [
+          "A fan of warm light turns across the open water and the headland.",
+          "暖黄色光束从海面扫回岬角，随着灯头转向变窄再展开。"
+        ]
+      },
+      {
+        "id": "beacon-tide",
+        "name": [
+          "Tide Gauge",
+          "潮尺读数"
+        ],
+        "description": [
+          "The waterline climbs and falls against a marked staff offshore.",
+          "水线沿潮尺上下移动，指针旁的水位读数随潮汐变化。"
+        ]
+      },
+      {
+        "id": "beacon-buoy",
+        "name": [
+          "Marker Signal",
+          "浮标闪讯"
+        ],
+        "description": [
+          "A red buoy rocks on its mooring as its amber lamp pulses.",
+          "红色浮标随波起伏，顶端的琥珀色信号灯亮起又熄灭。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tempo",
+    "name": [
+      "Tempo quattro",
+      "四拍节律"
+    ],
+    "medium": [
+      "Rhythm instrument",
+      "节奏器械"
+    ],
+    "description": [
+      "Compare the pulse of a mechanical pendulum, three sequencer rows and an accent wheel.",
+      "把节拍拆成三种看得见的动作，分别由机械摆锤、分层步进器和重音转盘呈现。"
+    ],
+    "effects": [
+      {
+        "id": "tempo-swing",
+        "name": [
+          "Pendulum",
+          "摆锤定拍"
+        ],
+        "description": [
+          "The brass-weighted pendulum swings across the scale of a wooden metronome.",
+          "黄铜配重随摆杆在木质节拍器的标尺前往复。"
+        ]
+      },
+      {
+        "id": "tempo-steps",
+        "name": [
+          "Polyrhythm",
+          "节拍分层"
+        ],
+        "description": [
+          "Three, four and six steps light up against the same repeating measure.",
+          "三拍、四拍、六拍在同一周期里依次点亮，每到小节末尾重新会合。"
+        ]
+      },
+      {
+        "id": "tempo-wheel",
+        "name": [
+          "Accent Wheel",
+          "重音轮转"
+        ],
+        "description": [
+          "A pointer circles eight alternating beat markers, passing from strong to weak.",
+          "一根指针绕过八个交替排列的标点，把强弱重音串成循环。"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "citrus",
+    "name": [
+      "Citrus sinensis",
+      "一颗血橙"
+    ],
+    "medium": [
+      "Botanical packaging",
+      "植物包装"
+    ],
+    "description": [
+      "A botanical label follows a blood orange from its cut face to its peel and juice.",
+      "沿着一张植物图鉴标签，看血橙切面、连成带的果皮和落进玻璃杯的果汁。"
+    ],
+    "effects": [
+      {
+        "id": "citrus-section",
+        "name": [
+          "Cross Section",
+          "横切显瓣"
+        ],
+        "description": [
+          "The rind and cut face move apart, exposing the blood-orange segments.",
+          "整果与横切面向两边错开，露出橙红色瓣膜和果粒。"
+        ]
+      },
+      {
+        "id": "citrus-peel",
+        "name": [
+          "Continuous Peel",
+          "果皮成带"
+        ],
+        "description": [
+          "A continuous strip of orange rind drops into a long spiral.",
+          "一条连续的橙皮从果身垂下，逐渐拉成长螺旋。"
+        ]
+      },
+      {
+        "id": "citrus-press",
+        "name": [
+          "Fresh Press",
+          "果汁落杯"
+        ],
+        "description": [
+          "Drops fall from a cut orange as the juice in a tapered tumbler rises.",
+          "果汁从切开的血橙滴进锥形玻璃杯，杯中的橙色液面逐渐升高。"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tidal",
     "name": ["Tidal Index", "潮汐帖"],
     "medium": ["Art print", "版画"],
