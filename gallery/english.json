@@ -60,5 +60,19 @@
   "MiniMax 官方定价 ↗": "MiniMax pricing ↗",
   "制作工具": "Made with",
   "按作品浏览动效": "Browse motion studies by work",
-  "动效短片，可横向浏览": "Motion films. Scroll horizontally to explore."
+  "动效短片，可横向浏览": "Motion films. Scroll horizontally to explore.",
+  "一张原画，三种动法。用文本模型编排动作，在本地导出短片，省下按秒生成视频的费用。": "Three ways to animate one artwork. Choreograph the motion with a text model and render locally to save on per-second video fees.",
+  "浏览全部动效": "Explore all motion studies",
+  "播放": "Play",
+  "暂停": "Pause",
+  "切换作品": "Select a series",
+  "组作品": "series",
+  "支短片": "films",
+  "网站设计案例库": "Web Design Library",
+  "体验网站前台、配套后台和业务组件。": "Try the public sites, their admin workspaces and the components that connect them.",
+  "后台管理": "Admin workspaces",
+  "浏览案例": "Browse the catalog",
+  "打开背景原图": "View the background artwork",
+  "原创动效与网站设计": "Original motion and web design",
+  "用动效工具把原画制作成短片，支持桌面和手机拖动播放。网站设计案例提供两种方案对比、参考代码与改稿包。": "Turn artwork into films you can scrub on desktop and mobile. The web design library also includes paired designs, reference code and revision briefs."
 }

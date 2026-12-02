@@ -45,6 +45,7 @@ function motionShowcase(standalone, caseHref = '#work/press/a', id) {
     <div class="motion-strip" role="region" aria-label="动效短片，可横向浏览" tabindex="0">${tiles}</div>
     <div class="motion-foot">
       ${study.id==='tidal' ? `<a href="${caseHref}">查看原作网站《套色》 <span aria-hidden="true">↗</span></a>` : ''}
+      ${caseHref==='#press'&&study.id==='tidal'?'<a href="https://github.com/BCY-Git/uiyard/tree/main/motion">获取揭纸模板 ↗</a>':''}
       <span class="motion-swipe">左右滑动浏览</span>
     </div>
     <p class="motion-feedback" role="status"></p>
@@ -130,5 +131,82 @@ function mountMotion() {
     document.removeEventListener('visibilitychange', sync);
     videos.forEach(video => video.pause());
     unmountMotion = () => {};
+  };
+}
+function motionLanding() {
+  const studies=workAssets.motionStudies;
+  const first=studies.find(item=>item.id==='after-hours')||studies[0];
+  const ordered=[first,...studies.filter(item=>item!==first)];
+  const films=studies.reduce((count,item)=>count+item.effects.length,0);
+  const choices=ordered.map(study=>{
+    const poster=workAssets.motion[study.effects[0].id].poster;
+    return `<button type="button" class="reel-choice" data-reel="${study.id}" aria-pressed="${study===first}" aria-controls="reel-player">
+      <img src="${poster}" width="84" height="48" alt=""><span><strong>${study.name[1]}</strong><small>${study.medium[1]}</small></span></button>`;
+  }).join('');
+  return `<section class="reel-cover" data-first="${first.id}" aria-labelledby="reel-title"><div class="reel-inside">
+    <div class="reel-feature"><header class="reel-copy">
+      <p class="reel-byline" lang="en">UIyard Product Motion</p>
+      <h1 id="reel-title">动效案例库</h1>
+      <p class="reel-description">一张原画，三种动法。用文本模型编排动作，在本地导出短片，省下按秒生成视频的费用。</p>
+      <a class="reel-enter" href="#motion"><span>浏览全部动效</span><span aria-hidden="true">→</span></a>
+    </header>
+    <figure class="reel-stage"><div class="reel-screen"><video id="reel-player" muted playsinline loop preload="none" width="1280" height="720" aria-labelledby="reel-caption" poster="${workAssets.motion[first.effects[0].id].poster}"></video></div>
+      <figcaption><a id="reel-caption" href="#motion/${first.id}"><b>${first.name[1]}</b><span aria-hidden="true"> / </span><span data-effect-name>${first.effects[0].name[1]}</span> <span aria-hidden="true">↗</span></a>
+      <button type="button" class="reel-play" aria-controls="reel-player"><i aria-hidden="true"></i><span>播放</span></button></figcaption>
+    </figure></div>
+    <div class="reel-program"><div class="reel-program-head"><h2>切换作品</h2><p><span>${studies.length}</span> <span>组作品</span> · <span>${films}</span> <span>支短片</span></p></div>
+      <div class="reel-choices" role="group" aria-label="切换作品">${choices}</div></div>
+  </div></section>
+  <section class="reel-web"><div><h2><a href="#library">网站设计案例库</a></h2><p>体验网站前台、配套后台和业务组件。</p></div>
+    <div class="reel-web-links"><a href="#library">浏览网站设计 <span aria-hidden="true">↗</span></a><a href="#dashboards">后台管理 <span aria-hidden="true">↗</span></a></div></section>`;
+}
+
+function mountReel() {
+  unmountMotion();
+  const cover=document.querySelector('.reel-cover');
+  const video=cover.querySelector('video'), toggle=cover.querySelector('.reel-play');
+  const caption=cover.querySelector('#reel-caption'), choices=[...cover.querySelectorAll('[data-reel]')];
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  let wantsPlay=!preference.matches, inView=false, disposed=false, revision=0, film;
+  function reflect(){
+    toggle.dataset.playing=String(!video.paused);
+    toggle.querySelector('span').textContent=yardLocale.language==='en'?(video.paused?'Play':'Pause'):(video.paused?'播放':'暂停');
+  }
+  function sync(){
+    const request=++revision;
+    if(!wantsPlay||!inView||document.hidden){video.pause();reflect();return}
+    if(!video.hasAttribute('src'))video.src=film.film;
+    video.play().catch(error=>{
+      if(!disposed&&request===revision&&error.name!=='AbortError'){wantsPlay=false;reflect()}
+    });
+  }
+  function select(study){
+    const effect=study.effects[0];
+    ++revision;video.pause();video.removeAttribute('src');
+    film=workAssets.motion[effect.id];video.poster=film.poster;video.load();
+    video.defaultPlaybackRate=video.playbackRate=study.id==='tidal'?1.5:1;
+    const lang=yardLocale.language==='en'?0:1;
+    caption.href='#motion/'+study.id;caption.querySelector('b').textContent=study.name[lang];
+    caption.querySelector('[data-effect-name]').textContent=effect.name[lang];
+    for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.reel===study.id));
+    sync();
+  }
+  choices.forEach(b=>{b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')select(findMotionStudy(b.dataset.reel))}});
+  toggle.onclick=()=>{wantsPlay=video.paused;sync()};
+  function language(){
+    const study=findMotionStudy(choices.find(b=>b.getAttribute('aria-pressed')==='true').dataset.reel);
+    const lang=yardLocale.language==='en'?0:1;
+    caption.querySelector('b').textContent=study.name[lang];caption.querySelector('[data-effect-name]').textContent=study.effects[0].name[lang];reflect();
+  }
+  function reduced(){wantsPlay=!preference.matches;sync()}
+  video.addEventListener('play',reflect);video.addEventListener('pause',reflect);
+  document.addEventListener('yardlanguagechange',language);
+  document.addEventListener('visibilitychange',sync);preference.addEventListener('change',reduced);
+  const observer=new IntersectionObserver(entries=>{inView=entries.at(-1).isIntersecting;sync()});
+  select(findMotionStudy(cover.dataset.first));observer.observe(video);
+  unmountMotion=()=>{
+    disposed=true;observer.disconnect();video.pause();video.removeAttribute('src');video.load();
+    document.removeEventListener('yardlanguagechange',language);document.removeEventListener('visibilitychange',sync);
+    preference.removeEventListener('change',reduced);unmountMotion=()=>{};
   };
 }

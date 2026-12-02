@@ -4,8 +4,8 @@ export function navigation({work,studio=false}) {
   return `<header class="yard-header"><nav class="container yard-nav" aria-label="主导航">
     <a class="yard-brand" href="#home" aria-label="UIyard"><i aria-hidden="true"></i>UIyard</a>
     <div class="yard-sections">
-      <a class="yard-link" data-nav="cases" href="${work}"><span class="yard-wide">网站设计</span><span class="yard-short">网页</span></a>
       <a class="yard-link" data-nav="motion" href="#motion"><span class="yard-wide">动效案例</span><span class="yard-short">动效</span></a>
+      <a class="yard-link" data-nav="cases" href="${work}"><span class="yard-wide">网站设计</span><span class="yard-short">网页</span></a>
     </div>
     <div class="yard-tools">
       <a class="yard-git" href="https://github.com/BCY-Git/uiyard" target="_blank" rel="noopener noreferrer" aria-label="UIyard on GitHub">
