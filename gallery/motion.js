@@ -18,17 +18,119 @@ function motionCount(studies) {
 function motionOverview() {
   const studies = workAssets.motionStudies;
   const cards = studies.map(study => {
-    const poster = workAssets.motion[study.effects[0].id].poster;
-    return `<a class="motion-card" href="#motion/${study.id}">
-      <img src="${poster}" loading="lazy" width="1280" height="720" alt="">
-      <div><span class="motion-card-medium">${study.medium[1]}</span>
-      <h2>${study.name[1]}</h2><span class="motion-card-arrow" aria-hidden="true">↗</span></div>
-    </a>`;
+    const playerId = 'preview-' + study.id;
+    const effects = study.effects.map((effect, index) =>
+      `<button type="button" data-effect="${index}" id="pick-${effect.id}" aria-controls="${playerId}"
+        aria-pressed="${index === 0}">${effect.name[1]}</button>`
+    ).join('');
+    return `<article class="motion-card" data-series="${study.id}" aria-labelledby="series-${study.id}">
+      <div class="motion-frame">
+        <video id="${playerId}" width="1280" height="720" muted playsinline loading="lazy" preload="none"
+          poster="${workAssets.motion[study.effects[0].id].poster}"
+          aria-labelledby="series-${study.id} pick-${study.effects[0].id}"></video>
+        <button class="motion-toggle" type="button" aria-controls="${playerId}" aria-describedby="series-${study.id}" aria-label="播放"><i aria-hidden="true"></i></button>
+      </div>
+      <header><span class="motion-card-medium">${study.medium[1]}</span>
+        <h2 id="series-${study.id}"><a href="#motion/${study.id}">${study.name[1]} <span aria-hidden="true">↗</span></a></h2></header>
+      <div class="motion-picks" role="group" aria-labelledby="series-${study.id}">${effects}</div>
+    </article>`;
   }).join('');
   return `<section class="motion-edition motion-overview" aria-labelledby="motion-title"><div class="container">
     <header class="motion-intro"><h1 id="motion-title" tabindex="-1">动效案例库</h1><p>${motionCount(studies)}</p></header>
-    <nav class="motion-collection" aria-label="按作品浏览动效">${cards}</nav>
+    <div class="motion-collection">${cards}</div>
   </div></section>`;
+}
+
+function mountMotionOverview(section) {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const listeners = new AbortController();
+  const options = {signal: listeners.signal};
+  const previews = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const preview = previews.get(entry.target);
+      preview.visible = entry.isIntersecting && entry.intersectionRatio >= .15;
+      sync(preview);
+    }
+  }, {threshold: [0, .15]});
+
+  function showPlayback(preview, enabled) {
+    preview.enabled = enabled;
+    preview.toggle.dataset.playing = String(enabled);
+    // The existing locale observer translates the new label when the language is English.
+    preview.toggle.setAttribute('aria-label', enabled ? '暂停' : '播放');
+  }
+
+  function sync(preview) {
+    const {video, study, index} = preview;
+    const revision = ++preview.revision;
+    if (!preview.visible || document.hidden) {
+      video.pause();
+      return;
+    }
+    const media = workAssets.motion[study.effects[index].id];
+    if (!preview.enabled) {
+      video.pause();
+      return;
+    }
+    if (!video.hasAttribute('src')) video.src = media.film;
+    if (video.paused) video.play().catch(error => {
+      if (!listeners.signal.aborted && revision === preview.revision && error.name !== 'AbortError') {
+        showPlayback(preview, false);
+      }
+    });
+  }
+
+  function select(preview, index) {
+    const {video, study, picks} = preview;
+    preview.index = index;
+    video.pause();
+    video.removeAttribute('src');
+    video.poster = workAssets.motion[study.effects[index].id].poster;
+    video.load();
+    video.setAttribute('aria-labelledby', 'series-' + study.id + ' ' + picks[index].id);
+    picks.forEach((pick, i) => pick.setAttribute('aria-pressed', String(i === index)));
+    sync(preview);
+  }
+
+  for (const card of section.querySelectorAll('.motion-card')) {
+    const study = findMotionStudy(card.dataset.series);
+    const video = card.querySelector('video');
+    const toggle = card.querySelector('.motion-toggle');
+    const picks = [...card.querySelectorAll('[data-effect]')];
+    const preview = {study, video, toggle, picks, index: 0, revision: 0, visible: false};
+    previews.set(video, preview);
+    video.muted = true;
+    video.defaultPlaybackRate = video.playbackRate = study.id === 'tidal' ? 1.5 : 1;
+    showPlayback(preview, !preference.matches);
+    video.addEventListener('ended', () => select(preview, (preview.index + 1) % picks.length), options);
+    picks.forEach((pick, index) => pick.addEventListener('click', () => {
+      if (index !== preview.index) select(preview, index);
+    }, options));
+    toggle.addEventListener('click', () => {
+      showPlayback(preview, !preview.enabled);
+      sync(preview);
+    }, options);
+    observer.observe(video);
+  }
+
+  document.addEventListener('visibilitychange', () => previews.forEach(sync), options);
+  preference.addEventListener('change', () => previews.forEach(preview => {
+    showPlayback(preview, !preference.matches);
+    sync(preview);
+  }), options);
+  unmountMotion = () => {
+    listeners.abort();
+    observer.disconnect();
+    for (const video of previews.keys()) {
+      video.pause();
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+    }
+    unmountMotion = () => {};
+  };
 }
 
 function motionShowcase(id, caseHref = '#work/press/a') {
@@ -77,7 +179,11 @@ let unmountMotion = () => {};
 function mountMotion() {
   unmountMotion();
   const section = document.querySelector('.motion-edition');
-  if (!section?.dataset.study) return;
+  if (!section) return;
+  if (section.classList.contains('motion-overview')) {
+    mountMotionOverview(section);
+    return;
+  }
   const study = findMotionStudy(section.dataset.study);
   const videos = [...section.querySelectorAll('video')];
   const feedback = section.querySelector('.motion-feedback');
