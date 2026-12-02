@@ -1,5 +1,6 @@
 // Page composition adapted from shadcn/ui dashboard-01 and sidebar-07, MIT.
 import React, {useEffect, useRef, useState} from 'react';
+import {Operations} from './operations';
 import {createRoot} from 'react-dom/client';
 import {SidebarInset, SidebarHeader, SidebarFooter, SidebarContent, SidebarGroup, SidebarMenu, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubItem, Card, CardDescription, CardTitle, Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from './primitives';
 
@@ -70,4 +71,4 @@ function Studio(){
     <dialog ref={dialog} onClose={()=>setSelected(null)}>{row&&<><button className="close" onClick={()=>dialog.current.close()} aria-label={t('Close details','关闭详情')}>×</button><small>{row.id}</small><h2>{tr(row.title)}</h2><p>{t('Owner','负责人')} · {row.owner}</p><p>{tr(model.metric)} · {row.units}</p><label>{t('Status','状态')} <select value={row.state} onChange={e=>setRows(rs=>rs.map(r=>r.id===row.id?{...r,state:e.target.value}:r))}>{states.map(k=><option value={k} key={k}>{tr(stateNames[k])}</option>)}</select></label></>}</dialog>
   </div>;
 }
-createRoot(document.getElementById('app')).render(<Studio/>);
+createRoot(document.getElementById('app')).render(demo.model.layout?<Operations demo={demo}/>:<Studio/>);

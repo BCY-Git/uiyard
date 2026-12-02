@@ -51,3 +51,5 @@
 .desk-widget.theme-press>ol>li{flex-wrap:wrap}.desk-item .desk-inspect{border:0;border-bottom:1px dotted var(--desk-accent);font:inherit;font-weight:650;padding:2px 0;white-space:normal;text-align:left}
 .desk-widget .desk-lines{flex-basis:100%;padding:4px 12px;background:var(--desk-fill);list-style:none}.desk-widget .desk-lines li{font-size:12px;min-height:32px;justify-content:space-between}
 @media(max-width:540px){.atlas-detailbar{flex-wrap:wrap}.desk-page .desk-folio-thumb{width:50px;height:40px}.desk-page .desk-progress{display:none}}
+
+.desk-widget .desk-claim{grid-column:1/-1;justify-self:end;text-decoration:underline;text-underline-offset:3px}

@@ -1,3 +1,4 @@
+import {workflows} from './workflows.mjs';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
@@ -10,8 +11,12 @@ export async function buildAtlas({build,nodeModules,proRoot=null,covers=true}){
     models={...models,...JSON.parse(await readFile(new URL('studios/models.json',proRoot),'utf8'))};
     css+='\n'+await readFile(new URL('studios/themes.css',proRoot),'utf8');
   }
+  catalog.push(...workflows.map(w=>w.meta));
+  for(const {meta,model} of workflows)models[meta.id]=model;
+  css+='\n'+await read('operations.css');
   const images={};
   for(const {photo} of Object.values(models)){
+    if(!photo||Object.hasOwn(images,photo))continue;
     const path=['tidal','bench'].includes(photo)?new URL('materials/'+photo+'.jpg',here):new URL('src/assets/'+photo+'.jpg',proRoot);
     images[photo]='data:image/jpeg;base64,'+await readFile(path,'base64');
   }

@@ -3,7 +3,7 @@ const caseDesks = {
   press: {
     brand:['Offset Press','套色'], name:['Print desk','印务台'], component:['Order queue','订单队列'],
     task:['Place a print order, then take it through packing and dispatch.','在商店下单，再到印务台装袋、发货。'],
-    front:['Print shop','版画商店'], studios:['imprint','proofroom'],
+    front:['Print shop','版画商店'], studios:['imprint','proofroom','stockroom','linepress','reimburse'],
     tags:'电商 订单 印刷 商店 发货 版画 套色 fulfilment fulfillment order store shop printing shipping',
     stages:[['Received','待装袋'],['Packed','待发货'],['Dispatched','已发货']],
     actions:[['Pack','装袋'],['Dispatch','发货']],
@@ -61,9 +61,10 @@ function deskWidget(id,compact=false){
     const opened=canExpand&&deskOpenOrders.has(r.id);
     const heading=canExpand?'<button class="desk-inspect" type="button" data-order-detail="'+safeDesk(r.id)+'" aria-expanded="'+!!opened+'">'+title+(opened?' −':' +')+'</button>':'<strong>'+title+'</strong>';
     const details=opened?'<ul class="desk-lines">'+r.items.map(item=>'<li>'+safeDesk(tr(printNames[item.product]||['Print','版画']))+' · '+safeDesk(item.size)+' · '+tr(item.edition==='signed'?['Signed','签名版']:['Standard','标准版'])+' × '+Number(item.qty)+'<b>¥'+Number(item.qty)*Number(item.unit)+'</b></li>').join('')+'</ul>':'';
+    const claim=canExpand&&r.step===2?'<button class="desk-claim" type="button" data-claim-order="'+safeDesk(r.id)+'">'+(r.aftercare?tr(['View return','查看售后'])+' · '+tr(atlasData.models.reimburse.stages[restoreWorkflow('reimburse')['RF-'+r.id]?.stage??0]):tr(['Request aftercare','申请售后']))+' ↗</button>':'';
     return '<li><span class="desk-code">'+safeDesk(id==='fieldnotes'?String(index+1).padStart(2,'0'):r.id)+'</span>'+folio+
       '<div class="desk-item">'+heading+'<small>'+note+'</small></div>'+progress+
-      (!compact&&id!=='fieldnotes'?'<span class="desk-stage">'+tr(d.stages[r.step])+'</span>':'')+deskAction(id,r,index)+details+'</li>';
+      (!compact&&id!=='fieldnotes'?'<span class="desk-stage">'+tr(d.stages[r.step])+'</span>':'')+deskAction(id,r,index)+details+claim+'</li>';
   }).join('');
   return '<div class="desk-widget theme-'+id+'" data-desk-widget="'+id+'" data-compact="'+compact+'"><div class="desk-mast"><b>'+tr(d.component)+'</b><span>'+tr(['Demo','演示'])+' / '+String(rows.length).padStart(2,'0')+'</span></div>'+dates+filters+'<ol>'+entries+'</ol>'+(!entries?'<p class="desk-empty">'+tr(['No records at this stage.','当前状态没有记录。'])+'</p>':'')+'</div>';
 }
@@ -84,9 +85,15 @@ function refreshDesks(id){
   }
 }
 document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-desk-action],[data-desk-filter],[data-desk-date],[data-order-detail]');
+  const button=event.target.closest('[data-desk-action],[data-desk-filter],[data-desk-date],[data-order-detail],[data-claim-order]');
   if(!button)return;
   const id=button.closest('[data-desk-widget]').dataset.deskWidget;
+  if(id==='press'&&button.hasAttribute('data-claim-order')){
+    const orderId=button.dataset.claimOrder,rows=rowsFor('press'),row=rows.find(r=>r.id===orderId);
+    if(!row||row.step!==2||!row.items?.length)return;
+    if(!row.aftercare)saveRows('press',rows.map(r=>r===row?{...r,aftercare:true}:r));
+    requestedClaim='RF-'+orderId;location.hash='studio/reimburse';return;
+  }
   if(button.hasAttribute('data-desk-filter')){deskFilters.set(id,Number(button.dataset.deskFilter));refreshDesks(id);return}
   if(button.hasAttribute('data-desk-date')){deskDates.set(id,button.dataset.deskDate);refreshDesks(id);return}
   if(button.hasAttribute('data-order-detail')){const key=button.dataset.orderDetail;if(deskOpenOrders.has(key))deskOpenOrders.delete(key);else deskOpenOrders.add(key);refreshDesks(id);return}
