@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tidal",
+    "name": ["Tidal Index", "潮汐帖"],
+    "medium": ["Art print", "版画"],
+    "description": ["Watch how the same print changes as the paper curls, catches light and lifts away from the table.", "观察同一张版画的纸边、墨面和投影，比较三种动作如何呈现纸张。"],
+    "effects": [
+      {"id":"paper-peel","name":["Paper Peel","揭纸显影"],"description":["A curling corner reveals layers of vermilion and green ink.","纸角卷起，露出底下的朱红与墨绿。"]},
+      {"id":"light-sweep","name":["Light Sweep","光影扫过"],"description":["A band of light travels across the ink, catching its texture.","一束斜光掠过墨面，照亮印纹。"]},
+      {"id":"card-float","name":["Card Float","卡片悬浮"],"description":["The print lifts off the table as its shadow softens.","版画轻轻离开桌面，投影随高度散开。"]}
+    ]
+  },
+  {
+    "id": "after-hours",
+    "name": ["After Hours", "余音唱片"],
+    "medium": ["Record packaging", "唱片包装"],
+    "description": ["A cobalt sleeve, a two-sided pressing and the turntable that plays it.", "从钴蓝纸套到唱盘，跟着一张黑胶唱片走过抽盘、落针和翻面的过程。"],
+    "effects": [
+      {"id":"vinyl-sleeve","name":["Sleeve Reveal","唱片出套"],"description":["The sleeve slides left as the record emerges, revealing the orange centre label.","纸套向左退开，唱片向右滑出，露出橙红色盘标。"]},
+      {"id":"needle-drop","name":["Needle Drop","唱针落槽"],"description":["The tonearm swings over the turning record, settles into the groove and returns to rest.","唱臂从支架摆向转动的唱片，针头落入外圈，停留片刻后归位。"]},
+      {"id":"side-flip","name":["Side A / Side B","双面翻盘"],"description":["The disc turns edge-on. An ivory B-side label replaces the orange A-side label.","唱片转到侧面，只剩一道薄边，再翻出米白色的 B 面盘标。"]}
+    ]
+  },
+  {
+    "id": "alder-ridge",
+    "name": ["Alder Ridge", "山径手册"],
+    "medium": ["Cartography", "地图出版"],
+    "description": ["One ridge, read as a trail, a relief model and a folded field map.", "同一段山脊，沿着步道读是路线，拆开等高线看是地形，折起来是一张随身地图。"],
+    "effects": [
+      {"id":"route-trace","name":["Trail Trace","山径描线"],"description":["An orange trail threads the switchbacks from Willow Pass to the north ridge.","橙色路线从山口出发，沿折返弯逐段画出，一直抵达北侧山脊。"]},
+      {"id":"relief-layers","name":["Contour Relief","等高线浮雕"],"description":["Contour sheets rise by elevation until the flat map takes on the shape of the ridge.","等高线按海拔分层抬起，平面的线圈逐渐显出山脊的高度。"]},
+      {"id":"map-fold","name":["Accordion Map","风琴折图"],"description":["Six panels open along alternating folds, bringing the printed trail into alignment.","六幅纸面沿折痕交替展开，分散在折面上的路线连成一张完整地图。"]}
+    ]
+  },
+  {
+    "id": "form-matter",
+    "name": ["Form / Matter", "字场海报"],
+    "medium": ["Kinetic typography", "动态字体"],
+    "description": ["Four letters on a type-festival poster explore alignment, proportion and rhythm.", "把字体节海报上的 FORM 四个字母当作素材，分别改变对齐、字宽和节奏。"],
+    "effects": [
+      {"id":"type-slice","name":["Sliced Type","错层切字"],"description":["Horizontal strips slide in opposite directions, then lock back into a single word.","字面切成横条，相邻切片向两侧错开，再收回一行完整的字。"]},
+      {"id":"type-width","name":["Elastic Width","字宽呼吸"],"description":["Each letter expands in turn as its neighbours narrow, keeping the line at a constant width.","四个字母轮流伸宽，相邻字母收窄，整行的两端始终对齐。"]},
+      {"id":"type-relay","name":["Type Relay","字阵接力"],"description":["Rows of letters roll through their windows on staggered beats, trading solid fill for outlines.","字母在各自的窗口里错拍翻滚，实心与空心字形逐排交替。"]}
+    ]
+  }
+]

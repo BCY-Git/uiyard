@@ -36,8 +36,6 @@
 <script>/* GALLERY_SCRIPT */</script>
 <script>
 const home=document.getElementById('home'),caseView=document.getElementById('case'),frame=caseView.querySelector('iframe');
-document.getElementById('motion').innerHTML=motionShowcase(false,'#press');
-mountMotion();
 function navigate(){
   const [route,id]=location.hash.slice(1).split('/');
   const showCase=route==='press',showPro=route==='pro',showStudio=route==='studio';
@@ -55,7 +53,16 @@ function navigate(){
   yardLocale.mark(route==='motion'?'motion':showPro?'pro':landing?'':'cases');
   if(showCase&&!frame.hasAttribute('srcdoc'))frame.srcdoc=pressPage;
   document.getElementById('case-desk').textContent=atlasText(caseDesks.press.name)+' ↗';
-  if(route==='motion')document.getElementById('motion').scrollIntoView();
+  const motion=document.getElementById('motion');
+  if(landing){
+    const study=findMotionStudy(route==='motion' ? id : undefined);
+    if(motion.firstElementChild?.dataset.study!==study.id){
+      unmountMotion();
+      motion.innerHTML=motionShowcase(false,'#press',study.id);
+      mountMotion();
+    }
+  }
+  if(route==='motion')motion.scrollIntoView();
   else window.scrollTo(0,0);
   if(!showDeskPage)document.title='UIyard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):route==='motion'?atlasText(['Motion Studies','动效案例库']):atlasText(['Web design library','网站设计案例库']));
 
@@ -71,5 +78,9 @@ document.addEventListener('yardlanguagechange',()=>{
   if(['desk','component'].includes(route)&&Object.hasOwn(caseDesks,id))showDesk(document.getElementById('atlas-page'),id,route==='component');
   document.getElementById('case-desk').textContent=atlasText(caseDesks.press.name)+' ↗';
 });
-addEventListener('hashchange',navigate);navigate();
+addEventListener('hashchange',()=>{
+  const fromIndex=document.activeElement?.closest('.motion-index');
+  navigate();
+  if(fromIndex)document.querySelector('.motion-choice[aria-current]')?.focus({preventScroll:true});
+});navigate();
 </script></body></html>

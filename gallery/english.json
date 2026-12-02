@@ -57,5 +57,8 @@
   "假设已有原画和揭纸模板，用 MiniMax M3 调整动作，共输入 10,000、输出 5,000 tokens。按每百万输入 ¥2.10、输出 ¥8.40 估算，模型费为 ¥0.063。成片在本地导出为 720P MP4。": "Start with existing artwork and a paper-peel template. Suppose editing the motion with MiniMax M3 uses 10,000 input and 5,000 output tokens. At CNY 2.10 per million input tokens and CNY 8.40 per million output tokens, that costs CNY 0.063. The 720p MP4 renders locally.",
   "用同一张原画调用 MiniMax H3，768P 输出每秒 ¥0.50，6 秒为 ¥3.00。两种做法的模型费之比为 0.063 ÷ 3.00 = 2.1%。": "With the same image, MiniMax H3 charges CNY 0.50 per second of 768p output, or CNY 3.00 for six seconds. The model fee ratio is 0.063 ÷ 3.00 = 2.1%.",
   "按 2026 年 12 月 1 日中国大陆 API 公开价测算，仅比较模型调用费。素材、人工和本地渲染用电另计。": "Estimate based on mainland China API list prices on 1 December 2026. Figures cover model usage only. Artwork, labor and local rendering electricity are separate.",
-  "MiniMax 官方定价 ↗": "MiniMax pricing ↗"
+  "MiniMax 官方定价 ↗": "MiniMax pricing ↗",
+  "制作工具": "Made with",
+  "按作品浏览动效": "Browse motion studies by work",
+  "动效短片，可横向浏览": "Motion films. Scroll horizontally to explore."
 }

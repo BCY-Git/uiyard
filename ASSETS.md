@@ -3,7 +3,7 @@
 下列文件按此说明使用：
 
 - `atlas/covers/` 的六张实机截图及 `atlas/materials/` 的示例底图。
-- `gallery/media/` 的三支《潮汐帖》MP4 和对应封面。
+- `gallery/media/` 的《潮汐帖》《余音唱片》《山径手册》《字场海报》的示例短片和对应封面。
 - `examples/press/cover.jpg` 的案例截图。
 - `motion/assets/example/` 的版画原图和工作台底图。
 
