@@ -52,5 +52,5 @@ export function paper(c){
       g.fillRect(random(i+21)*160,random(i+5092)*160,random(i+232)*1.5+.25,1);
     }
   }
-  c.save();c.globalAlpha=.48;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,960,540);c.restore();
+  c.save();c.globalAlpha=.30;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,960,540);c.restore();
 }

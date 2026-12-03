@@ -80,5 +80,21 @@
   "用动效工具把原画制作成短片，支持桌面和手机拖动播放。网站设计案例提供两种方案对比、参考代码与改稿包。": "Turn artwork into films you can scrub on desktop and mobile. The web design library also includes paired designs, reference code and revision briefs.",
   "完整短片": "Featured films",
   "动效习作": "Motion studies",
-  "跳到镜头": "Jump to a scene"
+  "跳到镜头": "Jump to a scene",
+  "费用示例 · 按 6 秒估算": "Cost example for a six-second film",
+  "看制作拆解": "How to use",
+  "选择动效": "Choose an effect",
+  "准备图层": "Set up the layers",
+  "编排动作": "Animate the subject",
+  "衔接循环": "Close the loop",
+  "半速慢放": "Half speed",
+  "点击镜头，从这一段开始看。": "Select a shot to start at that point.",
+  "复制制作提示词": "Copy production prompt",
+  "已复制制作提示词。": "Production prompt copied.",
+  "请复制下方的制作提示词。": "Copy the production prompt below.",
+  "从源码练习": "Try it from source",
+  "在对应版本的工程根目录运行。渲染需要 Chrome 和 FFmpeg。": "Run this in the project root for this edition. Rendering requires Chrome and FFmpeg.",
+  "场景文件": "Scene file",
+  "把提示词和自己的参考图一起交给编程助手，按这三个镜头重做。": "Give the prompt and your reference artwork to a coding assistant to recreate these three shots.",
+  "将自己的原画放在根目录，命名为 my-art.png。": "Place your artwork in the root directory as my-art.png."
 }

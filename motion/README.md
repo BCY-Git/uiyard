@@ -12,4 +12,6 @@ python3 motion/peel.py --art 我的原画.png --out 我的揭纸.mp4
 
 ## 重绘动效案例
 
-十组图形短片的原画与动作位于 `motion/catalog/`。每支成片按 1280 × 720、24 fps 绘制 144 帧，用 H.264 编码成六秒静音循环。运行 `node motion/catalog/render.mjs` 更新这十组作品在 `gallery/media/` 的 MP4 与 JPG 封面，或指定系列，例如 `node motion/catalog/render.mjs loom prism`。文字、顺序与短片对应关系见 `gallery/motion-studies.json`。
+CY Motion 案例库的 14 组习作各含三种动作，每支 9 秒、60 fps、1280 × 720。制作拆解中的三个镜头从对应 MP4 抽取，时间点按钮可从 0、3、6 秒开始回看。
+
+十组图形习作的原画与动作位于 `motion/catalog/`。在仓库根目录运行 `node motion/catalog/render.mjs` 更新这十组在 `gallery/media/` 的视频、封面及镜头缩略图。也可只重绘指定系列，例如 `node motion/catalog/render.mjs loom prism`。在 `motion/catalog/direction.mjs` 调整各镜头的焦点与推近幅度。案例名称、分层步骤和制作提示见 `gallery/motion-studies.json`。

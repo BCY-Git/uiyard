@@ -9,27 +9,26 @@ export async function readMotionLibrary() {
   const english = {};
   const media = [];
   function register([en, zh]) { english[zh] = en; }
-  function loadMedia(id) {
-    const file = ext => readFile(new URL('media/'+id+ext, import.meta.url), 'base64');
-    media.push(Promise.all([file('.jpg'),file('.mp4')]).then(([poster, film])=>[
-      id, {poster:'data:image/jpeg;base64,'+poster, film:'data:video/mp4;base64,'+film}
-    ]));
+  async function loadMedia(id, withSteps = false) {
+    const data = async (suffix, mime) => 'data:' + mime + ';base64,' +
+      await readFile(new URL('media/' + id + suffix, import.meta.url), 'base64');
+    const [poster, film, steps] = await Promise.all([
+      data('.jpg', 'image/jpeg'), data('.mp4', 'video/mp4'),
+      withSteps ? data('-steps.jpg', 'image/jpeg') : undefined
+    ]);
+    return [id, withSteps ? {poster, film, steps} : {poster, film}];
   }
   for (const study of studies) {
-    [study.name, study.medium, study.description].forEach(register);
+    [study.name, study.medium, study.description, study.setup].forEach(register);
     for (const effect of study.effects) {
-      [effect.name, effect.description].forEach(register);
-      const [en, zh] = effect.name;
-      english['复制'+zh+'的制作需求'] = 'Copy the '+en+' brief';
-      english['已复制「'+zh+'」的制作需求，可发给制作方。'] = en+' brief copied.';
-      english['请复制下方「'+zh+'」的制作需求。'] = 'Copy the '+en+' brief below.';
-      loadMedia(effect.id);
+      [effect.name, effect.description, ...effect.steps].forEach(register);
+      media.push(loadMedia(effect.id, true));
     }
   }
   for (const film of studioFilms) {
     [film.name,film.medium,film.description].forEach(register);
     for (const [,en,zh] of film.chapters) register([en,zh]);
-    loadMedia(film.id);
+    media.push(loadMedia(film.id));
   }
   return {studies, studioFilms, motion:Object.fromEntries(await Promise.all(media)), english};
 }
@@ -43,10 +42,12 @@ export async function writeMotionEditions(dist, html, motion, offlineMotion = mo
   const external = {};
   for (const [id, assets] of Object.entries(motion)) {
     const item = {};
-    for (const [key, extension] of [['poster','jpg'],['film','mp4']]) {
-      const source = new URL('media/'+id+'.'+extension, import.meta.url);
+    for (const key of Object.keys(assets)) {
+      const extension = key === 'film' ? 'mp4' : 'jpg';
+      const basename = key === 'steps' ? id + '-steps' : id;
+      const source = new URL('media/'+basename+'.'+extension, import.meta.url);
       const version = createHash('sha256').update(assets[key]).digest('hex').slice(0,10);
-      item[key] = 'media/'+id+'-'+version+'.'+extension;
+      item[key] = 'media/'+basename+'-'+version+'.'+extension;
       await copyFile(source, new URL(item[key],web));
     }
     external[id] = item;

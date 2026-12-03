@@ -118,6 +118,7 @@ function motionOverview() {
       <header><span class="motion-card-medium">${study.medium[1]}</span>
         <h3 id="series-${study.id}"><a href="#motion/${study.id}">${study.name[1]} <span aria-hidden="true">↗</span></a></h3></header>
       <div class="motion-picks" role="group" aria-labelledby="series-${study.id}">${effects}</div>
+      <a class="motion-learn-link" href="#motion/${study.id}/${study.effects[0].id}"><span>看制作拆解</span> <span aria-hidden="true">→</span></a>
     </article>`;
   }).join('');
   return `<section class="motion-edition motion-overview" aria-labelledby="motion-title"><div class="container">
@@ -172,6 +173,10 @@ function mountMotionOverview(section) {
   function select(preview, index) {
     const {video, study, picks} = preview;
     preview.index = index;
+    const card = video.closest('.motion-card');
+    const href = '#motion/'+study.id+'/'+study.effects[index].id;
+    card.querySelector('.motion-learn-link').href = href;
+    card.querySelector('h3 a').href = href;
     video.pause();
     video.removeAttribute('src');
     video.poster = workAssets.motion[study.effects[index].id].poster;
@@ -189,7 +194,6 @@ function mountMotionOverview(section) {
     const preview = {study, video, toggle, picks, index: 0, revision: 0, visible: false};
     previews.set(video, preview);
     video.muted = true;
-    video.defaultPlaybackRate = video.playbackRate = study.id === 'tidal' ? 1.5 : 1;
     showPlayback(preview, !preference.matches);
     video.addEventListener('ended', () => select(preview, (preview.index + 1) % picks.length), options);
     picks.forEach((pick, index) => pick.addEventListener('click', () => {
@@ -227,24 +231,16 @@ function motionShowcase(id, caseHref = '#work/press/a') {
   if (position < 0) return motionOverview();
   const study = studies[position];
   const next = studies[(position + 1) % studies.length];
-  const tiles = study.effects.map(effect => {
-    const {id, name:[,name], description:[,description]} = effect;
-    return `<figure class="motion-print">
-      <video data-film="${id}" poster="${workAssets.motion[id].poster}" muted playsinline loop preload="none"
-        width="1280" height="720" aria-labelledby="title-${id}" aria-describedby="desc-${id}"></video>
-      <figcaption>
-        <div><h3 id="title-${id}">${name}</h3><p id="desc-${id}">${description}</p></div>
-        <button type="button" data-brief="${id}" aria-label="复制${name}的制作需求">复制需求</button>
-      </figcaption>
-    </figure>`;
-  }).join('');
-  return `<section class="motion-edition" aria-labelledby="motion-title" data-study="${study.id}"><div class="container">
+  const choices = study.effects.map(effect =>
+    `<button type="button" data-lesson="${effect.id}" aria-controls="lesson-workbench">${effect.name[1]}</button>`
+  ).join('');
+  return `<section class="motion-edition" aria-labelledby="motion-title" data-study="${study.id}" data-edition="${caseHref==='#press'?'community':'pro'}"><div class="container">
     <nav class="motion-browse" aria-label="按作品浏览动效"><a href="#motion">← 全部动效</a>
       <a href="#motion/${next.id}"><span>下一组</span> · <b>${next.name[1]}</b> →</a></nav>
     <div class="motion-head">
       <div><p class="motion-card-medium">${study.medium[1]}</p><h1 class="motion-work-title" id="motion-title" tabindex="-1">${study.name[1]}</h1><p class="motion-credit">${study.description[1]}</p></div>
       ${study.id==='tidal' ? `<aside class="motion-cost">
-        <p class="motion-cost-label">6 秒商品动效 · 模型费估算</p>
+        <p class="motion-cost-label">费用示例 · 按 6 秒估算</p>
         <p class="motion-cost-figure"><strong>¥0.063</strong> <span>约为 MiniMax H3 生成同长度视频的 2.1%</span></p>
         <details><summary>这笔费用怎么算？</summary>
           <p>假设已有原画和揭纸模板，用 MiniMax M3 调整动作，共输入 10,000、输出 5,000 tokens。按每百万输入 ¥2.10、输出 ¥8.40 估算，模型费为 ¥0.063。成片在本地导出为 720P MP4。</p><p>用同一张原画调用 MiniMax H3，768P 输出每秒 ¥0.50，6 秒为 ¥3.00。两种做法的模型费之比为 0.063 ÷ 3.00 = 2.1%。</p><p>按 2026 年 12 月 1 日中国大陆 API 公开价测算，仅比较模型调用费。素材、人工和本地渲染用电另计。</p>
@@ -252,14 +248,10 @@ function motionShowcase(id, caseHref = '#work/press/a') {
         </details>
       </aside>` : ''}
     </div>
-    <div class="motion-strip" role="region" aria-label="动效短片，可横向浏览" tabindex="0">${tiles}</div>
-    <div class="motion-foot">
-      ${study.id==='tidal' ? `<a href="${caseHref}">查看原作网站《套色》 <span aria-hidden="true">↗</span></a>` : ''}
-      ${caseHref==='#press'&&study.id==='tidal'?'<a href="https://github.com/BCY-Git/uiyard/tree/main/motion">获取揭纸模板 ↗</a>':''}
-      <span class="motion-swipe">左右滑动浏览</span>
-    </div>
-    <p class="motion-feedback" role="status"></p>
-    <textarea class="motion-copy" aria-label="可手动复制的制作需求" rows="3" readonly hidden></textarea>
+    <div class="lesson-picks" role="group" aria-label="选择动效">${choices}</div>
+    <div class="lesson-workbench" id="lesson-workbench"></div>
+    ${study.id==='tidal' ? `<div class="motion-foot"><a href="${caseHref}">查看原作网站《套色》 <span aria-hidden="true">↗</span></a>
+      ${caseHref==='#press'?'<a href="https://github.com/BCY-Git/uiyard/tree/main/motion">获取揭纸模板 ↗</a>':''}</div>` : ''}
   </div></section>`;
 }
 
@@ -272,82 +264,183 @@ function mountMotion() {
     mountMotionOverview(section);
     return;
   }
-  const study = findMotionStudy(section.dataset.study);
-  const videos = [...section.querySelectorAll('video')];
-  const feedback = section.querySelector('.motion-feedback');
-  const field = section.querySelector('.motion-copy');
+  unmountMotion = mountLesson(section, findMotionStudy(section.dataset.study));
+}
+const lessonChapters = [
+  {start:0, title:'准备图层'},
+  {start:3, title:'编排动作'},
+  {start:6, title:'衔接循环'}
+];
+
+function lessonSource(study, effect, edition) {
+  const plates = {
+    umbra:'optics',aperture:'optics',prism:'optics',
+    airmail:'printed',loom:'printed','night-line':'printed',
+    tea:'still-life',citrus:'still-life',beacon:'rhythm',tempo:'rhythm'
+  };
+  let file, command;
+  if (Object.hasOwn(plates, study.id)) {
+    const motionDir = edition === 'pro' ? 'community/motion' : 'motion';
+    file = motionDir+'/catalog/'+plates[study.id]+'.mjs';
+    command = 'npm ci --prefix '+motionDir+'\nnode '+motionDir+'/catalog/render.mjs '+study.id;
+  } else if (edition === 'pro') {
+    const files = {'after-hours':'studies/record','alder-ridge':'studies/survey','form-matter':'studies/form',tidal:'studio'};
+    file = effect.id === 'paper-peel' ? 'community/motion/assets/paper-peel.mjs' :
+      'motion-skill/assets/scenes/'+files[study.id]+'.mjs';
+    command = 'npm ci --prefix community/motion\nnode scripts/render-studies.mjs '+study.id;
+  } else if (effect.id === 'paper-peel') {
+    file = 'motion/assets/paper-peel.mjs';
+    command = 'npm ci --prefix motion\npython3 motion/peel.py --art my-art.png --frames 540 --fps 60 --out my-print.mp4';
+  } else {
+    return '';
+  }
+  return `<details class="lesson-source"><summary>从源码练习</summary>
+    <p>在对应版本的工程根目录运行。渲染需要 Chrome 和 FFmpeg。</p>
+    ${edition === 'community' && effect.id === 'paper-peel' ? '<p>将自己的原画放在根目录，命名为 my-art.png。</p>' : ''}
+    <p><span>场景文件</span> <code>${file}</code></p>
+    <pre><code>${command}</code></pre></details>`;
+}
+
+function lessonPlayer(study, effect, edition) {
+  const media = workAssets.motion[effect.id];
+  const directions = [study.setup, ...effect.steps];
+  const steps = lessonChapters.map(({start,title}, index) =>
+    `<button type="button" class="lesson-step" data-chapter="${start}" aria-controls="lesson-film">
+      <span class="lesson-still" style="background-image:url('${media.steps}');background-position:${index*50}% 50%" aria-hidden="true"></span>
+      <span><span class="lesson-step-title"><time>${filmTime(start)}</time> <strong>${title}</strong></span>
+      <span class="lesson-direction">${directions[index][1]}</span></span>
+    </button>`
+  ).join('');
+  return `<div class="lesson-stage">
+      <video id="lesson-film" data-film="${effect.id}" width="1280" height="720" poster="${media.poster}"
+        controls muted playsinline loop preload="none" aria-labelledby="lesson-title"></video>
+      <div class="lesson-caption"><div><h2 id="lesson-title">${effect.name[1]}</h2><p>${effect.description[1]}</p></div>
+        <button type="button" class="lesson-speed" aria-pressed="false" aria-controls="lesson-film">半速慢放</button></div>
+    </div>
+    <section class="lesson-guide" aria-labelledby="lesson-guide-title">
+      <h2 id="lesson-guide-title" lang="en">How to use</h2>
+      <p class="lesson-hint">点击镜头，从这一段开始看。</p>
+      <div class="lesson-chapters">${steps}</div>
+      <p class="lesson-use">把提示词和自己的参考图一起交给编程助手，按这三个镜头重做。</p>
+      <button class="lesson-brief" type="button" data-brief="${effect.id}">复制制作提示词</button>
+      <p class="motion-feedback" role="status"></p>
+      <textarea class="motion-copy" aria-label="可手动复制的制作需求" rows="5" readonly hidden></textarea>
+      ${lessonSource(study,effect,edition)}
+    </section>`;
+}
+
+function mountLesson(section, study) {
+  const picks = [...section.querySelectorAll('[data-lesson]')];
+  const workbench = section.querySelector('.lesson-workbench');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const visible = new Set();
-  let mounted = true;
-  function sync() {
-    for (const video of videos) {
-      if (document.hidden || !visible.has(video)) {
-        video.pause();
-        continue;
+  let leaveEffect = () => {};
+  function select(effect) {
+    leaveEffect();
+    picks.forEach(pick => pick.setAttribute('aria-pressed',String(pick.dataset.lesson === effect.id)));
+    workbench.innerHTML = lessonPlayer(study, effect, section.dataset.edition);
+    const video = workbench.querySelector('video');
+    const buttons = [...workbench.querySelectorAll('[data-chapter]')];
+    const speed = workbench.querySelector('.lesson-speed');
+    const feedback = workbench.querySelector('.motion-feedback');
+    const field = workbench.querySelector('.motion-copy');
+    const listeners = new AbortController();
+    const opts = {signal:listeners.signal};
+    let inView = false;
+    let wantsPlay = !preference.matches;
+    let pendingSeek = null;
+    function load() {
+      if (!video.hasAttribute('src')) {
+        video.preload = 'metadata';
+        video.src = workAssets.motion[effect.id].film;
       }
-      if (!video.hasAttribute('src')) video.src = workAssets.motion[video.dataset.film].film;
-      if (!video.controls && video.paused) video.play().catch(error => {
-        if (!mounted || error.name === 'AbortError') return;
-        video.controls = true;
-        if (error.name !== 'NotAllowedError') {
-          feedback.textContent = '视频暂时无法播放，可使用画面上的播放控件重试。';
-        }
+    }
+    function play() {
+      load();
+      video.play().catch(() => {}); // The native play button is available if autoplay is blocked.
+    }
+    function sync() {
+      if (!inView || document.hidden) video.pause();
+      else {
+        load();
+        if (wantsPlay && video.paused) play();
+      }
+    }
+    function markChapter() {
+      const current = buttons.filter(button => Number(button.dataset.chapter) <= video.currentTime).length - 1;
+      buttons.forEach((btn,i) => {
+        if (i === current) btn.setAttribute('aria-current','step');
+        else btn.removeAttribute('aria-current');
       });
     }
-  }
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.2) visible.add(entry.target);
-      else visible.delete(entry.target);
-    }
-    sync();
-  }, {threshold:[0,0.2]});
-  for (const video of videos) {
-    video.defaultPlaybackRate = study.id === 'tidal' ? 1.5 : 1;
-    video.playbackRate = video.defaultPlaybackRate;
-    video.muted = true;
-    video.controls = preference.matches;
-    observer.observe(video);
-  }
-  const onPreference = () => {
-    for (const video of videos) {
-      video.controls = preference.matches;
+    video.addEventListener('timeupdate',markChapter,opts);
+    video.addEventListener('seeked',markChapter,opts);
+    video.addEventListener('loadedmetadata',() => {
+      if (pendingSeek !== null) {
+        video.currentTime = pendingSeek;
+        pendingSeek = null;
+      }
+    },opts);
+    video.addEventListener('play',() => {wantsPlay = true},opts);
+    video.addEventListener('pause',() => {
+      if (inView && !document.hidden) wantsPlay = false;
+    },opts);
+    buttons.forEach(button => button.onclick = () => {
+      const at = Number(button.dataset.chapter);
+      if (!inView) video.scrollIntoView({block:'center',behavior:'instant'});
+      load();
+      if (video.readyState >= 1) video.currentTime = at;
+      else pendingSeek = at;
       if (preference.matches) video.pause();
-    }
-    sync();
-  };
-  preference.addEventListener('change', onPreference);
-  document.addEventListener('visibilitychange', sync);
-
-  for (const button of section.querySelectorAll('[data-brief]')) {
-    button.onclick = async () => {
-      const effect = study.effects.find(item => item.id === button.dataset.brief);
-      const [enName, zhName] = effect.name;
-      const brief = yardLocale.language === 'en'
-        ? 'I would like a “'+enName+'” film inspired by CY Yard’s '+study.name[0]+'. '+effect.description[0]+' I will provide the artwork. Keep its design and colors and deliver a six-second landscape film for silent looping playback.'
-        : '我想参考 CY Yard《'+study.name[1]+'》制作一支「'+zhName+'」短片。动作参考：'+effect.description[1]+' 我会提供原始素材，请保留图案和配色，交付可在网页静音循环播放的 6 秒横版视频。';
+      else play();
+    });
+    speed.onclick = () => {
+      video.playbackRate = video.playbackRate === .5 ? 1 : .5;
+    };
+    video.addEventListener('ratechange',()=>speed.setAttribute('aria-pressed',String(video.playbackRate === .5)),opts);
+    workbench.querySelector('[data-brief]').onclick = async () => {
+      const en = yardLocale.language === 'en';
+      const lang = en ? 0 : 1;
+      const intro = en ? 'Create a silent 9-second 1280 × 720 film at 60 fps with my artwork. Use CY Motion’s '+effect.name[0]+' as a reference. Keep the artwork and palette.' :
+        '请用我提供的素材参考 CY Motion「'+effect.name[1]+'」制作 9 秒静音动效，1280 × 720、60 fps，保留原图的图案和配色。';
+      const notes = [study.setup,...effect.steps].map((step,i)=>filmTime(lessonChapters[i].start)+'  '+step[lang]);
+      const brief = [intro,...notes,en ? 'Deliver a looping MP4 and the editable source.' : '交付可循环播放的 MP4 和可编辑的工程。'].join('\n');
       try {
         await navigator.clipboard.writeText(brief);
         field.hidden = true;
-        feedback.textContent = '已复制「'+zhName+'」的制作需求，可发给制作方。';
+        feedback.textContent = '已复制制作提示词。';
       } catch {
-        feedback.textContent = '请复制下方「'+zhName+'」的制作需求。';
-        field.value = brief;
-        field.hidden = false;
-        field.focus();
-        field.select();
+        feedback.textContent = '请复制下方的制作提示词。';
+        field.value = brief;field.hidden = false;field.focus();field.select();
       }
     };
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length-1];
+      inView = entry.isIntersecting && entry.intersectionRatio >= .15;
+      sync();
+    },{threshold:[0,.15]});
+    observer.observe(video);
+    preference.addEventListener('change',() => {
+      wantsPlay = !preference.matches;
+      if (!wantsPlay) video.pause();
+      sync();
+    },opts);
+    document.addEventListener('visibilitychange',sync,opts);
+    markChapter();
+    leaveEffect = () => {
+      listeners.abort();observer.disconnect();video.pause();video.removeAttribute('src');video.load();
+    };
   }
-  unmountMotion = () => {
-    mounted = false;
-    observer.disconnect();
-    preference.removeEventListener('change', onPreference);
-    document.removeEventListener('visibilitychange', sync);
-    videos.forEach(video => video.pause());
-    unmountMotion = () => {};
-  };
+  picks.forEach(pick => pick.onclick = () => {
+    const effect = study.effects.find(item => item.id === pick.dataset.lesson);
+    if (pick.getAttribute('aria-pressed') === 'true') return;
+    history.replaceState(null,'','#motion/'+study.id+'/'+effect.id);
+    select(effect);
+  });
+  const requested = location.hash.split('/')[2];
+  select(study.effects.find(item => item.id === requested) || study.effects[0]);
+  return () => {leaveEffect();unmountMotion = () => {};};
 }
+
 function motionLanding() {
   const studies=workAssets.motionStudies;
   const first=studies.find(item=>item.id==='after-hours')||studies[0];
@@ -403,7 +496,6 @@ function mountReel() {
     const effect=study.effects[0];
     ++revision;video.pause();video.removeAttribute('src');
     film=workAssets.motion[effect.id];video.poster=film.poster;video.load();
-    video.defaultPlaybackRate=video.playbackRate=study.id==='tidal'?1.5:1;
     const lang=yardLocale.language==='en'?0:1;
     caption.href='#motion/'+study.id;caption.querySelector('b').textContent=study.name[lang];
     caption.querySelector('[data-effect-name]').textContent=effect.name[lang];

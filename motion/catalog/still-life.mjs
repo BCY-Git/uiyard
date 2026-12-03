@@ -25,8 +25,10 @@ export function tea(d,k,t){
   txt('INFUSION  /  03',44,280,15,ink,'monospace');
   txt(['FIRST POUR','LEAF UNFURL','SURFACE STUDY'][k],43,485,14,ink,'monospace');
   leaf(d,204,392,100,-.7,'#667954','#b5bd87');leaf(d,239,366,69,-1.65,'#536b4d','#a9ba87');
+  d.camera();
   const x=609,y=268;
-  ellipse(x+16,y+20,192,179,'rgba(59,74,50,.22)');
+  c.save();c.shadowColor='rgba(50,64,42,.26)';c.shadowOffsetY=11;c.shadowBlur=18;
+  ellipse(x+7,y+10,190,179,'#a7af8e');c.restore();
   ellipse(x,y,190,183,bone,'#9da68a',2);ellipse(x,y,176,169,null,'#b6bba4',2);
   ellipse(x+141,y-87,47,25,bone,'#989f85',2,-.57);ellipse(x+147,y-91,26,12,'#a1b193',null,1,-.57);
   ellipse(x,y,153,153,'#f7edd7','#959f83',2);ellipse(x,y,141,141,gradient(x-140,y-125,x+130,y+130,['#9b9e77','#f2e3bf','#c5c6a5']));
@@ -38,10 +40,13 @@ export function tea(d,k,t){
     path([[818,0],[846,0],[659,221],[651,226]],gradient(650,220,824,0,['#e6bb75','#f1deb0','#a99a72']));
     for(let i=0;i<3;i++)ellipse(650,227,9+((t*3+i/3)%1)*24,4+((t*3+i/3)%1)*12,null,'#ecd099',1);c.restore();
   }
+  // Narrow reflections sit on the liquid above the submerged shapes.
+  d.arc(x,y,fill-7,3.58+.08*Math.sin(t*tau),4.82+.08*Math.sin(t*tau),'rgba(252,230,176,.59)',2);
   if(k===1){
     for(let i=0;i<5;i++){
       const a=i*tau/5+.36+.25*wave(t);
       const bx=x+Math.cos(a)*21,by=y+Math.sin(a)*21;
+      leaf(d,bx+3,by+4,30+wave(t)*59,a,'rgba(73,58,32,.28)','rgba(95,76,37,.18)',.24);
       leaf(d,bx,by,30+wave(t)*59,a,'#56683c','#9ca56a',.24);
     }
   }
@@ -60,8 +65,10 @@ export function citrus(d,k,t){
   txt('Citrus',40,169,75,ink,'Georgia');txt('sinensis',42,222,44,ink,'Georgia');
   path([[43,247],[256,247]],null,ink);txt('BLOOD ORANGE',44,274,15,red,'monospace');
   txt(['TRANSVERSE CUT','CONTINUOUS PEEL','FRESH PRESS'][k],44,487,14,ink,'monospace');
+  d.camera();
   function slice(x,y,r,rotation){
     local(x,y,rotation,()=>{
+      ellipse(3,5,r,r,'#b75b32');
       ellipse(0,0,r,r,'#e77636','#b65129',2);ellipse(0,0,r*.92,r*.92,'#f6d595');
       for(let i=0;i<11;i++){
         const a=i*tau/11+.021,b=(i+1)*tau/11-.021;
@@ -86,7 +93,8 @@ export function citrus(d,k,t){
     const gap=wave(t);ellipse(599,417,186,21,'rgba(121,102,66,.16)');
     orange(587-gap*68,272,120);slice(601+gap*89,295,104,-.25+gap*.36);
   }else if(k===1){
-    orange(606,223,104);const f=wave(t);
+    const f=wave(t);ellipse(615,450,58+19*f,7+2*f,'rgba(107,84,43,.14)');
+    orange(606,223,104);
     const points=Array.from({length:110},(_,i)=>{
       const u=i/109;return [604+Math.sin(u*tau*2.2)*((1-u*.7)*95),232+u*(31+f*204)];
     });
@@ -98,6 +106,6 @@ export function citrus(d,k,t){
     path([[585-half,y],[585+half,y],[673,442],[499,442]],gradient(0,y,0,450,['#eb8546','#ba442e']));
     ellipse(585,y,half,7,'#eea15e');path([[496,264],[509,411]],null,'#fffae9',3);
     const dx=584+Math.sin(t*tau)*12;slice(dx,158,67,-.45+f*.33);
-    for(let j=0;j<4;j++){const u=(t*2+j/4)%1;ellipse(dx-8+u*4,225+(y-225)*u,2+u*2,4+u*2,'#df7239')}
+    for(let j=0;j<4;j++){const u=(t*2+j/4)%1;ellipse(dx-8+u*4,225+(y-225)*u*u,2+u*2,4+u*2,'#df7239')}
   }
 }

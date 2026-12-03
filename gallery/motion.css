@@ -142,3 +142,40 @@
 .study-heading {display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:15px}
 .study-heading+.motion-collection{margin-top:18px}
 @media(max-width:700px){.studio-films{grid-template-columns:minmax(0,1fr);gap:32px}.studio-chapters button{min-height:44px}.studio-meta{margin-top:10px}.studio-heading{margin-bottom:12px}.study-heading{flex-wrap:wrap}}
+
+/* A study uses a single reference player so each chapter shows the same shot being discussed. */
+.motion-learn-link {display:inline-block;margin-top:5px;padding:8px 0;color:#345341;font:600 13px/1.4 var(--sans);text-underline-offset:4px}
+.lesson-picks {display:flex;align-items:stretch;gap:clamp(14px,2.4vw,36px);border-bottom:1px solid var(--line);margin-bottom:clamp(16px,2vw,28px);flex-wrap:wrap}
+.lesson-picks button {border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--soft);background:none;font:550 15px/1.4 var(--sans);padding:9px 0;min-height:44px;cursor:pointer}
+.lesson-picks button[aria-pressed=true] {color:var(--ink);border-color:#365841}
+.lesson-workbench {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,3.7vw,58px);align-items:start}
+.lesson-stage,.lesson-guide {min-width:0}
+.lesson-stage video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#242c27}
+.lesson-caption {display:flex;gap:16px;align-items:start;justify-content:space-between;padding-block:13px;border-bottom:1px solid var(--line)}
+.lesson-caption h2,.lesson-guide h2 {margin:0;color:var(--ink);font:580 clamp(22px,2vw,33px)/1.18 var(--serif);letter-spacing:-.035em}
+.lesson-caption p,.lesson-hint {margin:6px 0 0;color:var(--soft);font:400 14px/1.6 var(--sans)}
+.lesson-speed {flex:none;background:transparent;border:1px solid var(--line);border-radius:3px;padding:5px 10px;min-height:37px;color:var(--ink);font:550 12px var(--sans);cursor:pointer}
+.lesson-speed[aria-pressed=true] {color:white;background:#365441;border-color:#365441}
+.lesson-guide h2 {font-family:"Instrument Serif",Georgia,serif;font-weight:500}
+.lesson-chapters {border-top:1px solid var(--line);margin-top:14px}
+.lesson-step {display:grid;grid-template-columns:clamp(65px,6.5vw,100px) 1fr;gap:12px;align-items:center;width:100%;padding:12px 5px 12px 0;min-height:62px;text-align:start;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.lesson-step[aria-current=step] .lesson-step-title time {background:#2f4939;color:#fbfaf1}
+.lesson-step:hover,.lesson-step:focus-visible {background:#eaece1}
+.lesson-still {aspect-ratio:16/9;display:block;background-size:300% 100%;background-repeat:no-repeat}
+.lesson-step-title {display:flex;gap:8px;align-items:center;margin-bottom:4px}
+.lesson-step-title time {padding:2px 4px;font:500 11px/1.3 ui-monospace,monospace;color:#4b5b4d;background:#e4e6da}
+.lesson-step-title strong {font:650 14px/1.4 var(--sans)}
+.lesson-direction {display:block;font:400 13px/1.55 var(--sans);color:var(--soft)}
+.lesson-brief {margin-top:15px;min-height:42px;padding:9px 14px;background:#294534;color:white;border:0;border-radius:3px;font:600 13px/1.4 var(--sans);cursor:pointer}
+.lesson-brief:hover {background:#385941}
+.lesson-workbench :is(button,textarea):focus-visible,.lesson-picks button:focus-visible {outline:2px solid #537452;outline-offset:3px}
+.lesson-guide .motion-copy {box-sizing:border-box;width:100%}
+.lesson-workbench + .motion-foot {margin-top:24px}
+@media(max-width:800px){.lesson-workbench{grid-template-columns:1fr}.lesson-step{grid-template-columns:86px 1fr}.lesson-speed{min-height:44px}.lesson-picks{gap:14px}.lesson-caption{padding-bottom:12px}}
+@media(max-width:390px){.lesson-step{grid-template-columns:60px 1fr}.lesson-picks button{font-size:13px}.lesson-caption{gap:8px}}
+
+.lesson-use,.lesson-source {margin:14px 0 0;font:400 13px/1.55 var(--sans);color:var(--soft)}
+.lesson-use + .lesson-brief {margin-top:8px}
+.lesson-source summary {cursor:pointer;width:fit-content;color:var(--ink);padding-block:6px;text-decoration:underline;text-underline-offset:4px}
+.lesson-source p {margin:6px 0;overflow-wrap:anywhere}
+.lesson-source pre {padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;background:#e9ebdf;font:12px/1.6 ui-monospace,monospace}

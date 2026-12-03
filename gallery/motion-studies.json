@@ -23,6 +23,16 @@
         "description": [
           "A dark disc crosses an amber moon, briefly hiding its craters.",
           "暗色圆盘掠过琥珀色月面，环形山依次被遮住。"
+        ],
+        "steps": [
+          [
+            "Move a dark disc over the moon and soften just its rim. Keep the craters fixed so the occlusion reads clearly.",
+            "让暗色遮片横过月面，只软化遮片边缘。陨石坑留在原位，遮挡自然可见。"
+          ],
+          [
+            "Retrace the disc’s path and pull back until the full rim is visible again.",
+            "让遮片沿原路离开，镜头拉回，直到月缘恢复完整。"
+          ]
         ]
       },
       {
@@ -34,6 +44,16 @@
         "description": [
           "The curved boundary between light and shadow moves across a fixed crater field.",
           "弧形明暗交界线扫过月面，陨石坑留在原位。"
+        ],
+        "steps": [
+          [
+            "Keep the lunar texture fixed and bend the terminator’s control points to change the shaded area.",
+            "固定月面纹理，弯曲明暗交界线的控制点，让阴影覆盖不同面积。"
+          ],
+          [
+            "Ease the curve back to its original arc. Use a crater as a registration mark at the loop.",
+            "把曲线缓缓弯回初始弧度，用同一个陨石坑检查接缝。"
+          ]
         ]
       },
       {
@@ -45,8 +65,22 @@
         "description": [
           "Three points keep different periods on tilted elliptical tracks.",
           "三个星点沿倾角各异的椭圆轨道，分别运行一圈、两圈与三圈。"
+        ],
+        "steps": [
+          [
+            "Tilt the three ellipses and assign one, two and three revolutions. Enlarge each point slightly on its near arc.",
+            "给三颗星点设置不同倾角与一、二、三圈的周期。朝向镜头的一段略微放大。"
+          ],
+          [
+            "Use whole revolutions so each dot returns to its own starting position on the same frame interval.",
+            "用整数圈数对齐首尾，再检查三个星点是否一起回到各自起点。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Separate the star field, moon and foreground mask. Place the moon on the right and leave the left for the observatory title.",
+      "把星空、月面和遮挡物分层。月面放在右侧，左边留给观测标题。"
     ]
   },
   {
@@ -73,6 +107,16 @@
         "description": [
           "A wooden cancellation stamp descends and leaves a red circular impression.",
           "木柄戳章斜着落下，与信封接触时显出一圈红印。"
+        ],
+        "steps": [
+          [
+            "Lower the handle from the upper left. Bring in the red ink as it contacts the stamp and fade the handle.",
+            "让戳柄从左上方压向邮票；接触纸面时逐渐显出红色印记，同时淡出戳柄。"
+          ],
+          [
+            "Lift the handle and fade the ink back out while keeping the stamp frame in register.",
+            "抬起戳柄，反向收掉印迹，保持邮票边框在原处。"
+          ]
         ]
       },
       {
@@ -84,6 +128,16 @@
         "description": [
           "A miniature plane traces the curved connection between two postal stops.",
           "纸飞机沿虚线弧飞行，身后留下朱红色的邮路。"
+        ],
+        "steps": [
+          [
+            "Use one curve for the red trail and the plane position so the nose stays at the advancing tip.",
+            "沿同一条曲线同步绘制红线与纸飞机位置，让机头始终贴着线的端点。"
+          ],
+          [
+            "Retrace the flight path and shorten the red trail back to its origin, leaving the dashed guide visible.",
+            "到站后沿原路线退回，把红线缩回起点，保留底下的虚线。"
+          ]
         ]
       },
       {
@@ -95,8 +149,22 @@
         "description": [
           "The blue stamp lifts and turns, separating its notched edge from the envelope.",
           "蓝色邮票斜着移开，信封上露出一排齿孔印。"
+        ],
+        "steps": [
+          [
+            "Move the stamp up and left with a slight turn. Broaden its shadow as it lifts away from the envelope.",
+            "以邮票边缘为参照，将邮票向左上移并轻微旋转。距离增大时扩大投影。"
+          ],
+          [
+            "Align the perforations with the holes below and tighten the contact shadow.",
+            "让齿孔与底下的孔列重新对齐，同时收紧阴影。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Separate the envelope, stamp and postmark. Lay out the striped border first and anchor the lettering to the paper.",
+      "把信封、邮票、邮戳各放一层。先排好信封的红蓝边条，字和纸面保持对齐。"
     ]
   },
   {
@@ -123,6 +191,16 @@
         "description": [
           "A wooden shuttle crosses the taut warp as woven rows accumulate behind it.",
           "木梭在绷紧的经线上往返，经过的行逐渐织成布面。"
+        ],
+        "steps": [
+          [
+            "Move the shuttle across the warp and use its height to reveal each new row of weft.",
+            "让梭子往返穿过经线，用它的高度控制新纬线逐行显出的程度。"
+          ],
+          [
+            "Retract the woven rows in reverse order and bring the shuttle back to the first row.",
+            "反向收回新织的行，让梭子回到第一排经线。"
+          ]
         ]
       },
       {
@@ -134,6 +212,16 @@
         "description": [
           "Successive lifts shift the red diamonds through the fixed warp.",
           "提综次序逐行变化，朱红菱形在固定经线上移动。"
+        ],
+        "steps": [
+          [
+            "Keep the warp fixed and shift the diamond pattern across the rows. Leave the small thread highlights on the surface.",
+            "保持经线固定，逐行改变菱形纹样的相位。把压线的亮边留在织物表面。"
+          ],
+          [
+            "Return the pattern phase to its starting position and check its alignment against the warp.",
+            "把纹样相位移回原位，检查色块与经线仍然对齐。"
+          ]
         ]
       },
       {
@@ -145,8 +233,22 @@
         "description": [
           "The woven edge recedes to expose bare threads and loose ends.",
           "布边逐列退回，露出细密的经线和悬在边缘的纱头。"
+        ],
+        "steps": [
+          [
+            "Use the right ends of the weft as a moving boundary. Shorten the threads and stagger their exposed tips.",
+            "把纬线的右端作为活动边界，逐段抽短，并在边缘画出错落的线头。"
+          ],
+          [
+            "Restore the original edge width without moving the warp spacing.",
+            "让右侧边界回到原宽度，维持经线间距。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Build parallel warp threads first, then add coloured horizontal weft strips. Keep the frame and shuttle on separate layers.",
+      "先拉出一排平行经线，再用横向色条排出纬线。织框和梭子各用独立一层。"
     ]
   },
   {
@@ -173,6 +275,16 @@
         "description": [
           "A narrow incident beam opens into six coloured rays.",
           "细白光进入棱镜后，从另一侧逐渐展开成六道色光。"
+        ],
+        "steps": [
+          [
+            "Keep the incoming white ray fixed and fan out the six colours. Draw the rear glass face dimmer than the front.",
+            "固定入射白光，把六条出射色束的端点逐渐拉开。棱镜后表面比前表面暗。"
+          ],
+          [
+            "Bring the rays back to their narrow spread and align the incident point with the opening.",
+            "把色束收回窄角度，让入射点与开头重合。"
+          ]
         ]
       },
       {
@@ -184,6 +296,16 @@
         "description": [
           "The prism rocks and the spectrum tilts across the optical bench.",
           "三角棱镜往复转动，彩色光带随之上下偏转。"
+        ],
+        "steps": [
+          [
+            "Rotate the prism slightly around its centre and change the outgoing ray direction in step.",
+            "围绕棱镜中心做小角度旋转，同时让出射光的方向随角度变化。"
+          ],
+          [
+            "Ease the prism back and use the incoming ray to check that the pivot stays put.",
+            "让棱镜平滑回转，通过入射线检查转轴有没有漂移。"
+          ]
         ]
       },
       {
@@ -195,8 +317,22 @@
         "description": [
           "A second prism brings the coloured rays back to one white beam.",
           "第二块棱镜让分开的色束交汇，重新汇成一道白光。"
+        ],
+        "steps": [
+          [
+            "Send the colours through a second prism and constrain their ends to one convergence point. Start the white ray there.",
+            "让色束穿过第二块棱镜，再把端点约束到同一交点，由交点接出白光。"
+          ],
+          [
+            "Travel along the exit axis and return, keeping the white ray attached to the moving junction.",
+            "沿出射轴移动交点再收回，保持白光与交点相接。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Place the incoming ray, prism and outgoing rays on a dark board. Draw front and back triangular faces for the glass.",
+      "在暗色底板上画入射光、玻璃棱镜和出射光。为棱镜画前后两个三角面。"
     ]
   },
   {
@@ -223,6 +359,16 @@
         "description": [
           "An amber stream lands off-centre as the pool expands inside the cup.",
           "琥珀色水流斜斜落进瓷杯，茶汤从杯底向杯壁摊开。"
+        ],
+        "steps": [
+          [
+            "Anchor the pour to the tea surface, expand the liquid area and add ripples at the impact point.",
+            "让水流落点贴住杯内茶面，逐渐扩大茶汤面积，在落点叠上细小波纹。"
+          ],
+          [
+            "Reduce the stream and return the liquid to its initial area, keeping the ceramic rim crisp.",
+            "减弱水流，将茶汤面积收回起始值，让杯沿保持清晰。"
+          ]
         ]
       },
       {
@@ -234,6 +380,16 @@
         "description": [
           "Five olive-green leaves open from a tight rosette beneath the tea.",
           "五片青叶从杯心向外舒展，露出叶片的脉络。"
+        ],
+        "steps": [
+          [
+            "Anchor each leaf at its base, then extend and turn it. Draw a slightly offset shadow underneath.",
+            "给茶叶固定根部，再延长并旋转叶片。把偏移一点的叶影画在叶片下方。"
+          ],
+          [
+            "Return each leaf to its original length and angle, keeping its veins attached.",
+            "将叶片收回原来的长度和角度，确认叶脉跟着叶面移动。"
+          ]
         ]
       },
       {
@@ -245,8 +401,22 @@
         "description": [
           "A falling drop sends rings outwards across the tea.",
           "一滴水从杯面上方落下，几圈细纹依次向杯壁散开。"
+        ],
+        "steps": [
+          [
+            "Expand four rings from one impact point. Fade them as they grow and clip them within the cup.",
+            "从同一落点依次放大四圈水纹；半径越大，透明度越低，并裁在杯口内。"
+          ],
+          [
+            "Offset the rings by a quarter-cycle so a new ripple begins as an old one fades.",
+            "把波纹错开四分之一个周期，让旧波消失时恰好出现新波。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Separate linen, saucer, rim and tea. Use a circular mask to keep surface motion inside the cup.",
+      "把桌布、茶碟、杯沿和茶汤分层。用圆形蒙版把水面的变化限制在杯内。"
     ]
   },
   {
@@ -273,6 +443,16 @@
         "description": [
           "An ivory and vermilion tram glides past the station lamps.",
           "米白朱红色车厢从站灯后滑入，车窗与站台立柱依次交错。"
+        ],
+        "steps": [
+          [
+            "Slide the train along its track. Drift the skyline least and the foreground lamps farther to show depth.",
+            "让列车沿轨道滑入；楼群移动最少，近处灯柱移动更多，用遮挡交代距离。"
+          ],
+          [
+            "Ease the train out, return to the wide shot and align the platform edge with the opening.",
+            "让列车缓出站，拉回全景，用站台边线对齐开头。"
+          ]
         ]
       },
       {
@@ -284,6 +464,16 @@
         "description": [
           "A single marker follows the orange route and switches to the green line at the junction.",
           "白色车标沿橙线前进，在交汇处切入绿色路线。"
+        ],
+        "steps": [
+          [
+            "Move the white marker along the polyline and through the routes’ shared interchange.",
+            "沿折线路径移动白色标记。到换乘站时，让标记准确经过两条线路的交点。"
+          ],
+          [
+            "Retrace the line with the marker while leaving the printed stations fixed.",
+            "让标记沿线路返回，不移动底图上的站点。"
+          ]
         ]
       },
       {
@@ -295,8 +485,22 @@
         "description": [
           "Five mechanical tiles flip in sequence between the northbound and southbound destinations.",
           "五块站牌由左至右错拍翻下，在南行与北行之间切换。"
+        ],
+        "steps": [
+          [
+            "Offset the five split flaps in sequence. Swap letters at the narrowest point, then open the second half.",
+            "把五个翻片分开，依次延迟启动。半片翻到最窄时替换字母，再展开。"
+          ],
+          [
+            "Use a second flip to restore the first destination and check each flap at its hinge.",
+            "用第二次翻页回到原站名，检查每片在铰链处对齐。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Start with the deep blue station palette. Separate the signs from the moving subject and leave room along its route.",
+      "先定车站的深蓝底色，再把指示文字和橙色运动主体分层，给移动路线留出空间。"
     ]
   },
   {
@@ -323,6 +527,16 @@
         "description": [
           "Eight overlapping blades change the opening around a small mountain landscape.",
           "八枚叶片轮流遮叠，露出大小变化的八边形山景。"
+        ],
+        "steps": [
+          [
+            "Move all eight blades around one optical axis to vary the aperture. Keep the landscape and housing aligned.",
+            "让八片叶片围绕同一光轴联动，改变中心孔径。山景和机身保持对齐。"
+          ],
+          [
+            "Restore the opening and dial together, then check the blade overlaps.",
+            "把孔径收回并同步刻度指针，最后检查叶片交界。"
+          ]
         ]
       },
       {
@@ -334,6 +548,16 @@
         "description": [
           "The two halves of a landscape slide into alignment along the centre line.",
           "取景器上下两半的山脊错开，再沿中线重新对齐。"
+        ],
+        "steps": [
+          [
+            "Split the circular view in two. Slide the upper image until the ridges meet at the centre line.",
+            "把圆窗分为上下两半，只平移上半幅山景，让两段山脊在中心线对齐。"
+          ],
+          [
+            "Slide the upper half back to its initial offset, leaving the centre line as a focus reference.",
+            "将上半幅移回起始偏差，留住中心线作为对焦参照。"
+          ]
         ]
       },
       {
@@ -345,8 +569,22 @@
         "description": [
           "The angle of view narrows around the mountain while the lens barrel stays fixed.",
           "镜筒固定，取景范围渐窄，山脊和落日随焦距改变而放大。"
+        ],
+        "steps": [
+          [
+            "Magnify only the scenery inside the circular finder. Shift near and far ridges by different amounts and keep the body fixed.",
+            "只放大圆形取景器内的山景。给远山和近山略微不同的位移，机身留在原处。"
+          ],
+          [
+            "Zoom back to the initial focal length and check the ridge against the finder frame.",
+            "缩回原焦距，确认山脊和取景框接回开头。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Separate the landscape, circular viewfinder and camera body. Clip the scenery to the lens opening.",
+      "将远山、取景圆窗和机身分层。山景只在镜筒的圆形蒙版内显示。"
     ]
   },
   {
@@ -373,6 +611,16 @@
         "description": [
           "A fan of warm light turns across the open water and the headland.",
           "暖黄色光束从海面扫回岬角，随着灯头转向变窄再展开。"
+        ],
+        "steps": [
+          [
+            "Anchor the beam at the lantern and sweep it across the water. Fade it towards its far end.",
+            "把光束锚在灯室，从窄到宽扫过海面。离灯越远，光束越淡。"
+          ],
+          [
+            "Complete the rotation and return to the initial bearing while the reflections continue moving.",
+            "转完一周回到初始方向，让海面的倒影继续流动。"
+          ]
         ]
       },
       {
@@ -384,6 +632,16 @@
         "description": [
           "The waterline climbs and falls against a marked staff offshore.",
           "水线沿潮尺上下移动，指针旁的水位读数随潮汐变化。"
+        ],
+        "steps": [
+          [
+            "Drive the waterline, wave crests and readout from the same height. Anchor the gauge to the shore.",
+            "将水位、波纹和读数绑定到同一高度；让潮尺固定在岸边。"
+          ],
+          [
+            "Lower the waterline and align the indicator with its initial gauge mark.",
+            "让水位回落，把读数指针对准起始刻度。"
+          ]
         ]
       },
       {
@@ -395,8 +653,22 @@
         "description": [
           "A red buoy rocks on its mooring as its amber lamp pulses.",
           "红色浮标随波起伏，顶端的琥珀色信号灯亮起又熄灭。"
+        ],
+        "steps": [
+          [
+            "Bob and tilt the buoy with the waves. Pulse its lamp independently and leave the shadow on the water.",
+            "让浮标随浪升沉并轻微摇摆。信号灯独立闪烁，阴影留在水面。"
+          ],
+          [
+            "Finish on whole light and bobbing cycles so the buoy does not jump at the loop.",
+            "用完整的闪烁与升沉周期收尾，避免浮标在接缝处跳位。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Stack sky, sea and rocks before placing the lighthouse. Use the waterline as a fixed reference for movement.",
+      "先排天空、海面、礁石三层，再放好灯塔。用海平面作为运动的参照线。"
     ]
   },
   {
@@ -423,6 +695,16 @@
         "description": [
           "The brass-weighted pendulum swings across the scale of a wooden metronome.",
           "黄铜配重随摆杆在木质节拍器的标尺前往复。"
+        ],
+        "steps": [
+          [
+            "Pivot the arm around its bottom pin and swing it with a sine curve. Keep the shadow behind the rod.",
+            "把摆杆的锚点放在底部轴心，用正弦曲线往返摆动。投影留在杆的后方。"
+          ],
+          [
+            "Finish whole swings so the arm meets the starting position travelling in the same direction.",
+            "让摆杆完成整数次摆动，用相同位置和运动方向接回第一帧。"
+          ]
         ]
       },
       {
@@ -434,6 +716,16 @@
         "description": [
           "Three, four and six steps light up against the same repeating measure.",
           "三拍、四拍、六拍在同一周期里依次点亮，每到小节末尾重新会合。"
+        ],
+        "steps": [
+          [
+            "Divide the rows into three, four and six beats. Crossfade the adjacent cells to show the moving pulse.",
+            "将三行分别分成三、四、六拍。在相邻格间交叉渐变亮度，让节奏连续可见。"
+          ],
+          [
+            "Give all three rows the same full cycle and check that their first cells meet again.",
+            "把三行对齐同一个总周期，检查第一列能同时接回。"
+          ]
         ]
       },
       {
@@ -445,8 +737,22 @@
         "description": [
           "A pointer circles eight alternating beat markers, passing from strong to weak.",
           "一根指针绕过八个交替排列的标点，把强弱重音串成循环。"
+        ],
+        "steps": [
+          [
+            "Rotate the hand past eight marks. Alternate their sizes for accents and keep an offset shadow beneath the hand.",
+            "让指针转过八个刻点，用交替大小区分强弱拍，并在指针下保留偏移投影。"
+          ],
+          [
+            "Complete one turn and use the top mark to check the loop.",
+            "转满一圈，以正上方刻点检查接缝。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Separate the scale, moving parts and accent colour. Choose one full cycle and divide it into beats.",
+      "把刻度、运动部件和指示色分层。先定一个完整周期，再把拍点等分到周期内。"
     ]
   },
   {
@@ -473,6 +779,16 @@
         "description": [
           "The rind and cut face move apart, exposing the blood-orange segments.",
           "整果与横切面向两边错开，露出橙红色瓣膜和果粒。"
+        ],
+        "steps": [
+          [
+            "Separate fruit and cut face, turning the slice slightly to reveal pith thickness and segments.",
+            "将整果和切面向两侧缓缓拉开，切面略转，让白瓤厚度与果瓣清晰露出。"
+          ],
+          [
+            "Bring the shapes together and return the cut face to its original angle.",
+            "反向合拢时先对齐果形，再让切面角度回正。"
+          ]
         ]
       },
       {
@@ -484,6 +800,16 @@
         "description": [
           "A continuous strip of orange rind drops into a long spiral.",
           "一条连续的橙皮从果身垂下，逐渐拉成长螺旋。"
+        ],
+        "steps": [
+          [
+            "Extend the peel along a helix. Draw separate dark, orange and pith strokes along the ribbon.",
+            "用一条螺旋路径拉长果皮。沿带状果皮分别画暗边、橙皮和白瓤。"
+          ],
+          [
+            "Compress the spiral to its initial height, keeping the attachment point fixed.",
+            "把螺旋高度压回起始值，保持与果实连接的一端固定。"
+          ]
         ]
       },
       {
@@ -495,52 +821,358 @@
         "description": [
           "Drops fall from a cut orange as the juice in a tapered tumbler rises.",
           "果汁从切开的血橙滴进锥形玻璃杯，杯中的橙色液面逐渐升高。"
+        ],
+        "steps": [
+          [
+            "Stagger droplets beneath the slice and accelerate their fall. Drive the liquid surface by its height in the glass.",
+            "在切面下方依次释放汁滴，用加速曲线下落；以杯内高度控制液面。"
+          ],
+          [
+            "Restore the liquid level and slice angle, checking registration against the rim.",
+            "把液面和切片角度收回，用杯沿检查画面是否对齐。"
+          ]
         ]
       }
+    ],
+    "setup": [
+      "Draw rind, pith and segments under one light direction. Group the cut face so it can move or turn independently.",
+      "先画果皮、白瓤和果瓣，保留同一套光向。把切面单独成组，方便移动或旋转。"
     ]
   },
   {
     "id": "tidal",
-    "name": ["Tidal Index", "潮汐帖"],
-    "medium": ["Art print", "版画"],
-    "description": ["Watch how the same print changes as the paper curls, catches light and lifts away from the table.", "观察同一张版画的纸边、墨面和投影，比较三种动作如何呈现纸张。"],
+    "name": [
+      "Tidal Index",
+      "潮汐帖"
+    ],
+    "medium": [
+      "Art print",
+      "版画"
+    ],
+    "description": [
+      "Watch how the same print changes as the paper curls, catches light and lifts away from the table.",
+      "观察同一张版画的纸边、墨面和投影，比较三种动作如何呈现纸张。"
+    ],
     "effects": [
-      {"id":"paper-peel","name":["Paper Peel","揭纸显影"],"description":["A curling corner reveals layers of vermilion and green ink.","纸角卷起，露出底下的朱红与墨绿。"]},
-      {"id":"light-sweep","name":["Light Sweep","光影扫过"],"description":["A band of light travels across the ink, catching its texture.","一束斜光掠过墨面，照亮印纹。"]},
-      {"id":"card-float","name":["Card Float","卡片悬浮"],"description":["The print lifts off the table as its shadow softens.","版画轻轻离开桌面，投影随高度散开。"]}
+      {
+        "id": "paper-peel",
+        "name": [
+          "Paper Peel",
+          "揭纸显影"
+        ],
+        "description": [
+          "A curling corner reveals layers of vermilion and green ink.",
+          "纸角卷起，露出底下的朱红与墨绿。"
+        ],
+        "steps": [
+          [
+            "Bend the sheet along a diagonal crease to reveal the back, printed face and shadow on the plate in sequence.",
+            "沿斜折线逐步弯起纸面，让纸背、墨面和落在印版上的阴影依次露出。"
+          ],
+          [
+            "Hold the legible print face, then fold it back along the same crease.",
+            "先停在可读的正面，再沿折线折回起始位置。"
+          ]
+        ]
+      },
+      {
+        "id": "light-sweep",
+        "name": [
+          "Light Sweep",
+          "光影扫过"
+        ],
+        "description": [
+          "A band of light travels across the ink, catching its texture.",
+          "一束斜光掠过墨面，照亮印纹。"
+        ],
+        "steps": [
+          [
+            "Sweep a broad highlight over the ink. Preserve the grain and dark linework and clip the light at the paper edges.",
+            "让一条宽高光跨过墨面，保留纸纹和深色墨线，让高光在纸面边缘被裁掉。"
+          ],
+          [
+            "Move the band fully off the paper and reset it outside the artwork.",
+            "把光带移出纸面，再从画面以外接回起点。"
+          ]
+        ]
+      },
+      {
+        "id": "card-float",
+        "name": [
+          "Card Float",
+          "卡片悬浮"
+        ],
+        "description": [
+          "The print lifts off the table as its shadow softens.",
+          "版画轻轻离开桌面，投影随高度散开。"
+        ],
+        "steps": [
+          [
+            "Raise the card before tilting it. Increase the offset and softness of its shadow with height.",
+            "先抬升卡片，再轻微俯仰。高度增加时扩大纸下阴影的偏移与模糊。"
+          ],
+          [
+            "Level the card and lower it until the soft shadow tightens to a contact edge.",
+            "先回正卡片，再将它放低，直到软影收成接触影。"
+          ]
+        ]
+      }
+    ],
+    "setup": [
+      "Prepare front-facing art and a tabletop image. Attach the artwork to the paper and cast its shadow onto the table.",
+      "准备一张正面原画和一张桌面底图。把印刷图案贴在纸面上，让投影单独落在桌面。"
     ]
   },
   {
     "id": "after-hours",
-    "name": ["After Hours", "余音唱片"],
-    "medium": ["Record packaging", "唱片包装"],
-    "description": ["A cobalt sleeve, a two-sided pressing and the turntable that plays it.", "从钴蓝纸套到唱盘，跟着一张黑胶唱片走过抽盘、落针和翻面的过程。"],
+    "name": [
+      "After Hours",
+      "余音唱片"
+    ],
+    "medium": [
+      "Record packaging",
+      "唱片包装"
+    ],
+    "description": [
+      "A cobalt sleeve, a two-sided pressing and the turntable that plays it.",
+      "从钴蓝纸套到唱盘，跟着一张黑胶唱片走过抽盘、落针和翻面的过程。"
+    ],
     "effects": [
-      {"id":"vinyl-sleeve","name":["Sleeve Reveal","唱片出套"],"description":["The sleeve slides left as the record emerges, revealing the orange centre label.","纸套向左退开，唱片向右滑出，露出橙红色盘标。"]},
-      {"id":"needle-drop","name":["Needle Drop","唱针落槽"],"description":["The tonearm swings over the turning record, settles into the groove and returns to rest.","唱臂从支架摆向转动的唱片，针头落入外圈，停留片刻后归位。"]},
-      {"id":"side-flip","name":["Side A / Side B","双面翻盘"],"description":["The disc turns edge-on. An ivory B-side label replaces the orange A-side label.","唱片转到侧面，只剩一道薄边，再翻出米白色的 B 面盘标。"]}
+      {
+        "id": "vinyl-sleeve",
+        "name": [
+          "Sleeve Reveal",
+          "唱片出套"
+        ],
+        "description": [
+          "The sleeve slides left as the record emerges, revealing the orange centre label.",
+          "纸套向左退开，唱片向右滑出，露出橙红色盘标。"
+        ],
+        "steps": [
+          [
+            "Slide and slightly roll the disc out from behind its sleeve. Mask the hidden part with the front cover.",
+            "让黑胶从封套后滑出并轻微滚动；用封套前缘遮住盘面未露出的部分。"
+          ],
+          [
+            "Slide the disc back into the sleeve and check that the label returns with it.",
+            "沿同一路径把唱片送回袋口，检查唱标和圆盘同步回位。"
+          ]
+        ]
+      },
+      {
+        "id": "needle-drop",
+        "name": [
+          "Needle Drop",
+          "唱针落槽"
+        ],
+        "description": [
+          "The tonearm swings over the turning record, settles into the groove and returns to rest.",
+          "唱臂从支架摆向转动的唱片，针头落入外圈，停留片刻后归位。"
+        ],
+        "steps": [
+          [
+            "Swing the arm towards the groove, then lower the stylus. Tighten the arm shadow while the label keeps turning.",
+            "让唱臂绕底座转向音槽，再降低针头。缩小针臂投影的偏移，唱标照常转动。"
+          ],
+          [
+            "Lift the stylus before returning the arm to its rest. Finish a full label revolution.",
+            "先抬针再将唱臂送回支架，让唱标完成一整圈。"
+          ]
+        ]
+      },
+      {
+        "id": "side-flip",
+        "name": [
+          "Side A / Side B",
+          "双面翻盘"
+        ],
+        "description": [
+          "The disc turns edge-on. An ivory B-side label replaces the orange A-side label.",
+          "唱片转到侧面，只剩一道薄边，再翻出米白色的 B 面盘标。"
+        ],
+        "steps": [
+          [
+            "Flip the disc around its vertical axis. Swap faces edge-on and narrow the tabletop shadow.",
+            "使圆盘沿竖轴翻面。盘面最窄时切换背面贴图，同时收窄桌面投影。"
+          ],
+          [
+            "Continue back to side A and restore its circular silhouette and shadow width.",
+            "继续转回 A 面，恢复圆形轮廓和原来的影宽。"
+          ]
+        ]
+      }
+    ],
+    "setup": [
+      "Separate sleeve, vinyl and label. Centre the label on the spindle and keep the grooves concentric.",
+      "把封套、黑胶和唱标拆开。让唱标与盘心共用一个旋转中心，保留唱片的同心刻纹。"
     ]
   },
   {
     "id": "alder-ridge",
-    "name": ["Alder Ridge", "山径手册"],
-    "medium": ["Cartography", "地图出版"],
-    "description": ["One ridge, read as a trail, a relief model and a folded field map.", "同一段山脊，沿着步道读是路线，拆开等高线看是地形，折起来是一张随身地图。"],
+    "name": [
+      "Alder Ridge",
+      "山径手册"
+    ],
+    "medium": [
+      "Cartography",
+      "地图出版"
+    ],
+    "description": [
+      "One ridge, read as a trail, a relief model and a folded field map.",
+      "同一段山脊，沿着步道读是路线，拆开等高线看是地形，折起来是一张随身地图。"
+    ],
     "effects": [
-      {"id":"route-trace","name":["Trail Trace","山径描线"],"description":["An orange trail threads the switchbacks from Willow Pass to the north ridge.","橙色路线从山口出发，沿折返弯逐段画出，一直抵达北侧山脊。"]},
-      {"id":"relief-layers","name":["Contour Relief","等高线浮雕"],"description":["Contour sheets rise by elevation until the flat map takes on the shape of the ridge.","等高线按海拔分层抬起，平面的线圈逐渐显出山脊的高度。"]},
-      {"id":"map-fold","name":["Accordion Map","风琴折图"],"description":["Six panels open along alternating folds, bringing the printed trail into alignment.","六幅纸面沿折痕交替展开，分散在折面上的路线连成一张完整地图。"]}
+      {
+        "id": "route-trace",
+        "name": [
+          "Trail Trace",
+          "山径描线"
+        ],
+        "description": [
+          "An orange trail threads the switchbacks from Willow Pass to the north ridge.",
+          "橙色路线从山口出发，沿折返弯逐段画出，一直抵达北侧山脊。"
+        ],
+        "steps": [
+          [
+            "Reveal the trail by cumulative length. Attach the dot to its tip and bring in markers as the route passes them.",
+            "按路径长度逐段揭开路线，把圆点绑定在描线端头，经过站点时再显出标记。"
+          ],
+          [
+            "Hold the full route briefly before retracting it to the trailhead.",
+            "让完整路线停留片刻，再沿原路收回到出发点。"
+          ]
+        ]
+      },
+      {
+        "id": "relief-layers",
+        "name": [
+          "Contour Relief",
+          "等高线浮雕"
+        ],
+        "description": [
+          "Contour sheets rise by elevation until the flat map takes on the shape of the ridge.",
+          "等高线按海拔分层抬起，平面的线圈逐渐显出山脊的高度。"
+        ],
+        "steps": [
+          [
+            "Sort contours by elevation. Raise and offset the higher slices farther so their edges overlap.",
+            "把等高线按海拔排序。越高的纸层抬升越多，并略微横移，让层边互相遮挡。"
+          ],
+          [
+            "Lower the slices in proportion to their height until the same ridge lines up again.",
+            "按海拔比例一起落回，直到同一山脊的轮廓重合。"
+          ]
+        ]
+      },
+      {
+        "id": "map-fold",
+        "name": [
+          "Accordion Map",
+          "风琴折图"
+        ],
+        "description": [
+          "Six panels open along alternating folds, bringing the printed trail into alignment.",
+          "六幅纸面沿折痕交替展开，分散在折面上的路线连成一张完整地图。"
+        ],
+        "steps": [
+          [
+            "Cut the map into equal panels and alternate mountain and valley folds. Shade the two face directions separately.",
+            "将地图切成等宽纸面，交替设置峰折和谷折。朝光、背光的折面分别着色。"
+          ],
+          [
+            "Close along the same creases and adjust the shadow while keeping the printed map continuous.",
+            "沿同一组折线合拢，缩短投影，保留每一格图案的连续性。"
+          ]
+        ]
+      }
+    ],
+    "setup": [
+      "Separate base map, contours and route from one map. Keep their coordinates aligned for the close-up.",
+      "从同一张地图取出底色、等高线和路线。让它们共用坐标，避免特写时位置错开。"
     ]
   },
   {
     "id": "form-matter",
-    "name": ["Form / Matter", "字场海报"],
-    "medium": ["Kinetic typography", "动态字体"],
-    "description": ["Four letters on a type-festival poster explore alignment, proportion and rhythm.", "把字体节海报上的 FORM 四个字母当作素材，分别改变对齐、字宽和节奏。"],
+    "name": [
+      "Form / Matter",
+      "字场海报"
+    ],
+    "medium": [
+      "Kinetic typography",
+      "动态字体"
+    ],
+    "description": [
+      "Four letters on a type-festival poster explore alignment, proportion and rhythm.",
+      "把字体节海报上的 FORM 四个字母当作素材，分别改变对齐、字宽和节奏。"
+    ],
     "effects": [
-      {"id":"type-slice","name":["Sliced Type","错层切字"],"description":["Horizontal strips slide in opposite directions, then lock back into a single word.","字面切成横条，相邻切片向两侧错开，再收回一行完整的字。"]},
-      {"id":"type-width","name":["Elastic Width","字宽呼吸"],"description":["Each letter expands in turn as its neighbours narrow, keeping the line at a constant width.","四个字母轮流伸宽，相邻字母收窄，整行的两端始终对齐。"]},
-      {"id":"type-relay","name":["Type Relay","字阵接力"],"description":["Rows of letters roll through their windows on staggered beats, trading solid fill for outlines.","字母在各自的窗口里错拍翻滚，实心与空心字形逐排交替。"]}
+      {
+        "id": "type-slice",
+        "name": [
+          "Sliced Type",
+          "错层切字"
+        ],
+        "description": [
+          "Horizontal strips slide in opposite directions, then lock back into a single word.",
+          "字面切成横条，相邻切片向两侧错开，再收回一行完整的字。"
+        ],
+        "steps": [
+          [
+            "Clip the word into eight horizontal bands. Offset adjacent bands in opposite directions with staggered starts.",
+            "用八个水平蒙版切开同一字形。让相邻带向相反方向错开，并错时启动。"
+          ],
+          [
+            "Return each band in sequence and check that the strokes reconnect into one word.",
+            "逐带回收位移，确认笔画重新连接成完整单词。"
+          ]
+        ]
+      },
+      {
+        "id": "type-width",
+        "name": [
+          "Elastic Width",
+          "字宽呼吸"
+        ],
+        "description": [
+          "Each letter expands in turn as its neighbours narrow, keeping the line at a constant width.",
+          "四个字母轮流伸宽，相邻字母收窄，整行的两端始终对齐。"
+        ],
+        "steps": [
+          [
+            "Change the four letter widths separately, then normalise to a fixed line length. Read the distribution against the lower ticks.",
+            "分别改变四个字母的宽度，再按同一行宽归一化。用底部刻度观察宽度如何分配。"
+          ],
+          [
+            "Finish one breathing cycle and check that both ends of the line remain aligned.",
+            "让各字母完成一个呼吸周期，检查行首、行尾始终对齐。"
+          ]
+        ]
+      },
+      {
+        "id": "type-relay",
+        "name": [
+          "Type Relay",
+          "字阵接力"
+        ],
+        "description": [
+          "Rows of letters roll through their windows on staggered beats, trading solid fill for outlines.",
+          "字母在各自的窗口里错拍翻滚，实心与空心字形逐排交替。"
+        ],
+        "steps": [
+          [
+            "Clip each cell separately. Slide one glyph out as its replacement enters and stagger the rows and columns.",
+            "给每个网格单独设蒙版。上一字形移出、下一字形移入，并按行列错时启动。"
+          ],
+          [
+            "Retract the replacement glyphs in sequence until every cell regains its opening colour.",
+            "让后一组字形依次退回，直到所有单元恢复开头的字色。"
+          ]
+        ]
+      }
+    ],
+    "setup": [
+      "Set the complete word first and keep a separate glyph layer. Fix the top and bottom rules and allow room around the strokes.",
+      "先排好一行完整的大字，单独保存字形层。上、下版线保持固定，给笔画留出活动空间。"
     ]
   }
 ]
