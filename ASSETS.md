@@ -3,7 +3,7 @@
 下列文件按此说明使用：
 
 - `atlas/covers/` 的六张实机截图及 `atlas/materials/` 的示例底图。
-- `gallery/media/` 中的动效案例短片和对应封面，作品清单见 `gallery/motion-studies.json`。
+- `gallery/media/` 中列在 `gallery/motion-studies.json` 的动效习作和封面。
 - `examples/press/cover.jpg` 的案例截图。
 - `motion/assets/example/` 的版画原图和工作台底图。
 

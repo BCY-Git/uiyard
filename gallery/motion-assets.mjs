@@ -5,9 +5,16 @@ export const motionPlaceholder = '__UIYARD_MOTION_MEDIA__';
 
 export async function readMotionLibrary() {
   const studies = JSON.parse(await readFile(new URL('motion-studies.json', import.meta.url), 'utf8'));
+  const studioFilms = JSON.parse(await readFile(new URL('studio-films.json', import.meta.url), 'utf8'));
   const english = {};
   const media = [];
   function register([en, zh]) { english[zh] = en; }
+  function loadMedia(id) {
+    const file = ext => readFile(new URL('media/'+id+ext, import.meta.url), 'base64');
+    media.push(Promise.all([file('.jpg'),file('.mp4')]).then(([poster, film])=>[
+      id, {poster:'data:image/jpeg;base64,'+poster, film:'data:video/mp4;base64,'+film}
+    ]));
+  }
   for (const study of studies) {
     [study.name, study.medium, study.description].forEach(register);
     for (const effect of study.effects) {
@@ -16,17 +23,19 @@ export async function readMotionLibrary() {
       english['复制'+zh+'的制作需求'] = 'Copy the '+en+' brief';
       english['已复制「'+zh+'」的制作需求，可发给制作方。'] = en+' brief copied.';
       english['请复制下方「'+zh+'」的制作需求。'] = 'Copy the '+en+' brief below.';
-      const file = ext => readFile(new URL('media/'+effect.id+ext, import.meta.url), 'base64');
-      media.push(Promise.all([file('.jpg'),file('.mp4')]).then(([poster, film])=>[
-        effect.id, {poster:'data:image/jpeg;base64,'+poster, film:'data:video/mp4;base64,'+film}
-      ]));
+      loadMedia(effect.id);
     }
   }
-  return {studies, motion:Object.fromEntries(await Promise.all(media)), english};
+  for (const film of studioFilms) {
+    [film.name,film.medium,film.description].forEach(register);
+    for (const [,en,zh] of film.chapters) register([en,zh]);
+    loadMedia(film.id);
+  }
+  return {studies, studioFilms, motion:Object.fromEntries(await Promise.all(media)), english};
 }
 
 // Assemble the same document with embedded films for offline use or file URLs for hosting.
-export async function writeMotionEditions(dist, html, motion) {
+export async function writeMotionEditions(dist, html, motion, offlineMotion = motion) {
   const marker = JSON.stringify(motionPlaceholder);
   if (!html.includes(marker)) throw new Error('Missing motion media placeholder');
   const web = new URL('web/', dist);
@@ -44,7 +53,7 @@ export async function writeMotionEditions(dist, html, motion) {
   }
   const documentWith = media => html.replace(marker, () => JSON.stringify(media));
   await Promise.all([
-    writeFile(new URL('index.html',dist), documentWith(motion)),
+    writeFile(new URL('index.html',dist), documentWith(offlineMotion)),
     writeFile(new URL('index.html',web), documentWith(external))
   ]);
 }

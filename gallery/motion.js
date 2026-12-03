@@ -15,6 +15,91 @@ function motionCount(studies) {
   return `<span>${studies.length}</span> <span>组作品</span> · <span>${count}</span> <span>支短片</span>`;
 }
 
+function filmTime(seconds) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+}
+
+function studioFilmShelf() {
+  const films = workAssets.studioFilms.map(film => {
+    const chapters = film.chapters.map(([seconds, , zh]) => {
+      return `<button type="button" data-seek="${seconds}" aria-controls="studio-${film.id}"><time>${filmTime(seconds)}</time> <span>${zh}</span></button>`;
+    }).join('');
+    return `<article class="studio-film" data-studio-film="${film.id}">
+      <video controls muted playsinline preload="none" width="${film.width}" height="${film.height}"
+        poster="${workAssets.motion[film.id].poster}" id="studio-${film.id}" aria-labelledby="film-name-${film.id}"></video>
+      <div class="studio-meta"><span>${film.medium[1]}</span><span aria-hidden="true">/</span><time>${filmTime(film.duration)}</time></div>
+      <h3 id="film-name-${film.id}">${film.name[1]}</h3><p>${film.description[1]}</p>
+      <div class="studio-chapters" role="group" aria-label="跳到镜头">${chapters}</div>
+    </article>`;
+  }).join('');
+  return `<section class="studio-program" aria-labelledby="studio-title">
+    <div class="studio-heading"><h2 id="studio-title">完整短片</h2></div>
+    <div class="studio-films">${films}</div>
+  </section>`;
+}
+
+function mountStudioFilms(section, signal) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const options = {signal};
+  const players = [...section.querySelectorAll('.studio-film video')];
+  for (const video of players) {
+    const card = video.closest('.studio-film');
+    const media = workAssets.motion[card.dataset.studioFilm];
+    let visible = false;
+    let autoplay = !reduce.matches;
+    let pendingSeek = null;
+    function load() {
+      if (!video.hasAttribute('src')) video.src = media.film;
+    }
+    function play() {
+      load();
+      video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+    }
+    function sync() {
+      if (!visible || document.hidden) {
+        if (!video.muted) autoplay = false;
+        video.pause();
+      } else {
+        load();
+        if (autoplay && video.muted && !video.ended) play();
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .2;
+      sync();
+    }, {threshold:[0,.2]});
+    video.addEventListener('pause', () => {
+      if (visible && !document.hidden) autoplay = false;
+    }, options);
+    video.addEventListener('play', () => { autoplay = true; }, options);
+    video.addEventListener('volumechange', () => {
+      if (!video.muted) players.forEach(other => { if (other !== video) other.muted = true; });
+    }, options);
+    video.addEventListener('loadedmetadata', () => {
+      if (pendingSeek !== null) { video.currentTime = pendingSeek; pendingSeek = null; }
+    }, options);
+    card.querySelectorAll('[data-seek]').forEach(button => {
+      button.addEventListener('click', () => {
+        const at = Number(button.dataset.seek);
+        load();
+        if (video.readyState >= 1) video.currentTime = at;
+        else pendingSeek = at;
+        play();
+      }, options);
+    });
+    document.addEventListener('visibilitychange', sync, options);
+    reduce.addEventListener('change', () => {
+      autoplay = !reduce.matches;
+      if (reduce.matches) video.pause();
+      sync();
+    }, options);
+    observer.observe(video);
+    signal.addEventListener('abort', () => {
+      observer.disconnect(); video.pause(); video.removeAttribute('src'); video.load();
+    }, {once:true});
+  }
+}
+
 function motionOverview() {
   const studies = workAssets.motionStudies;
   const cards = studies.map(study => {
@@ -31,12 +116,14 @@ function motionOverview() {
         <button class="motion-toggle" type="button" aria-controls="${playerId}" aria-describedby="series-${study.id}" aria-label="播放"><i aria-hidden="true"></i></button>
       </div>
       <header><span class="motion-card-medium">${study.medium[1]}</span>
-        <h2 id="series-${study.id}"><a href="#motion/${study.id}">${study.name[1]} <span aria-hidden="true">↗</span></a></h2></header>
+        <h3 id="series-${study.id}"><a href="#motion/${study.id}">${study.name[1]} <span aria-hidden="true">↗</span></a></h3></header>
       <div class="motion-picks" role="group" aria-labelledby="series-${study.id}">${effects}</div>
     </article>`;
   }).join('');
   return `<section class="motion-edition motion-overview" aria-labelledby="motion-title"><div class="container">
-    <header class="motion-intro"><h1 id="motion-title" lang="en" tabindex="-1">CY Motion</h1><p>${motionCount(studies)}</p></header>
+    <header class="motion-intro"><h1 id="motion-title" lang="en" tabindex="-1">CY Motion</h1></header>
+    ${studioFilmShelf()}
+    <div class="study-heading"><h2>动效习作</h2><p>${motionCount(studies)}</p></div>
     <div class="motion-collection">${cards}</div>
   </div></section>`;
 }
@@ -45,6 +132,7 @@ function mountMotionOverview(section) {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
   const options = {signal: listeners.signal};
+  mountStudioFilms(section, listeners.signal);
   const previews = new Map();
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -284,6 +372,7 @@ function motionLanding() {
       <div class="reel-choices" role="group" aria-label="切换作品">${choices.slice(0,4).join('')}</div>
       ${choices.length>4?`<details class="reel-more"><summary><span>更多预览</span> <span>(${choices.length-4})</span></summary>
         <div class="reel-choices" role="group" aria-label="更多预览">${choices.slice(4).join('')}</div></details>`:''}</div>
+    ${studioFilmShelf()}
   </div></section>
   <section class="reel-web"><div><h2><a href="#library">网站设计案例库</a></h2><p>体验网站前台、配套后台和业务组件。</p></div>
     <div class="reel-web-links"><a href="#library">浏览网站设计 <span aria-hidden="true">↗</span></a><a href="#dashboards">后台管理 <span aria-hidden="true">↗</span></a></div></section>`;
@@ -292,6 +381,8 @@ function motionLanding() {
 function mountReel() {
   unmountMotion();
   const cover=document.querySelector('.reel-cover');
+  const listeners = new AbortController();
+  mountStudioFilms(cover, listeners.signal);
   const video=cover.querySelector('video'), toggle=cover.querySelector('.reel-play');
   const caption=cover.querySelector('#reel-caption'), choices=[...cover.querySelectorAll('[data-reel]')];
   const preference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -333,6 +424,7 @@ function mountReel() {
   const observer=new IntersectionObserver(entries=>{inView=entries.at(-1).isIntersecting;sync()});
   select(findMotionStudy(cover.dataset.first));observer.observe(video);
   unmountMotion=()=>{
+    listeners.abort();
     disposed=true;observer.disconnect();video.pause();video.removeAttribute('src');video.load();
     document.removeEventListener('yardlanguagechange',language);document.removeEventListener('visibilitychange',sync);
     preference.removeEventListener('change',reduced);unmountMotion=()=>{};

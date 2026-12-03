@@ -1,0 +1,14 @@
+[
+  {
+    "id": "vibe-neon", "name": ["Gemini Neon · Pop-up Book", "Gemini Neon · 霓虹立体书"],
+    "medium": ["Paper engineering in 3D", "三维纸艺"], "duration": 15, "width": 1080, "height": 1080,
+    "description": ["A book opens into a neon skyline. The camera follows four paper mechanisms before pulling back to reveal the whole stage.", "从合上的书封推入霓虹夜景，沿四组纸艺机关看微距特写，最后拉回整座纸上舞台。"],
+    "chapters": [[0, "Opening", "开书"], [2.84, "Paper mechanisms", "机关特写"], [12.5, "Final reveal", "全景揭幕"]]
+  },
+  {
+    "id": "vibe-edit", "name": ["Xiao Ke Edits Xuzhou", "小克剪辑 · 徐州漫游"],
+    "medium": ["Illustrated editing demo", "手绘流程演示"], "duration": 33, "width": 1920, "height": 1080,
+    "description": ["A hand-drawn editor trims travel photos, types a caption and adjusts colour. The timeline gives way to the finished Xuzhou travel zine.", "跟着小克在手绘剪辑台上裁切旅行照片、打字幕、调色，最后在手机画面里看《徐州漫游》的成片片段。"],
+    "chapters": [[0, "Intro", "片头"], [8.4, "Timeline", "时间线剪辑"], [29.2, "Travel zine", "成片回看"]]
+  }
+]
