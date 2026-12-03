@@ -96,5 +96,6 @@
   "在对应版本的工程根目录运行。渲染需要 Chrome 和 FFmpeg。": "Run this in the project root for this edition. Rendering requires Chrome and FFmpeg.",
   "场景文件": "Scene file",
   "把提示词和自己的参考图一起交给编程助手，按这三个镜头重做。": "Give the prompt and your reference artwork to a coding assistant to recreate these three shots.",
-  "将自己的原画放在根目录，命名为 my-art.png。": "Place your artwork in the root directory as my-art.png."
+  "将自己的原画放在根目录，命名为 my-art.png。": "Place your artwork in the root directory as my-art.png.",
+  "镜头尚未载入，请再点一次。": "This shot has not loaded yet. Select it to try again."
 }

@@ -348,6 +348,8 @@ function mountLesson(section, study) {
     let inView = false;
     let wantsPlay = !preference.matches;
     let pendingSeek = null;
+    let localVideo = null;
+    let buffering = false;
     function load() {
       if (!video.hasAttribute('src')) {
         video.preload = 'metadata';
@@ -374,27 +376,57 @@ function mountLesson(section, study) {
     }
     video.addEventListener('timeupdate',markChapter,opts);
     video.addEventListener('seeked',markChapter,opts);
-    video.addEventListener('loadedmetadata',() => {
-      if (pendingSeek !== null) {
-        video.currentTime = pendingSeek;
-        pendingSeek = null;
+    // Some static servers stream MP4s without byte ranges. Only buffer the selected film
+    // when a requested chapter falls outside the native seekable ranges.
+    async function bufferForSeek() {
+      if (buffering) return;
+      buffering = true;
+      try {
+        const response = await fetch(video.currentSrc, {signal:listeners.signal});
+        if (!response.ok) throw Error('Video unavailable');
+        const file = await response.blob();
+        if (listeners.signal.aborted || pendingSeek === null) return;
+        localVideo = URL.createObjectURL(file);
+        video.src = localVideo;
+        video.load();
+      } catch {
+        if (!listeners.signal.aborted) {
+          pendingSeek = null;
+          feedback.textContent = '镜头尚未载入，请再点一次。';
+        }
+      } finally {
+        buffering = false;
       }
-    },opts);
+    }
+    function seekChapter() {
+      if (pendingSeek === null || video.readyState < 1) return;
+      const at = pendingSeek;
+      const ranges = video.seekable;
+      const reachable = Array.from({length:ranges.length}, (_,i) =>
+        ranges.start(i) <= at && ranges.end(i) >= at).some(Boolean);
+      if (at > 0 && !localVideo && video.currentSrc.startsWith('http') && !reachable) {
+        bufferForSeek();
+        return;
+      }
+      pendingSeek = null;
+      video.currentTime = at;
+      if (!preference.matches && !document.hidden) play();
+    }
+    video.addEventListener('loadedmetadata', seekChapter, opts);
     video.addEventListener('play',() => {wantsPlay = true},opts);
     video.addEventListener('pause',() => {
       if (inView && !document.hidden) wantsPlay = false;
     },opts);
     buttons.forEach(button => button.onclick = () => {
-      const at = Number(button.dataset.chapter);
-      if (!inView) video.scrollIntoView({block:'center',behavior:'instant'});
-      load();
-      if (video.readyState >= 1) video.currentTime = at;
-      else pendingSeek = at;
+      const bounds = video.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > innerHeight) video.scrollIntoView({block:'center',behavior:'instant'});
       if (preference.matches) video.pause();
-      else play();
+      pendingSeek = Number(button.dataset.chapter);
+      load();
+      seekChapter();
     });
     speed.onclick = () => {
-      video.playbackRate = video.playbackRate === .5 ? 1 : .5;
+      video.defaultPlaybackRate = video.playbackRate = video.playbackRate === .5 ? 1 : .5;
     };
     video.addEventListener('ratechange',()=>speed.setAttribute('aria-pressed',String(video.playbackRate === .5)),opts);
     workbench.querySelector('[data-brief]').onclick = async () => {
@@ -428,6 +460,7 @@ function mountLesson(section, study) {
     markChapter();
     leaveEffect = () => {
       listeners.abort();observer.disconnect();video.pause();video.removeAttribute('src');video.load();
+      if (localVideo) URL.revokeObjectURL(localVideo);
     };
   }
   picks.forEach(pick => pick.onclick = () => {
