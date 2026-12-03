@@ -24,7 +24,7 @@ export function Operations({demo}){
     addEventListener('message',language);
     return ()=>removeEventListener('message',language);
   },[]);
-  useEffect(()=>{document.documentElement.lang=lang;document.title=localTitle+' · UIyard';},[lang,localTitle]);
+  useEffect(()=>{document.documentElement.lang=lang;document.title=localTitle+' · CY Yard';},[lang,localTitle]);
   useEffect(()=>{
     let preferredResource=row.resource??0,preferredSlot=row.slot??0;
     if(layout==='schedule'&&row.stage===0){

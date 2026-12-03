@@ -1,10 +1,10 @@
-# UIyard
+# CY Yard
 
 **让设计有风格，让作品动起来。**
 
 [打开在线案例库](https://bcy-git.github.io/uiyard/)
 
-UIyard 社区版包含《套色》版画商店、十四组作品的四十二支动效成片，涵盖版画、唱片、光学、织物、交通导视和植物图鉴等题材，以及可用自己的图片制作 MP4 的揭纸模板。
+CY Yard 社区版包含《套色》版画商店、十四组作品的四十二支动效成片，涵盖版画、唱片、光学、织物、交通导视和植物图鉴等题材，以及可用自己的图片制作 MP4 的揭纸模板。
 
 ![《套色》版画商店](examples/press/cover.jpg)
 
@@ -36,4 +36,4 @@ python3 motion/peel.py --art 我的原画.png --out 我的揭纸.mp4
 
 在「后台管理」中也可以按风格查看已有工作区。六个案例的封面来自实际运行的后台。社区版可操作 Imprint 和 Proofroom，其他案例可放大预览，完整交互在 Pro 版中提供。演示记录只在本次预览内更新。
 
-指标、趋势和表格的组合取自 [shadcn/ui dashboard-01](https://ui.shadcn.com/view/new-york-v4/dashboard-01)，工作区、侧栏折叠与分组导航取自 [sidebar-07](https://ui.shadcn.com/view/new-york-v4/sidebar-07)。项目从官方 registry 选用 Sidebar、Card、Table 组件并适配离线页面；第三方代码保留 [shadcn 的 MIT 声明](atlas/SHADCN-LICENSE)。排版、主题、业务数据和图库由 UIyard 制作。
+指标、趋势和表格的组合取自 [shadcn/ui dashboard-01](https://ui.shadcn.com/view/new-york-v4/dashboard-01)，工作区、侧栏折叠与分组导航取自 [sidebar-07](https://ui.shadcn.com/view/new-york-v4/sidebar-07)。项目从官方 registry 选用 Sidebar、Card、Table 组件并适配离线页面；第三方代码保留 [shadcn 的 MIT 声明](atlas/SHADCN-LICENSE)。排版、主题、业务数据和图库由 CY Yard 制作。

@@ -5,7 +5,7 @@ function findMotionStudy(id) {
 }
 
 function motionPageTitle(id) {
-  const title = atlasText(['Motion Studies','动效案例库']);
+  const title = 'CY Motion';
   const study = workAssets.motionStudies.find(item => item.id === id);
   return study ? title + ' · ' + atlasText(study.name) : title;
 }
@@ -36,7 +36,7 @@ function motionOverview() {
     </article>`;
   }).join('');
   return `<section class="motion-edition motion-overview" aria-labelledby="motion-title"><div class="container">
-    <header class="motion-intro"><h1 id="motion-title" tabindex="-1">动效案例库</h1><p>${motionCount(studies)}</p></header>
+    <header class="motion-intro"><h1 id="motion-title" lang="en" tabindex="-1">CY Motion</h1><p>${motionCount(studies)}</p></header>
     <div class="motion-collection">${cards}</div>
   </div></section>`;
 }
@@ -236,8 +236,8 @@ function mountMotion() {
       const effect = study.effects.find(item => item.id === button.dataset.brief);
       const [enName, zhName] = effect.name;
       const brief = yardLocale.language === 'en'
-        ? 'I would like a “'+enName+'” film inspired by UIyard’s '+study.name[0]+'. '+effect.description[0]+' I will provide the artwork. Keep its design and colors and deliver a six-second landscape film for silent looping playback.'
-        : '我想参考 UIyard《'+study.name[1]+'》制作一支「'+zhName+'」短片。动作参考：'+effect.description[1]+' 我会提供原始素材，请保留图案和配色，交付可在网页静音循环播放的 6 秒横版视频。';
+        ? 'I would like a “'+enName+'” film inspired by CY Yard’s '+study.name[0]+'. '+effect.description[0]+' I will provide the artwork. Keep its design and colors and deliver a six-second landscape film for silent looping playback.'
+        : '我想参考 CY Yard《'+study.name[1]+'》制作一支「'+zhName+'」短片。动作参考：'+effect.description[1]+' 我会提供原始素材，请保留图案和配色，交付可在网页静音循环播放的 6 秒横版视频。';
       try {
         await navigator.clipboard.writeText(brief);
         field.hidden = true;
@@ -271,8 +271,8 @@ function motionLanding() {
   });
   return `<section class="reel-cover" data-first="${first.id}" aria-labelledby="reel-title"><div class="reel-inside">
     <div class="reel-feature"><header class="reel-copy">
-      <p class="reel-byline" lang="en">UIyard Product Motion</p>
-      <h1 id="reel-title">动效案例库</h1>
+      <p class="reel-byline">原创动效案例</p>
+      <h1 id="reel-title" lang="en">CY Motion</h1>
       <p class="reel-description">一张原画，三种动法。用文本模型编排动作，在本地导出短片，省下按秒生成视频的费用。</p>
       <a class="reel-enter" href="#motion"><span>浏览全部动效</span><span aria-hidden="true">→</span></a>
     </header>

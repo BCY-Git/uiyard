@@ -36,7 +36,7 @@ function Studio(){
     addEventListener('message',receive);addEventListener('keydown',key);
     return()=>{removeEventListener('message',receive);removeEventListener('keydown',key)};
   },[]);
-  useEffect(()=>{document.documentElement.lang=lang;document.title=meta.name+' · UIyard'},[lang,meta]);
+  useEffect(()=>{document.documentElement.lang=lang;document.title=meta.name+' · CY Yard'},[lang,meta]);
   useEffect(()=>{if(selected&&!dialog.current.open)dialog.current.showModal()},[selected]);
   function toggleSidebar(){if(matchMedia('(max-width:680px)').matches)setMobile(v=>!v);else setCollapsed(v=>!v)}
   function filter(value){setGroup(value);setMobile(false);groupLink.current?.scrollIntoView({block:'nearest'})}
@@ -56,7 +56,7 @@ function Studio(){
         {archive?<SidebarMenuItem><details open><summary><Icon name="list"/><span>{t('Collections','档案分组')}</span></summary><SidebarMenuSub>{states.map(k=><SidebarMenuSubItem key={k}>{navButton(k,tr(stateNames[k]),'flag')}</SidebarMenuSubItem>)}</SidebarMenuSub></details></SidebarMenuItem>:
         states.map(k=><SidebarMenuItem key={k}>{navButton(k,tr(stateNames[k]),k==='ready'?'trend':'flag')}</SidebarMenuItem>)}
       </SidebarMenu></SidebarGroup></SidebarContent>
-      <SidebarFooter><b>U</b><span>UIyard<br/><small>{t('Demo workspace','演示工作区')}</small></span></SidebarFooter>
+      <SidebarFooter><b>CY</b><span>CY Yard<br/><small>{t('Demo workspace','演示工作区')}</small></span></SidebarFooter>
     </aside>
     <SidebarInset><header className="bar"><button type="button" onClick={toggleSidebar} aria-label={t('Toggle sidebar','展开或收起侧栏')}><Icon name="menu"/></button><span>{meta.name}</span><i>/</i><b>{archive?t('Library','资料库'):t('Overview','概览')}</b><small>{t('Demo data','演示数据')}</small></header>
       <div className="sheet"><div className="hero"><div className="hero-art"/><div className="hero-copy"><p>{tr(meta.purpose)}</p><h1>{tr(model.title)}</h1></div></div>

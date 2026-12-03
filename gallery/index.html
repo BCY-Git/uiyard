@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb">
-<meta name="description" content="观看 UIyard 原创版画、唱片、地图与字形动效，浏览配套网站设计和后台管理案例。">
-<title>UIyard · 动效案例库</title>
+<meta name="description" content="在 CY Yard 观看 CY Motion 原创动效短片，体验网站设计与后台管理案例。">
+<title>CY Yard · CY Motion</title>
 <style>/* EDITION_STYLES */</style>
 </head><body>
 <!-- YARD_NAV -->
@@ -13,13 +13,13 @@
 <div id="atlas-page" hidden></div>
 <section id="case" hidden><div class="container case-tools"><a href="#library">← 返回案例库</a><a href="#desk/press" id="case-desk"></a><button type="button" id="save-case">下载案例 HTML ↓</button></div><iframe data-site-case="press" title="套色 · 独立版画商店" sandbox="allow-scripts allow-forms"></iframe></section>
 <section id="pro-info" class="intro container" hidden aria-labelledby="pro-title">
-  <a href="#home" class="text-link">← 返回案例库</a><p class="kicker">UIyard Pro</p>
+  <a href="#home" class="text-link">← 返回案例库</a><p class="kicker">CY Yard Pro</p>
   <h1 id="pro-title">从案例到交付</h1>
   <p>用动效工具把原画制作成短片，支持桌面和手机拖动播放。网站设计案例提供两种方案对比、参考代码与改稿包。</p>
   <a class="action" href="#motion">浏览动效案例</a> <a class="text-link" href="#press">体验《套色》</a>
 </section>
 </main>
-<footer class="container">UIyard 社区版 · <a href="https://github.com/BCY-Git/uiyard/blob/main/LICENSE">MIT 代码许可</a> · <a href="https://github.com/BCY-Git/uiyard/blob/main/ASSETS.md">示例素材来自 UIyard</a></footer>
+<footer class="container cy-footer"><span lang="en" translate="no">BCY · By chance, you.</span> <span><a href="https://github.com/BCY-Git/uiyard/blob/main/LICENSE">MIT 代码许可</a> · <a href="https://github.com/BCY-Git/uiyard/blob/main/ASSETS.md">素材使用说明</a></span></footer>
 <script>/* EDITION_DATA */</script>
 <script>/* YARD_LOCALE */</script>
 <script>/* ATLAS_SCRIPT */</script>
@@ -60,7 +60,7 @@ function navigate(){
     motion.replaceChildren();
   }
   window.scrollTo(0,0);
-  if(!showDeskPage)document.title='UIyard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):showMotion?motionPageTitle(id):landing?atlasText(['Motion Studies','动效案例库']):atlasText(['Web design library','网站设计案例库']));
+  if(!showDeskPage)document.title='CY Yard · '+(showStudio?atlasTitle():showPro?'Pro':showCase?atlasText(caseDesks.press.brand):showMotion?motionPageTitle(id):landing?'CY Motion':atlasText(['Web design library','网站设计案例库']));
 
 }
 document.getElementById('save-case').onclick=()=>{
@@ -70,8 +70,8 @@ document.getElementById('save-case').onclick=()=>{
 };
 document.addEventListener('yardlanguagechange',()=>{
   const [route,id]=location.hash.slice(1).split('/');
-  if(route==='motion')document.title='UIyard · '+motionPageTitle(id);
-  if(['','home'].includes(route))document.title='UIyard · '+atlasText(['Motion Studies','动效案例库']);
+  if(route==='motion')document.title='CY Yard · '+motionPageTitle(id);
+  if(['','home'].includes(route))document.title='CY Yard · '+'CY Motion';
   if(!document.getElementById('public-library').hidden)publicLibrary();
   if(['desk','component'].includes(route)&&Object.hasOwn(caseDesks,id))showDesk(document.getElementById('atlas-page'),id,route==='component');
   document.getElementById('case-desk').textContent=atlasText(caseDesks.press.name)+' ↗';

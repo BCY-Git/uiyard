@@ -5,3 +5,5 @@
 .intro-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px}
 .intro-actions a{margin:0}.intro-actions .motion-action{color:var(--ink);background:transparent;border:1px solid var(--line)}
 .intro-actions .motion-action:hover{border-color:var(--ink)}
+
+.cy-footer{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px}

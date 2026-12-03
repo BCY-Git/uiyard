@@ -12,7 +12,7 @@ function workflow({id, title, brand, purpose, layout, family, group, palette, st
     ledger: '审核流水账|Review ledger'
   };
   return {
-    meta: {id, name, zh, group, block: 'UIyard Original', family, material: pair(layouts[layout]),
+    meta: {id, name, zh, group, block: 'CY Yard Original', family, material: pair(layouts[layout]),
       purpose: pair(purpose), colors: palette},
     model: {layout, brand: pair(brand), stages: stages.map(pair), actions: actions.map(pair),
       resource: resource && pair(resource), resources: (resources || []).map(pair), unit: unit && pair(unit),

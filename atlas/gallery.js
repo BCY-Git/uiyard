@@ -38,14 +38,14 @@ function openStudio(host,id){
   const t=atlasText, live=!!atlasData.models[id], name=yardLocale.language==='en'?meta.name:meta.zh;
   host.innerHTML=`<section class="atlas-detail"><div class="container atlas-detailbar"><a href="#dashboards">← ${t(['All dashboard studies','全部后台案例'])}</a>
     ${Object.entries(caseDesks).filter(([,d])=>d.studios.includes(id)).map(([key,d])=>'<a class="related-desk-link" href="#desk/'+key+'">'+t(d.name)+' ↗</a>').join('')}${meta.family&&caseDesks[meta.family]?'<a class="workflow-front" href="'+deskFront(meta.family)+'">'+t(caseDesks[meta.family].front)+' ↗</a>':''}<strong>${name}</strong><span>${meta.block}</span></div>
-    ${live?'<iframe sandbox="allow-scripts allow-forms" title="'+name+'"></iframe>':'<figure class="container atlas-proof"><img src="'+atlasData.posters[id]+'" alt="'+name+'"><figcaption>'+t(meta.material)+' · '+t(meta.purpose)+'<br>'+t(['The interactive workspace is included in UIyard Pro.','完整交互工作区收录于 UIyard Pro。'])+'</figcaption></figure>'}</section>`;
+    ${live?'<iframe sandbox="allow-scripts allow-forms" title="'+name+'"></iframe>':'<figure class="container atlas-proof"><img src="'+atlasData.posters[id]+'" alt="'+name+'"><figcaption>'+t(meta.material)+' · '+t(meta.purpose)+'<br>'+t(['The interactive workspace is included in CY Yard Pro.','完整交互工作区收录于 CY Yard Pro。'])+'</figcaption></figure>'}</section>`;
   const frame=host.querySelector('iframe');
   activeStudio={host,id,frame};
   if(frame)frame.srcdoc=demoDocument(atlasData,meta,yardLocale.language);
 }
 document.addEventListener('yardlanguagechange',()=>{
 
-  if(location.hash.startsWith('#studio/'))document.title='UIyard · '+atlasTitle();
+  if(location.hash.startsWith('#studio/'))document.title='CY Yard · '+atlasTitle();
   if(!activeStudio?.host.isConnected||!activeStudio.host.querySelector('.atlas-detail'))return;
   const {host,id,frame}=activeStudio;
   if(!frame){openStudio(host,id);return}

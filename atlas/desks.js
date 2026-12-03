@@ -1,4 +1,4 @@
-// Original UIyard components. Each project shares a session-scoped model between its card and workspace.
+// Original CY Yard components. Each project shares a session-scoped model between its card and workspace.
 const caseDesks = {
   press: {
     brand:['Offset Press','套色'], name:['Print desk','印务台'], component:['Order queue','订单队列'],
@@ -113,7 +113,7 @@ function showDesk(host,id,component){
     '<div class="desk-pagehead"><div><p>'+tr(d.brand)+' / '+tr(component?['Component','组件']:['Management','后台管理'])+'</p><h1>'+tr(component?d.component:d.name)+'</h1><p>'+tr(d.task)+'</p></div><div class="desk-swatch" style="background-image:url('+poster+')" aria-hidden="true"></div></div>'+
     '<nav class="desk-switch"><a href="#desk/'+id+'" aria-current="'+(!component?'page':'false')+'">'+tr(d.name)+'</a><a href="#component/'+id+'" aria-current="'+(component?'page':'false')+'">'+tr(d.component)+'</a></nav>'+deskWidget(id)+
     (!component?'<aside class="desk-related"><h2>'+tr(['Related workspaces','配套工作区'])+'</h2>'+d.studios.map(key=>{const m=atlasData.catalog.find(x=>x.id===key);return '<a href="#studio/'+key+'">'+tr([m.name,m.zh])+' · '+tr(m.purpose)+' ↗</a>'}).join('')+'</aside>':'')+'</section>';
-  document.title='UIyard · '+tr(component?d.component:d.name);
+  document.title='CY Yard · '+tr(component?d.component:d.name);
 }
 const printNames={tide:['Tidal Index','潮汐帖'],bridge:['Under the Viaduct','桥下'],phase:['Lunar Passage','月径']};
 window.addEventListener('message',event=>{
